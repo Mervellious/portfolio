@@ -26,7 +26,7 @@ assets/css/studio.css    the Studio stage, wall frames, work sheets and artwork 
 assets/js/main.js        cover column (homepage), side menu, hero video, screen strips, CV sheet, Work lines
 assets/js/reveal.js      scroll reveal on the case study pages
 assets/js/studio.js      Studio: wall items open in a sheet (<dialog>)
-assets/cv/               the CV PDF and its page images
+assets/cv/               the CV: cv.png (shown in the sheet), cv.pdf (download), cv-peek.png (hover peek)
 assets/img/covers/       the WaitWell cover (homepage column, hover peek, og:image)
 assets/img/dreamlab/     Dreamlab case study images
 assets/img/waitwell/     WaitWell case study images
@@ -63,18 +63,12 @@ On desktop the drawing fills the screen below the header at full height. It is s
 
 The homepage's "View my CV" button (`id="cv"`, after the Skills row) opens the CV sheet. The footer CV links open it too: `#cv` on the homepage, `index.html#cv` (or `../index.html#cv`) on the other pages, which scrolls to the button and opens the sheet straight away.
 
-The sheet shows `assets/cv/merve-uzuner-cv.pdf` as images, one PNG per page, and the "Download PDF" link downloads the PDF itself. To update the CV:
+The sheet shows `assets/cv/cv.png` (the whole CV as one tall image, 1630 × 4306 px), and the "Download PDF" link downloads `assets/cv/cv.pdf`. The hover peek is `assets/cv/cv-peek.png`: the top of cv.png at 312 × 441 (the 156 × 220 peek at 2×). To update the CV:
 
-1. Replace `assets/cv/merve-uzuner-cv.pdf` (keep the name).
-2. Convert each page to a PNG 1700 px wide (twice A4 at 850 px, so it stays sharp on retina screens): `cv-page-1.png`, `cv-page-2.png`… in the same folder. Also make `cv-peek.png` from page 1 at 312 px wide (the 156 × 220 hover peek at 2×). Any PDF-to-PNG tool that renders at that width (rather than enlarging a small image) will do.
-3. In `assets/js/main.js`, section 6, list one image per page in `CV_PAGES`:
-   ```js
-   const CV_PAGES = [
-     'assets/cv/cv-page-1.png',
-     'assets/cv/cv-page-2.png'
-   ];
-   ```
-   The alt text ("CV, page 1 of 2"…) comes from this list.
+1. Replace `cv.png` and `cv.pdf` (keep the names).
+2. Make a new `cv-peek.png`: crop the top of cv.png to the 312 : 441 shape (full width) and resize it to 312 × 441.
+3. If cv.png's size changed, update `aspect-ratio` in `.cv-pages > .cv-page` (assets/css/cv.css) to its width / height.
+4. Raise the `?v=` number on the three paths (`CV_PAGES` and `CV_PEEK` in assets/js/main.js, the Download link in index.html) so browsers don't show the old CV from cache.
 
 ## How the cover column works (short version)
 

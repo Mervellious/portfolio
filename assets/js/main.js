@@ -838,13 +838,13 @@ function initStripControls() {
    opens it straight away, scrolled to the button.
    ========================================================= */
 
-/* The CV pages, made from assets/cv/merve-uzuner-cv.pdf (one PNG per
-   page, 1700px wide), and the peek: page 1 at 312px wide (156px at
-   2x). A new CV: see "CV" in the README. */
+/* The CV: one tall image (1630 x 4306), and the peek: its top at
+   312 x 441 (156 x 220 at 2x). ?v= stops browsers showing an old CV
+   from cache. A new CV: see "CV" in the README. */
 const CV_PAGES = [
-  'assets/cv/cv-page-1.png'
+  'assets/cv/cv.png?v=3'
 ];
-const CV_PEEK = 'assets/cv/cv-peek.png';
+const CV_PEEK = 'assets/cv/cv-peek.png?v=3';
 
 // One CV page, alt "CV, page 1 of N". The full-size images get their
 // src later (see initCvSheet), so they don't slow the homepage's load.
@@ -911,15 +911,21 @@ function initCvSheet() {
   // one (1280px and up, and it fits), otherwise the arrow
   function originBox() {
     const usePeek = peek.offsetWidth > 0 && !button.classList.contains('peek-off');
-    return (usePeek ? peek : arrow).getBoundingClientRect();
+    const box = (usePeek ? peek : arrow).getBoundingClientRect();
+    return { left: box.left, top: box.top, width: box.width, height: box.height, isPeek: usePeek };
   }
 
-  // The transform that puts page 1 over `box`: same height, centred on it
+  // The transform that puts page 1 over `box`. The peek: same width,
+  // tops lined up (the CV is one tall image; the peek shows its top).
+  // The arrow: same height, centred on it.
   function over(box) {
     const page = first.getBoundingClientRect();
-    const s = box.height / page.height;
+    const fromPeek = box.isPeek;
+    const s = fromPeek ? box.width / page.width : box.height / page.height;
     const x = box.left + box.width / 2 - page.left - page.width * s / 2;
-    const y = box.top + box.height / 2 - page.top - page.height * s / 2;
+    const y = fromPeek
+      ? box.top - page.top
+      : box.top + box.height / 2 - page.top - page.height * s / 2;
     return 'translate(' + x + 'px, ' + y + 'px) scale(' + s + ')';
   }
 
