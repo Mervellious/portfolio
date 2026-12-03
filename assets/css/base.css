@@ -8,7 +8,7 @@
 :root {
   --bg: #F7F7F5;        /* page background, plain, no pattern */
   --ink: #0B0B0B;       /* text, footer background */
-  --blue: #1E3BFF;      /* accent, band background */
+  --blue: #4666FF;      /* accent, band background */
   --red: #D42A1F;       /* hover, focus and the notebook margin line */
   --grey: #555555;      /* secondary labels */
   --white: #FFFFFF;
