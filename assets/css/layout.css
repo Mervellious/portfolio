@@ -13,32 +13,19 @@
   top: 0;
   z-index: 30;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;   /* the nav sits on the right */
   align-items: center;
-  gap: 16px;
   padding: 20px var(--gutter);
   background: var(--bg);
 }
 
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.brand-name {
-  font-weight: 500;
-}
-
-.brand-role {
-  color: var(--blue);
-}
-
+/* The blue dot (home), then Work, Studio, About, Contact */
 .header-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 28px;
+  font-weight: 600;
   transition: opacity .3s, visibility .3s;
 }
 
@@ -57,15 +44,7 @@
      above anything that reaches up into it, e.g. the Work page peek images. */
   .site-header {
     position: relative;
-  }
-
-  /* Homepage, two-column hero: no background, so the cover column
-     (pulled up behind the header) shows through. The header's z-index
-     keeps its links on top and clickable. */
-  @media (min-width: 1100px) {
-    .site-header--clear {
-      background: none;
-    }
+    padding-right: calc(var(--gutter) + 96px);  /* the nav ends 96px inside the gutter */
   }
 
   /* When the side menu is pinned, hide the header nav,
@@ -78,368 +57,174 @@
 
 
 /* ---------- 2. Hero ---------- */
+/* One centred column (max 1240px) with the heading. The header
+   above it is the nav.
+   Mobile: the space above and below the heading (::before and
+   ::after) is shared 2 : 3, so the heading sits in the upper part.
+   From 900px: the heading starts 20% down the screen (the 57px
+   header + the hero's top padding).
+   Height: a little less than the screen, so the next section peeks
+   in at the bottom on first load (desktop: the top of the WaitWell
+   phones; mobile: the WaitWell title, under the sticky header).
+   It never gets shorter than its own content. */
 .hero {
-  display: flex;
-  flex-wrap: wrap;            /* columns stack when there isn't room */
-  gap: 40px;
-  padding: clamp(24px, 4vw, 56px) var(--gutter) 40px;
-}
-
-.hero-text {
-  flex: 1 1 360px;
-  min-width: 0;
-}
-
-.hero-title {
-  font-size: clamp(44px, 5.4vw, 84px);
-  line-height: .98;
-  letter-spacing: -.045em;
-  font-weight: 600;
-}
-
-.hero-title .accent {
-  color: var(--blue);
-}
-
-/* Fade-up on page load */
-.fade-up {
-  animation: fade-up .9s cubic-bezier(.2, .8, .2, 1) .2s both;
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.hero-covers {
-  flex: 1 1 460px;
-  min-width: 0;
+  --hero-peek: 225px;      /* mobile: the 57px header + 168px (about 120px of the WaitWell title showing) */
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-
-/* ---------- 2b. Cover column ---------- */
-
-/* Wrapper for the name label, the stage and the role label.
-   Mobile: stacked (name above, role below).
-   All cover sizes live here as variables; desktop overrides them below.
-   main.js reads the step (tile height + gap) from the rendered CSS. */
-.covers {
-  --cover-gap: 20px;                               /* space between tiles */
-  --cover-w: 300px;
-  --cover-h: calc(var(--cover-w) * 1.25);          /* 4:5 ratio → 375px */
-  --cover-col-h: 620px;                            /* height of the scrolling column */
-  /* Top/bottom padding: lets the first and last tile reach the centre.
-     Mobile keeps the original 122px: (620 - 375) / 2 - 0.5 */
-  --cover-pad: calc((var(--cover-col-h) - var(--cover-h)) / 2 - 0.5px);
-  --frame-w: calc(var(--cover-w) + 28px);          /* crop frame = tile + 14px each side */
-  --frame-h: calc(var(--cover-h) + 28px);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  max-width: 520px;
-}
-
-/* The box that holds the column and the crop marks */
-.cover-stage {
-  position: relative;
-  width: 100%;
-  height: var(--cover-col-h);
-}
-
-/* The scrollable column itself */
-.cover-column {
-  position: relative;             /* tiles measure their offsetTop from here (main.js) */
-  height: 100%;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
-  overscroll-behavior: contain;   /* don't scroll the page when the column hits its end */
-  scroll-behavior: auto;          /* JS decides when to scroll smoothly */
-  scrollbar-width: none;          /* hide scrollbar: Firefox */
-  /* Fade the top and bottom out */
-  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
-  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
-}
-
-.cover-column::-webkit-scrollbar {
-  display: none;                  /* hide scrollbar: Chrome, Safari */
-}
-
-/* The mask also fades out the focus outline, so draw the
-   outline on the stage instead (only where :has() works). */
-@supports selector(:has(*)) {
-  .cover-column:focus-visible {
-    outline: none;
-  }
-
-  .cover-stage:has(.cover-column:focus-visible) {
-    outline: 3px solid var(--red);
-    outline-offset: 4px;
-  }
-}
-
-.cover-track {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--cover-gap);
-  padding: var(--cover-pad) 0;
-}
-
-/* One cover tile (built by main.js). Every tile always has the same
-   layout size and is never transformed itself, so its snap point
-   (its centre) never moves. The active / inactive look is only an
-   opacity and a scale on the image or video inside it. */
-.cover-tile {
-  display: block;
-  flex: 0 0 var(--cover-h);
-  width: var(--cover-w);
-  height: var(--cover-h);
-  scroll-snap-align: center;
-}
-
-/* The cover itself. Inactive by default. */
-.cover-tile img,
-.cover-tile video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: .35;
-  transform: scale(.9);
-  transition: opacity .6s, transform .6s, transform-origin .6s;
-}
-
-.cover-tile.is-active img,
-.cover-tile.is-active video {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Added by main.js for one frame during the invisible loop jump */
-.cover-column.no-transition .cover-tile img,
-.cover-column.no-transition .cover-tile video {
-  transition: none;
-}
-
-/* Crop marks: fixed over the centre tile, does not scroll */
-.crop-frame {
-  position: absolute;
-  top: calc(50% - var(--frame-h) / 2);
-  left: 50%;
-  width: var(--frame-w);
-  height: var(--frame-h);
-  margin-left: calc(var(--frame-w) / -2);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.corner {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border: 0 solid var(--ink);
-}
-
-.corner--tl { top: 0;    left: 0;  border-top-width: 2px;    border-left-width: 2px; }
-.corner--tr { top: 0;    right: 0; border-top-width: 2px;    border-right-width: 2px; }
-.corner--bl { bottom: 0; left: 0;  border-bottom-width: 2px; border-left-width: 2px; }
-.corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
-
-/* Project name and role labels (text is updated by main.js) */
-.cover-label {
-  font-family: var(--font-label);
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--ink);
-  text-align: center;
-}
-
-.cover-name {
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.cover-role {
-  font-size: 11px;
-  line-height: 1.5;
-  white-space: pre;   /* keeps the line break between the two roles */
-}
-
-/* Very small screens (e.g. 320px): shrink the tile to the space
-   between the gutters. Frame, padding and step follow automatically.
-   From about 332px up this is 300px anyway, so nothing changes there. */
-@media (max-width: 399.98px) {
-  .covers {
-    --cover-w: min(300px, 100vw - 2 * var(--gutter));
-  }
+  min-height: calc(100vh - var(--hero-peek));    /* older browsers */
+  min-height: calc(100svh - var(--hero-peek));
+  padding: 40px var(--gutter);
 }
 
 @media (min-width: 900px) {
-  .hero-text {
-    flex: 1 1 360px;
+  .hero {
+    --hero-peek: 225px;    /* 900-1099px: the 57px header + the WaitWell title showing */
+    padding-top: calc(20vh - 57px);     /* older browsers */
+    padding-top: calc(20svh - 57px);
+    padding-bottom: 0;
   }
 
-  .hero-covers {
-    flex: 1.3 1 560px;
+  .hero::before {
+    display: none;
   }
 
-  /* Desktop: the tile height follows the screen height (340–500px),
-     and a slice ("peek") of the previous and next tile stays visible
-     above and below the active one. */
-  .covers {
-    --cover-peek: 96px;                            /* visible height of prev/next tile slice */
-    --cover-h: clamp(340px, calc(100vh - 140px - 2 * (var(--cover-peek) + var(--cover-gap))), 500px);
-    --cover-w: calc(var(--cover-h) * 0.8);         /* keep 4:5 */
-    --cover-pad: calc(var(--cover-peek) + var(--cover-gap));
-    --cover-col-h: calc(var(--cover-h) + 2 * var(--cover-pad));
-
-    position: relative;
-    display: block;
-    max-width: 700px;
-    height: var(--cover-col-h);
-  }
-
-  /* Only fade the outer part of the peeks, so they stay visible */
-  .cover-column {
-    -webkit-mask-image: linear-gradient(transparent 0, #000 calc(var(--cover-peek) * .7), #000 calc(100% - var(--cover-peek) * .7), transparent 100%);
-    mask-image: linear-gradient(transparent 0, #000 calc(var(--cover-peek) * .7), #000 calc(100% - var(--cover-peek) * .7), transparent 100%);
-  }
-
-  /* Inactive tiles shrink toward the active one, so the peek edge
-     stays next to the frame instead of drifting away.
-     (main.js marks tiles above the active one .is-before, below .is-after) */
-  .cover-tile.is-before img,
-  .cover-tile.is-before video { transform-origin: center bottom; }
-  .cover-tile.is-after img,
-  .cover-tile.is-after video  { transform-origin: center top; }
-
-  /* Labels sit left and right of the crop frame, vertically centred */
-  .cover-label {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  /* Half the frame + 16px space */
-  .cover-name {
-    right: calc(50% + var(--frame-w) / 2 + 16px);
-    text-align: right;
-  }
-
-  .cover-role {
-    left: calc(50% + var(--frame-w) / 2 + 16px);
-    text-align: left;
+  .hero::after {
+    flex: 1 1 0;
   }
 }
 
-/* Below 1100px the hero is always one column: headline, then covers.
-   (Without this the columns would sit side by side from about 1044px.) */
-@media (max-width: 1099.98px) {
-  .hero-text,
-  .hero-covers {
-    flex-basis: 100%;
-  }
-}
-
-/* Two-column hero: the active tile is as tall as the headline.
-   main.js measures the headline (cap top of the first line to the
-   baseline of the last line) and sets three variables on .covers:
-     --cover-h      tile height = headline height (width stays 4:5)
-     --cover-gap    4% of the tile height, rounded
-     --cover-pad    32% of the tile height, rounded
-     --cover-shift  margin-top that puts the tile's centre on the
-                    headline's centre (the column's top ends up
-                    behind the header)
-   Everything else (padding, column height, crop frame, labels, fade)
-   is derived from --cover-h here. Without JS the values from the
-   900px block above are used, with the old -120px pull-up. */
+/* Side by side projects: about 110px of the WaitWell phones showing
+   (work.css pulls the Projects section up 127px here) */
 @media (min-width: 1100px) {
-  .hero-covers {
-    align-items: flex-start;
-  }
-
-  /* Keep the headline on the same 6 lines at every desktop width:
-     "I used to / design sets / for films. / Now I design /
-     screens for / people." The widest of these lines is about 5.6em,
-     and "design sets for" needs more than 6.4em, so a 6em cap sits
-     safely between the two. em follows the headline's own font size. */
-  .hero-title {
-    max-width: 6em;
-  }
-
-  .covers {
-    --cover-gap: calc(var(--cover-h) * .04);
-    /* Space above and below the active tile: gap + the visible slice
-       of the previous / next tile */
-    --cover-pad: calc(var(--cover-h) * .32);
-    --cover-col-h: calc(var(--cover-h) + 2 * var(--cover-pad));
-    margin-top: var(--cover-shift, -120px);
-  }
-
-  /* Previous and next tiles are clearly smaller than the active one
-     (.is-active still sets scale(1), it is more specific) */
-  .cover-tile img,
-  .cover-tile video {
-    transform: scale(.78);
-  }
-
-  /* Fade the outer part of the peeks */
-  .cover-column {
-    -webkit-mask-image: linear-gradient(transparent 0, #000 calc(var(--cover-pad) * .6), #000 calc(100% - var(--cover-pad) * .6), transparent 100%);
-    mask-image: linear-gradient(transparent 0, #000 calc(var(--cover-pad) * .6), #000 calc(100% - var(--cover-pad) * .6), transparent 100%);
+  .hero {
+    --hero-peek: 163px;    /* the 57px header + 106px */
   }
 }
 
-/* Two invisible, zero-size marks that main.js puts at the start and
-   end of the headline. An empty inline-block sits exactly on the text
-   baseline, so their position gives the first and last baseline. */
-.baseline-probe {
+.hero > * {
+  width: 100%;
+  max-width: 1240px;
+}
+
+/* The two spaces, above and below the heading */
+.hero::before,
+.hero::after {
+  content: "";
+}
+
+.hero::before {
+  flex: 2 1 0;
+}
+
+.hero::after {
+  flex: 3 1 0;
+}
+
+.hero-title {
+  font-size: clamp(52px, 7.4vw, 118px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero-line {
+  display: block;
+}
+
+/* Line 2: the four ghosts and the live copy share one grid cell.
+   The ghosts are invisible but take up space, so the cell is always
+   as big as the biggest word + sentence: changing words never moves
+   anything else. */
+.hero-swap {
+  display: grid;
+}
+
+.hero-variant {
+  grid-area: 1 / 1;
+}
+
+.hero-variant--ghost {
+  visibility: hidden;
+}
+
+.hero-word {
+  color: var(--blue);
+  white-space: nowrap;     /* never break between the typed letters */
+}
+
+/* One letter of the typed word (built by main.js) */
+.hero-letter {
   display: inline-block;
-  width: 0;
-  height: 0;
 }
 
-/* When the cover column is under 560px wide there is no room for
-   the labels beside the frame. There, put them above and below, as
-   on mobile. (Safety net: the two-column hero never gets that narrow,
-   because the tile follows the headline and is small at 1100px.) */
-.hero-covers {
-  container-type: inline-size;
+/* The sentence: always on its own line under the word.
+   One line from 900px; below that it may wrap. */
+.hero-sentence {
+  display: block;
+  margin-top: 24px;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--ink);
 }
 
-@container (max-width: 559.98px) {
-  .covers {
-    display: flex;
-    height: auto;
-  }
-
-  .cover-label {
-    position: static;
-    transform: none;
-    text-align: center;
+@media (min-width: 900px) {
+  .hero-sentence {
+    white-space: nowrap;
   }
 }
+
+/* With JS: the live word and sentence wait hidden until typing starts */
+.js .hero-variant--live:not(.is-running) .hero-word,
+.js .hero-variant--live:not(.is-running) .hero-sentence {
+  opacity: 0;
+}
+
+/* Blue dot (home link, in the header and the side menu): 14px, with a 24 x 24 invisible hit area */
+.dot-link {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.dot-link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  transition: background-color .2s;
+}
+
+.dot-link:hover .dot,
+.dot-link:focus-visible .dot {
+  background: var(--red);
+}
+
 
 /* ---------- 3. Side menu (desktop only) ---------- */
 .side-menu {
   display: none;
 }
 
+/* The blue dot (home link, .dot-link, see 2. Hero) at the top */
 .side-name {
-  font-family: var(--font-label);
-  font-size: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  line-height: 1.2;
-  white-space: nowrap;
+  display: flex;
 }
 
 .side-nav {
@@ -447,69 +232,81 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  font-weight: 600;     /* same as the header nav */
 }
 
 /* Current section */
-.side-nav a[aria-current="true"] {
+.side-nav > a[aria-current="true"] {
   color: var(--blue);
 }
 
-.side-nav a:hover {
+.side-nav > a:hover {
   color: var(--red);
 }
 
-/* Over the blue band (main.js adds .is-on-dark to each item
-   separately): white text, current item underlined. Hover and
-   keyboard focus turn the text red with no underline, like the
-   rest of the page. */
-.side-name,
-.side-nav a {
+/* Over the blue My story box (main.js adds .is-on-dark to each item
+   separately): white text, the current item in ink (no underline).
+   Hover and keyboard focus turn the text red, like the rest of the page. */
+.side-nav > a {
   transition: color .3s;
 }
 
-.side-name.is-on-dark,
-.side-nav a.is-on-dark {
+.side-nav > a.is-on-dark {
   color: var(--white);
 }
 
-.side-nav a.is-on-dark[aria-current="true"] {
-  color: var(--white);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.side-nav > a.is-on-dark[aria-current="true"] {
+  color: var(--ink);
 }
 
-.side-nav a.is-on-dark:hover,
-.side-nav a.is-on-dark:focus-visible,
-.side-name.is-on-dark a:hover,
-.side-name.is-on-dark a:focus-visible {
+.side-nav > a.is-on-dark:hover,
+.side-nav > a.is-on-dark:focus-visible {
   color: var(--red);
   text-decoration: none;
 }
 
-.side-nav a.is-on-dark:focus-visible,
+.side-nav > a.is-on-dark:focus-visible,
 .side-name.is-on-dark a:focus-visible {
   outline-color: var(--white);
 }
 
-/* Second, smaller nav under the main one: the About sub-list on the
-   homepage, "On this page" on case study pages */
+/* Over the blue My story box the dot turns white like the links;
+   hover and focus still turn it red */
+.side-name.is-on-dark .dot {
+  background: var(--white);
+}
+
+.side-name.is-on-dark .dot-link:hover .dot,
+.side-name.is-on-dark .dot-link:focus-visible .dot {
+  background: var(--red);
+}
+
+/* Sub-list as a tree, inside the main nav right under its item:
+   the About sub-list on the homepage (under ABOUT), "On this page"
+   on case study pages (under WORK). A thin blue line runs down from
+   under the item, with a short tick to each sub-item. */
 .side-subnav {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--ink);
+  padding-left: 24px;
+  /* Room for the 24px indent: the list may use the menu's right
+     padding, up to 12px before the page column */
+  align-self: stretch;  /* full width, not just as wide as its text */
+  margin-right: calc(12px - var(--gutter));
   font-family: var(--font-label);
   font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .06em;
-  color: var(--grey);
-  transition: border-color .3s;
+  color: var(--ink);
 }
 
 .side-subnav a {
+  position: relative;
+  line-height: 16px;
   transition: color .3s;
 }
 
@@ -522,38 +319,73 @@
   color: var(--blue);
 }
 
-/* A sub-list item's own sub-items (case study: Research's sub-headings),
-   indented 12px under it. Shown only while that item is current. */
+/* The tree lines. Each sub-item draws its own piece:
+   ::before = the line from the item above (or the parent) down to
+   this item's first text line, then the 10px tick to the right;
+   ::after  = the line going on past this item, to the next one
+   (not after the last item, so the line ends at its tick). */
+.side-subnav a::before,
+.side-subnav a::after,
+.side-subgroup::after {
+  content: "";
+  position: absolute;
+  left: -20px;
+  border: 0 solid var(--blue);
+  transition: border-color .3s;
+}
+
+.side-subnav a::before {
+  top: -8px;
+  width: 10px;
+  height: 16px;            /* down to the middle of the first line */
+  border-left-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.side-subnav a:not(:last-child)::after {
+  top: 8px;
+  bottom: 0;
+  border-left-width: 1px;
+}
+
+/* A sub-item's own sub-items (case study: Research's sub-headings):
+   a smaller tree, 24px further in, hanging from that sub-item.
+   Shown only while that sub-item is current (main.js). The parent
+   tree's line carries on beside it (::after). */
 .side-subgroup {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  padding-left: 12px;
+  padding-left: 24px;
 }
 
-.side-subgroup[hidden] {
-  display: none;
+.side-subgroup::after {
+  top: 0;
+  bottom: 0;
+  border-left-width: 1px;
 }
 
-/* Hidden sub-list (homepage: shown only while About is current) */
+.side-subgroup[hidden],
 .side-subnav[hidden] {
   display: none;
 }
 
-/* Over the blue band: same switch as the main links (white text,
-   current item underlined, white line above the list) */
-.side-subnav.is-on-dark {
-  border-top-color: var(--white);
-}
-
+/* Over the blue My story box: white text and lines, the current item
+   in ink (main.js adds .is-on-dark to each item separately) */
 .side-subnav a.is-on-dark {
   color: var(--white);
 }
 
+.side-subnav a.is-on-dark::before,
+.side-subnav a.is-on-dark::after,
+.side-subgroup.is-on-dark::after {
+  border-color: var(--white);
+}
+
 .side-subnav a.is-on-dark[aria-current="location"] {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--ink);
 }
 
 .side-subnav a.is-on-dark:hover,
@@ -622,17 +454,19 @@
 }
 
 
-/* ---------- 4. My story ---------- */
+/* ---------- 4. My story: blue box ---------- */
 .about {
   /* How far the text blocks are pushed right (all 0 on mobile) */
   --about-spacer: 0px;   /* empty column before the text, wide screens only */
-  --about-near: 0px;     /* the three intro paragraphs */
-  --about-far: 0px;      /* the paragraph after the statement, the card */
+  --about-near: 0px;     /* the paragraphs */
 
   display: flex;
   flex-direction: column;
   gap: 96px;
-  padding: 96px var(--gutter) 40px;
+  margin-top: 96px;      /* + the Projects section's 24px = 120px */
+  padding: 96px var(--gutter);
+  background: var(--blue);
+  color: var(--white);
 }
 
 .about p {
@@ -644,50 +478,67 @@
   margin-top: 18px;
 }
 
-/* Big blue statement. Mobile: aligned left and a little smaller */
+/* Research note under the last paragraph: 32px below it, keeps its
+   shape, resting at -2deg. */
+img.research-note {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-top: 32px;
+  transform: rotate(-2deg);
+}
+
+/* About: the big headings' lines and the note slide up and fade in each
+   time they come into view (main.js, section 9). Only when JS adds
+   .slide, which it doesn't do with reduced motion. */
+.slide .statement-line,
+img.research-note.slide {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+img.research-note.slide {
+  transform: translateY(24px) rotate(-2deg);
+}
+
+.slide.is-in .statement-line,
+img.research-note.slide.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s ease-out var(--delay), transform .6s ease-out var(--delay);
+}
+
+img.research-note.slide.is-in {
+  transform: rotate(-2deg);
+}
+
+/* Big statements (the heading and "Curious first."), same type.
+   Mobile: aligned left and a little smaller; the 33px minimum keeps
+   the heading's longest line, "screens for people.", on one line
+   at 320px. */
 .about .statement {
-  font-size: clamp(40px, 10vw, 57px);
+  font-size: clamp(33px, 10vw, 57px);
   line-height: .98;
   letter-spacing: -.045em;
   font-weight: 700;
-  color: var(--blue);
+  color: var(--white);
 }
 
-/* Notebook paper: white with blue ruled lines every 32px and a red
-   margin line. Text inside uses line-height 32px so it sits on the lines.
-   Used by the About card and the "How I work with AI" page. */
-.notebook {
-  --note-margin: 28px;   /* where the red margin line sits */
-  position: relative;
-  background: var(--white) repeating-linear-gradient(#FFFFFF 0 31px, #DDE3F7 31px 32px);
-  box-shadow: 0 2px 0 var(--ink), 0 18px 40px rgba(0, 0, 0, .10);
+/* The heading at the top: one line per span. Lines 1-2 ink, 3-4 white. */
+.statement-line {
+  display: block;
+  color: var(--ink);
 }
 
-.notebook::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: var(--note-margin);
-  width: 1px;
-  height: 100%;
-  background: var(--red);
-}
-
-.note-card {
-  margin-top: 40px;
-  padding: 32px 32px 40px;
-}
-
-.about .note-card p {
-  margin-left: 20px;
-  line-height: 32px;
+.statement-line--white {
+  color: var(--white);
 }
 
 @media (min-width: 900px) {
   /* Left padding = the side menu column */
   .about {
     --about-near: clamp(0px, 8vw, 120px);
-    --about-far: clamp(0px, 22vw, 340px);
     padding-left: var(--side-menu-w);
   }
 
@@ -696,17 +547,19 @@
     margin-left: calc(var(--about-spacer) + var(--about-near));
   }
 
-  /* The paragraph after the statement, and the card under it */
+  /* The paragraph after the statement: same left edge and width
+     as the intro paragraphs */
   .about-far {
-    max-width: 420px;
-    margin-left: calc(var(--about-spacer) + var(--about-far));
+    max-width: 520px;
+    margin-left: calc(var(--about-spacer) + var(--about-near));
   }
 
-  /* Centred in the main column (the area right of the side menu) */
+  /* Centred in the main column (the area right of the side menu).
+     Both big headings, 20px smaller than 6.4vw. */
   .about .statement {
     align-self: center;
     text-align: center;
-    font-size: clamp(48px, 6.4vw, 100px);
+    font-size: clamp(38px, calc(6.4vw - 20px), 80px);
   }
 }
 
@@ -718,19 +571,16 @@
 }
 
 
-/* ---------- 5. What I bring: blue band ---------- */
-/* A normal full-width section, so the blue runs edge to edge and
-   behind the side menu; on desktop the left padding lines the content
-   up with the main column. */
+/* ---------- 5. What I bring ---------- */
+/* On the page background, ink text. On desktop the left padding lines
+   the content up with the main column. */
 .bring-band {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 48px;
-  margin-top: 120px;
-  padding: 96px var(--gutter);
-  background: var(--blue);
-  color: var(--white);
+  padding: 96px var(--gutter) 0;   /* the gap below is set by the CV section */
+  color: var(--ink);
 }
 
 .bring-title {
@@ -754,7 +604,6 @@
   margin-bottom: 14px;
   font-family: var(--font-label);
   font-size: 12px;
-  opacity: .8;
 }
 
 .bring-item-title {
@@ -765,10 +614,11 @@
   font-weight: 500;
 }
 
-.bring-text {
+/* Also used by the AI checklist (6b), so both stay the same size */
+.bring-text,
+.ai-checks li {
   font-size: 15px;
   line-height: 1.5;
-  opacity: .85;
 }
 
 @media (min-width: 600px) {
@@ -790,152 +640,315 @@
 }
 
 
-/* ---------- 6. Education: Education row, then Design | Build | Tools ---------- */
-.skills-section {
-  padding: 120px var(--gutter) 80px;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px 24px;
-  margin-top: 72px;
-  font-size: 17px;
-  line-height: 1.75;
-}
-
-/* Heading with a line that fills the rest of the row */
-.skill-heading {
+/* ---------- 6. CV: the "View my CV" button ---------- */
+/* 64px from the What I bring text to "View my CV", and from "View my CV"
+   to the AI tools band (48px on mobile). --cv-gap is that gap minus the
+   29px the button already has (its 24px padding + the space in its line).
+   Laid out like What I bring: an empty 180px column (::before, the
+   width of the "What I bring" title) + 48px gap, then the button, so
+   it starts where the What I bring items start and wraps under at
+   the same window widths (then it starts at the left edge). */
+/* The AI section (6b) uses the same column, so its content lines up too */
+.cv-section,
+.ai {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-  font-size: 22px;
-  line-height: 1.75;
+  flex-wrap: wrap;
+  column-gap: 48px;
 }
 
-.skill-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--ink);
-}
-
-.education {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  font-size: 17px;
-  line-height: 1.45;
-}
-
-.education strong,
-.education span {
-  display: block;
-}
-
-.education strong {
-  font-weight: 600;
-}
-
-.edu-place {
-  font-size: 13px;
-  color: var(--grey);
-}
-
-.status {
-  font-family: var(--font-label);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
-
-.status--ongoing   { color: var(--blue); }
-.status--completed { color: var(--grey); }
-
-@media (min-width: 600px) {
-  .education {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .skills {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  }
+.cv-section {
+  --cv-gap: calc(48px - 29px);
+  padding: var(--cv-gap) var(--gutter) 0;
 }
 
 @media (min-width: 900px) {
-  .skills-section {
+  .cv-section {
+    --cv-gap: calc(64px - 29px);
+  }
+}
+
+.cv-section::before,
+.ai::before {
+  content: "";
+  flex: 0 0 180px;
+}
+
+.cv-inner,
+.ai-inner {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .cv-section {
     padding-left: var(--side-menu-w);
   }
-
-  .skills-inner {
-    margin-left: clamp(0px, 20vw, 300px);
-  }
-
-  /* Jumping to #skills (the Design | Build | Tools row): leave the
-     same 96px above it that the side menu has */
-  .skills {
-    scroll-margin-top: 96px;
-  }
-}
-
-/* The four schools side by side */
-@media (min-width: 1200px) {
-  .education {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 
-/* ---------- 6b. How I work with AI: notebook page + ticker ---------- */
+/* ---------- 6b. How I work with AI (+ the ticker above it) ---------- */
+/* On the page background, ink text. Its content sits in the same column
+   as the What I bring items and "View my CV" (see section 6). */
 .ai {
-  padding: 40px var(--gutter) 160px;   /* 160px before the footer */
+  padding: 40px var(--gutter) 160px;
+  color: var(--ink);
 }
 
-/* The notebook and the ticker share this width */
-.ai-inner {
-  --ai-pad: clamp(32px, 5vw, 72px);
-  max-width: calc(1040px + 2 * var(--ai-pad));
-}
-
-.ai-page {
-  --note-margin: clamp(20px, 3vw, 44px);
-  padding: 32px var(--ai-pad) 64px;
-  padding-left: calc(var(--ai-pad) + 20px);   /* text starts 20px after the padding */
-  font-size: 17px;
-  line-height: 32px;       /* one ruled line */
-}
-
+/* Same type as the "What I bring" heading */
 .ai-title {
-  margin-bottom: 32px;
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 64px;       /* two ruled lines */
+  font-size: 26px;
+  line-height: 1.1;
   letter-spacing: -.02em;
   font-weight: 700;
 }
 
-/* One blank ruled line between paragraphs */
-.ai-text {
-  margin-bottom: 32px;
-}
-
-/* Checklist: the list's own numbers (1. 2. 3.), in the 36px left
-   column, in the label font and blue */
-.ai-list {
-  list-style: decimal outside;
-  padding-left: 36px;
-}
-
-.ai-list li::marker {
+/* Small labels: "Prompting techniques", "Principle 01"… */
+.ai-label {
   font-family: var(--font-label);
   font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--grey);
+}
+
+/* 1. Heading, then the intro 24px below */
+.ai-top {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 72px;
+}
+
+.ai-intro {
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+/* 2. Prompting techniques + checklist: side by side from 1100px */
+.ai-tools {
+  display: grid;
+  gap: 48px 32px;
+  margin-bottom: 48px;
+}
+
+.ai-tools .ai-label {
+  margin-bottom: 24px;
+}
+
+/* Pills: one column, each with its own tilt; on hover it straightens */
+.ai-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ai-pill {
+  padding: 6px 16px 8px;
+  border-radius: 999px;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  transition: transform .3s;
+}
+
+.ai-pill--outline-blue {
+  background: var(--white);
   color: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--blue);
+  transform: rotate(-2deg);
+}
+
+.ai-pill--ink {
+  background: var(--ink);
+  color: var(--white);
+  transform: rotate(1.5deg);
+}
+
+.ai-pill--blue {
+  background: var(--blue);
+  color: var(--white);
+  transform: rotate(-1.5deg);
+}
+
+.ai-pill--outline-ink {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transform: rotate(2deg);
+}
+
+.ai-pill:hover {
+  transform: rotate(0) scale(1.06);
+}
+
+/* Checklist: a tick badge (32px column, 12px gap) and the text
+   (text size: shared with .bring-text, section 5) */
+.ai-checks li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  transition: transform .3s;
+}
+
+.ai-tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  transition: transform .3s;
+}
+
+.ai-tick svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ai-checks li:nth-child(1) .ai-tick { transform: rotate(-8deg); }
+.ai-checks li:nth-child(2) .ai-tick { transform: rotate(6deg); }
+.ai-checks li:nth-child(3) .ai-tick { transform: rotate(-4deg); }
+.ai-checks li:nth-child(4) .ai-tick { transform: rotate(9deg); }
+.ai-checks li:nth-child(5) .ai-tick { transform: rotate(-6deg); }
+
+.ai-checks li:hover {
+  transform: translateX(6px);
+}
+
+.ai-checks li:hover .ai-tick {
+  transform: rotate(0) scale(1.12);
+}
+
+/* 3. Principles: stacked, no tilt; 3 tilted cards from 1200px
+   (compact sizes from 1200 to 1439px, see below) */
+.ai-principles {
+  display: grid;
+  gap: 32px;
+}
+
+.ai-card {
+  min-height: 340px;
+  padding: 32px;
+  border-radius: 28px;
+  transition: transform .35s;
+}
+
+.ai-card--ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.ai-card--white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.ai-card--blue {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.ai-card--ink .ai-label,
+.ai-card--blue .ai-label {
+  color: var(--white);
+}
+
+.ai-card-text {
+  margin-top: 96px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.ai-card--ink .ai-card-text {
+  max-width: 320px;
+}
+
+.ai-card--white .ai-card-text {
+  max-width: 340px;
+}
+
+.ai-card--blue .ai-card-text {
+  margin-top: 32px;
+}
+
+.ai-card-sub {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+@media (min-width: 1100px) {
+  .ai-tools {
+    grid-template-columns: 5fr 6fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ai-principles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ai-card--ink { transform: rotate(-1.5deg); }
+  .ai-card--white { transform: rotate(1deg) translateY(16px); }
+  .ai-card--blue { transform: rotate(-.8deg); }
+
+  .ai-card:hover {
+    transform: rotate(0) translateY(-6px);
+  }
+}
+
+/* 1200 to 1439px: compact cards, so three fit side by side */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .ai-principles {
+    gap: 20px;
+  }
+
+  .ai-card {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .ai-card-text {
+    margin-top: 72px;
+    font-size: 20px;
+  }
+
+  .ai-card--blue .ai-card-text {
+    margin-top: 24px;
+  }
+
+  .ai-card-sub {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion: hover changes are instant (base.css also does this) */
+@media (prefers-reduced-motion: reduce) {
+  .ai-pill,
+  .ai-checks li,
+  .ai-tick,
+  .ai-card {
+    transition: none;
+  }
 }
 
 /* Ticker: label on the left, names scrolling on the right.
    The track holds two identical lists and slides left by exactly one
    list (-50%), so the loop is seamless. */
+/* Full width, between the CV and How I work with AI. Above: the same
+   gap as the CV section (48px - 29px, 64px - 29px from 900px).
+   Below: 80px + the AI section's 40px = 120px. */
 .ticker {
   display: flex;
+  margin: calc(48px - 29px) 0 80px;
   align-items: center;
   overflow: hidden;
   background: var(--blue);
@@ -1002,12 +1015,19 @@
   .ai {
     padding-left: var(--side-menu-w);
   }
+
+  /* The label starts at the content column; the side menu passes
+     over the plain blue on the left */
+  .ticker {
+    margin-top: calc(64px - 29px);
+    padding-left: var(--side-menu-w);
+  }
 }
 
 
-/* ---------- 7. Project row (Work page list, "Next project" on case pages) ---------- */
+/* ---------- 7. Row ("View my CV" on the homepage, "Next project" on case pages) ---------- */
 /* One big link per project: info block, title, arrow.
-   Work-page extras (peek image) live in work.css. */
+   The CV row's peek image lives in work.css. */
 .row {
   position: relative;
   display: flex;
@@ -1041,15 +1061,6 @@
   margin-bottom: 10px;
   font-family: var(--font-label);
   font-size: 12px;
-}
-
-.row-role {
-  display: block;
-  margin-top: 10px;
-  font-family: var(--font-label);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .06em;
 }
 
 .row-title {

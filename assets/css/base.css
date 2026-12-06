@@ -9,7 +9,7 @@
   --bg: #F7F7F5;        /* page background, plain, no pattern */
   --ink: #0B0B0B;       /* text, footer background */
   --blue: #4666FF;      /* accent, band background */
-  --red: #D42A1F;       /* hover, focus and the notebook margin line */
+  --red: #D42A1F;       /* hover and focus */
   --grey: #555555;      /* secondary labels */
   --white: #FFFFFF;
   --font-sans: 'Geist', system-ui, sans-serif;
@@ -31,9 +31,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Mobile: the sticky header covers the top of the screen,
-     so in-page links stop a little lower. */
-  scroll-padding-top: 110px;
+  /* Mobile: the sticky header (57px) covers the top of the screen,
+     so in-page links stop just below it. */
+  scroll-padding-top: 57px;
 }
 
 body {

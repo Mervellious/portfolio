@@ -289,7 +289,7 @@
    Width (--hero-w), shared by the video and the info row, so the row
    has exactly the video's left and right edges:
    - never closer to the screen edges than the page gutter (the same
-     inset as the header's "MERVE UZUNER"), so the video is never
+     inset as the header's dot), so the video is never
      full-bleed;
    - never taller than the screen below the header (--hero-top, set by
      main.js, initHeroVideo: the distance from the top of the page to
@@ -560,7 +560,7 @@
   margin-top: 14px;
 }
 
-/* Crop-mark corner (echoes the crop marks on the homepage cover column).
+/* Crop-mark corner.
    Decorative ::before in the top-left; the content sits just inside it.
    In a reveal group the corner draws in first, then the content fades up
    (see "Scroll reveal"). */

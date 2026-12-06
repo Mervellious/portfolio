@@ -8,12 +8,11 @@
    ========================================================= */
 
 /* ---------- 1. "View my CV" row ---------- */
-/* A Work row at the skill-heading size (22px), in blue; hover and
+/* A Work row at 22px, in blue; hover and
    focus turn it red like the Work rows. It's a <button>, so the
    browser's button look is reset. */
 .row--cv {
   width: 100%;
-  margin-top: 48px;
   border: 0;
   background: none;
   font: inherit;
@@ -32,13 +31,37 @@
   }
 }
 
-/* Side menu "— CV" (900px and up): the menu highlights the section
-   crossing a line 25% down the screen. The button is short, so a jump
-   to #cv puts it on that line (centred on it), rather than 96px from
-   the top like the other items, where the line would miss it. */
+/* Side menu "CV" (900px and up): the menu highlights the section
+   crossing a line 25% down the screen. The button (and #cv, the box
+   around it) is short, so a jump to #cv puts it on that line (centred
+   on it), rather than 96px from the top like the other items, where
+   the line would miss it. */
 @media (min-width: 900px) {
-  .row--cv {
+  #cv {
     scroll-margin-top: calc(25vh - 43px);
+  }
+}
+
+/* The text and the arrow, together: they keep the row's 24px gap */
+.cv-beat {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transform-origin: center;
+}
+
+/* Slow heartbeat, like the Projects arrows (@keyframes heartbeat is in
+   work.css). It stops on hover, keyboard focus and while the sheet is
+   open, so the hover slide and the peek always start from a still row. */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-beat {
+    animation: heartbeat 2.6s ease-in-out infinite;
+  }
+
+  .row--cv:hover .cv-beat,
+  .row--cv:focus-visible .cv-beat,
+  .row--cv.is-lifted .cv-beat {
+    animation: none;
   }
 }
 
@@ -205,9 +228,9 @@
   transform-origin: 0 0;
 }
 
-/* The CV is one tall image (cv.png, 1630 x 4306), not A4 pages */
+/* The CV is one tall image (cv.png, 1630 x 4996), not A4 pages */
 .cv-pages > .cv-page {
-  aspect-ratio: 1630 / 4306;
+  aspect-ratio: 1630 / 4996;
 }
 
 /* Phone: the sheet fills the screen width, pages full width */

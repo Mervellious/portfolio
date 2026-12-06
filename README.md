@@ -1,6 +1,6 @@
 # Merve Uzuner, Portfolio
 
-My UX/UI design portfolio: a one-page homepage (landing, Work, My story, Education, Skills, How I work with AI) plus case study pages. Plain HTML, CSS and vanilla JavaScript: no frameworks, no build step.
+My UX/UI design portfolio: a one-page homepage (hero, Projects, My story, What I bring, CV, How I work with AI) plus case study pages. Plain HTML, CSS and vanilla JavaScript: no frameworks, no build step.
 
 ## How to run
 
@@ -18,37 +18,44 @@ work/dreamlab.html       the Dreamlab case study
 work/waitwell.html       the WaitWell case study
 studio.html              the Studio page: a hand-drawn studio with the wall images on top
 assets/css/base.css      reset, design tokens (colours, fonts, gutter, side menu width), shared text styles
-assets/css/layout.css    shared parts (header, side menu, footer) + homepage sections
-assets/css/work.css      the homepage's Work section: project rows, lines, hover peek
+assets/css/layout.css    shared parts (header, side menu, footer) + homepage sections (hero, My story…)
+assets/css/work.css      the homepage's Projects section (WaitWell, Dreamlab) + the CV row's hover peek
 assets/css/cv.css        the homepage's "View my CV" row and CV sheet
 assets/css/case.css      patterns shared by the case study pages
 assets/css/studio.css    the Studio stage, wall frames, work sheets and artwork sheets
-assets/js/main.js        cover column (homepage), side menu, hero video, screen strips, CV sheet, Work lines
+assets/js/main.js        hero typed word, side menu, project video and scroll movement (homepage), hero video, screen strips, CV sheet
 assets/js/reveal.js      scroll reveal on the case study pages
 assets/js/studio.js      Studio: wall items open in a sheet (<dialog>)
 assets/cv/               the CV: cv.png (shown in the sheet), cv.pdf (download), cv-peek.png (hover peek)
-assets/img/covers/       the WaitWell cover (homepage column, hover peek, og:image)
-assets/img/dreamlab/     Dreamlab case study images
-assets/img/waitwell/     WaitWell case study images
+assets/img/covers/       the WaitWell cover (the case page's og:image)
+assets/img/research-note.png  the handwritten note under the last About paragraph (it slides up each time it comes into view, main.js)
+assets/img/dreamlab/     Dreamlab case study images, and the homepage laptop (dreamlab_desktop.png)
+assets/img/waitwell/     WaitWell case study images (screens/ also gives the homepage's three phones)
 assets/img/studio/       studio-bg.svg (the drawing), the artworks and the work sheet images
-assets/video/dreamlab/   the homepage cover video, the case study hero video and the patient flow video, with posters
+assets/video/dreamlab/   the homepage project video, the case study hero video and the patient flow video, with posters
 assets/video/waitwell/   the WaitWell hero video and its poster
 ```
 
+Handoff note: "How I work with AI" sits on the page background, after the full-width AI tools ticker. From top to bottom: the heading and an intro paragraph side by side (from 900 px); the prompting techniques as tilted pills next to the prompt checklist with tick badges (side by side from 1100 px); then three principle cards (3 across, slightly tilted, from 1200 px). Below those widths each row stacks. It is no longer notebook-style, and the notebook styles (paper, ruled lines, red margin line) have been removed from the site.
+
 ## Adding a page that uses the side menu
 
-Put `<div class="side-menu-anchor">` with the `<aside class="side-menu">` inside it where the menu should start (at the top of the Work section on the homepage, right after the header on a case study page). `main.js` pins the menu when that anchor reaches the top of the screen. Mark sections with `data-nav="work|about"` (matching each menu link's `data-nav-link`) and dark sections with `data-dark`.
+Put `<div class="side-menu-anchor">` with the `<aside class="side-menu">` inside it where the menu should start (right after the hero on the homepage and on a case study page). `main.js` pins the menu when that anchor reaches the top of the screen. Mark sections with `data-nav="work|about"` (matching each menu link's `data-nav-link`) and dark sections with `data-dark`.
 
-## Homepage covers
+## Homepage hero
 
-The cover column on the homepage has two projects, both set in the `PROJECTS` array at the top of `assets/js/main.js`: name, role, link, cover and alt text all live there.
+The hero types one word at a time after "I'm a/an", with a sentence under it: designer, maker, thinker, observer. The four words and sentences are written in `index.html` (the `.hero-variant--ghost` copies); `main.js` reads them from there, so to change one, edit it in the HTML. The ghost copies are invisible but take up space, so the hero never changes size while the word changes. Screen readers get the h1's `aria-label` and the hidden list under it instead of the animation. With "reduce motion" on, the words just swap, with no typing.
 
-- WaitWell uses an image: `assets/img/covers/waitwell-cover.jpg` (4:5, 1200×1500).
-- Dreamlab uses a looping video, `assets/video/dreamlab/dreamlab-cover.mp4`, with `dreamlab-cover-poster.jpg` as its poster.
+Every page has the same header: the blue dot (back to the top of the homepage), then Work, Studio, About and Contact, on the right. From 900 px it scrolls away with the page and the side menu takes over once the hero has scrolled off; below 900 px it's sticky.
 
-To change a cover, export it at **4:5** (for example 1200×1500 px, so it stays sharp on retina screens) and update its path and `alt` text in `PROJECTS`. A project with `video` (and `poster`) gets a video cover; one with `image` gets an image.
+## Homepage projects
 
-**Work section (homepage):** the hover images are set in `index.html`, one `<img>` in each row's `.row-peek`: `waitwell-cover.jpg` and `dreamlab-cover-poster.jpg`.
+The Projects section (`id="work"`) has one row per case study: title, description, "Case study" and the arrow link on the left, the mockups on the right (both link to the case study).
+
+- **WaitWell:** three phone screens from `assets/img/waitwell/screens/`, stacked by `.mockup--left`, `--right` and `--main` in `work.css`. To change a screen, change the `src` (keep the 532 × 1003 size).
+- **Dreamlab:** a laptop and a phone. The laptop is `assets/img/dreamlab/dreamlab_desktop.png` (transparent background). The phone is the looping video `assets/video/dreamlab/dreamlab_cover.mp4`, with `dreamlab_cover-poster.jpg` (its first frame) as its poster; the video's background isn't transparent, so `work.css` clips it to the phone's shape (`.project-video`). If you re-export the video with a different phone size or position, update that clip. `main.js` plays it only while it's on screen, and never with "reduce motion" on (the poster shows instead).
+
+**Scroll movement (900 px and wider):** as a row passes through the screen, its text moves from 100 px below to 100 px above its place, the mockups from 150 px below to 150 px above, and the images shrink from 1.1 to 1. The values glide towards their targets (10% of the distance per frame), so the movement goes on smoothly for about a second after you stop scrolling. It's off below 900 px, with "reduce motion" on, and for a row whose mockups have wrapped under its text. Add `?debug` to the address (`index.html?debug`) to see in the console whether it's on or off, and why.
 
 ## Studio wall items
 
@@ -61,31 +68,31 @@ On desktop the drawing fills the screen below the header at full height. It is s
 
 ## CV
 
-The homepage's "View my CV" button (`id="cv"`, after the Skills row) opens the CV sheet. The footer CV links open it too: `#cv` on the homepage, `index.html#cv` (or `../index.html#cv`) on the other pages, which scrolls to the button and opens the sheet straight away.
+The homepage's "View my CV" button (after What I bring; `id="cv"` is on the box around it) opens the CV sheet. The footer CV links open it too: `#cv` on the homepage, `index.html#cv` (or `../index.html#cv`) on the other pages, which scrolls to the button and opens the sheet straight away.
 
-The sheet shows `assets/cv/cv.png` (the whole CV as one tall image, 1630 × 4306 px), and the "Download PDF" link downloads `assets/cv/cv.pdf`. The hover peek is `assets/cv/cv-peek.png`: the top of cv.png at 312 × 441 (the 156 × 220 peek at 2×). To update the CV:
+The sheet shows `assets/cv/cv.png` (the whole CV as one tall image, 1630 × 4996 px), and the "Download PDF" link downloads `assets/cv/cv.pdf`. The hover peek is `assets/cv/cv-peek.png`: the top of cv.png at 312 × 441 (the 156 × 220 peek at 2×). To update the CV:
 
 1. Replace `cv.png` and `cv.pdf` (keep the names).
 2. Make a new `cv-peek.png`: crop the top of cv.png to the 312 : 441 shape (full width) and resize it to 312 × 441.
 3. If cv.png's size changed, update `aspect-ratio` in `.cv-pages > .cv-page` (assets/css/cv.css) to its width / height.
 4. Raise the `?v=` number on the three paths (`CV_PAGES` and `CV_PEEK` in assets/js/main.js, the Download link in index.html) so browsers don't show the old CV from cache.
 
-## How the cover column works (short version)
-
-- The two projects are repeated 3 times (6 tiles). The page starts on tile 3, the first tile of the middle copy.
-- Every 3.2 s it scrolls one tile down. It pauses while the mouse is over the column, while the column has keyboard focus, and for 4 s after you scroll it yourself.
-- When scrolling stops in the first or last copy, the script jumps instantly to the same tile in the middle copy. The image and position are identical, so you never see the jump. Transitions are switched off for that one frame.
-- Every tile has the same layout size and is never transformed; the active / inactive look is an opacity and a scale on the image or video inside it. That keeps each tile's snap point fixed. Tile positions and the jump distance are read from the real layout (`offsetTop`), and scroll snapping is switched off while the script scrolls, then back on when the scroll has ended.
-- With "reduce motion" turned on in the OS, there's no auto-advance and all scrolling is instant.
-- From 1100 px wide (two-column hero), the centre tile is exactly as tall as the headline: `main.js` measures from the top of the capitals in the first line to the baseline of the last line, and sets the tile height (width stays 4:5), the gap and the column's position as CSS variables on `.covers`. It measures again on resize and when the fonts load. The tiles above and below are scaled to .78. Below 1100 px the sizes come from the CSS alone.
-
 ## How the side menu works (desktop, 900 px and wider)
 
-- Its main items are Work, Studio, About and Contact. While About is the current item, a sub-list appears under them (My story, What I bring, Education, Skills, How I work with AI), and the sub-item whose section is at the middle of the screen is blue. It starts at the top of the Work section and scrolls up with it. When it reaches the top of the screen it becomes `position: fixed` and stays there to the bottom of the page.
+- Its main items are Work, Studio, About and Contact. The blue dot at the top links to the top of the homepage.
+- Sub-lists are drawn as a tree (a thin blue line with a tick to each sub-item), inside the main nav right under their item:
+  - Homepage: under About (Background, which links to My story; What I bring, CV, How I work with AI). It slides open only while About is the current item, and closes again after.
+  - Case study pages: "On this page", under Work, always open. A sub-item's own sub-headings (e.g. Research's) slide open as a smaller tree only while that sub-item is current.
+  - The sub-item whose section is in view is blue.
+- It appears once the hero heading has scrolled clear of it on the homepage (`data-pin-after=".hero-title"` on the anchor), and once the hero has scrolled away on the case study pages. When it reaches the top of the screen it becomes `position: fixed`, and it fades out before the footer.
 - While it's pinned, the header nav is hidden.
-- An IntersectionObserver turns it white over the blue band and the black footer.
-- The current section's item is blue (white and underlined on dark backgrounds).
+- An IntersectionObserver turns it white over the blue My story box and the blue AI tools band (each item separately, line and ticks too).
+- The current section's item is blue (ink over the blue My story box, where the other items are white).
 - Below 900 px there is no side menu. The header is sticky instead.
+
+## Cache-busting
+
+The pages load the changed CSS and JS with a `?v=` number (for example `main.js?v=3`). When you change one of those files, raise its number on every page that loads it, so visitors don't get the old file from their browser's cache.
 
 ## TODO
 

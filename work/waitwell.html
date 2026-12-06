@@ -18,22 +18,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/base.css?v=5">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=21">
   <link rel="stylesheet" href="../assets/css/case.css">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
-  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/main.js?v=9" defer></script>
 </head>
 <body>
 
   <!-- Header (same as the Work page, Work is the current section) -->
   <header class="site-header mono-label">
-    <p class="brand">
-      <a class="brand-name" href="../index.html" aria-label="Merve Uzuner — home">Merve Uzuner</a>
-      <span class="brand-role">Product Designer · UX/UI Designer</span>
-    </p>
     <nav class="header-nav" aria-label="Main">
+      <a class="dot-link" href="../index.html#top" aria-label="Merve Uzuner, home"><span class="dot"></span></a>
       <a href="../index.html#work" aria-current="true">Work</a>
       <a href="../studio.html">Studio</a>
       <a href="../index.html#my-story">About</a>
@@ -80,33 +77,33 @@
          footer. data-spy: main.js marks the current "On this page" link. -->
     <div class="side-menu-anchor side-menu-anchor--in-page">
       <aside class="side-menu is-hidden" aria-label="Side menu" data-reveal-on-pin inert>
-        <p class="side-name"><a href="../index.html" aria-label="Merve Uzuner — home">Merve Uzuner</a></p>
+        <p class="side-name"><a class="dot-link" href="../index.html#top" aria-label="Merve Uzuner, home"><span class="dot"></span></a></p>
         <nav class="side-nav mono-label" aria-label="Sections">
           <a href="../index.html#work" data-nav-link="work">Work</a>
+          <!-- data-spy-line / data-spy-sub-line: the sections and sub-headings
+               without content are very short, so the "current" lines sit near
+               the top of the screen (see main.js). Both can go once the
+               content is in. -->
+          <nav class="side-subnav" aria-label="On this page" data-spy data-spy-line="5" data-spy-sub-line="130">
+            <a href="#what">What is WaitWell</a>
+            <a href="#why">Why WaitWell</a>
+            <a href="#audience">Who it's for</a>
+            <a href="#problem">The problem</a>
+            <a href="#research">Research</a>
+            <a href="#process">Design process</a>
+            <!-- Design process's sub-headings: shown only while Design process
+                 is the current item (main.js), one marked as you scroll past it -->
+            <div class="side-subgroup" hidden>
+              <a href="#process-ia">Information Architecture</a>
+              <a href="#process-wireframes">Wireframes</a>
+              <a href="#process-user-flow">User flow</a>
+              <a href="#process-iterations">Iterations</a>
+            </div>
+            <a href="#final">Final product</a>
+          </nav>
           <a href="../studio.html">Studio</a>
           <a href="../index.html#my-story">About</a>
           <a href="#contact">Contact</a>
-        </nav>
-        <!-- data-spy-line / data-spy-sub-line: the sections and sub-headings
-             without content are very short, so the "current" lines sit near
-             the top of the screen (see main.js). Both can go once the
-             content is in. -->
-        <nav class="side-subnav" aria-label="On this page" data-spy data-spy-line="5" data-spy-sub-line="130">
-          <a href="#what">— What is WaitWell</a>
-          <a href="#why">— Why WaitWell</a>
-          <a href="#audience">— Who it's for</a>
-          <a href="#problem">— The problem</a>
-          <a href="#research">— Research</a>
-          <a href="#process">— Design process</a>
-          <!-- Design process's sub-headings: shown only while Design process
-               is the current item (main.js), one marked as you scroll past it -->
-          <div class="side-subgroup" hidden>
-            <a href="#process-ia">— Information Architecture</a>
-            <a href="#process-wireframes">— Wireframes</a>
-            <a href="#process-user-flow">— User flow</a>
-            <a href="#process-iterations">— Iterations</a>
-          </div>
-          <a href="#final">— Final product</a>
         </nav>
       </aside>
     </div>

@@ -1,447 +1,163 @@
 /* =========================================================
    main.js
-   1. Cover column: infinite, auto-advancing project column
+   1. Hero: the typed word (homepage)
    2. Side menu: pins on desktop, adapts its colour,
       highlights the section in view
-   3. Work section: hide a row's peek image if it doesn't fit
+   3. Row peeks ("View my CV"): hide the peek if it doesn't fit
    4. Case study hero video: height limit below the header
    5. Screens strip arrow buttons (case studies)
    6. CV: "View my CV" row + CV sheet (homepage)
-   7. Work lines (homepage): draw in when on screen
+   7. Project video (homepage): plays on screen, not with reduced motion
+   8. Projects: text and mockups scroll at their own pace (homepage, desktop)
+   9. About: headings and note slide up into view (homepage)
    ========================================================= */
 
 'use strict';
 
-/* ---------- Project data (edit projects here) ---------- */
-const PROJECTS = [
-  {
-    name: 'WaitWell',
-    role: 'UX/UI Design\nUX Research',
-    href: 'work/waitwell.html',
-    image: 'assets/img/covers/waitwell-cover.jpg',
-    alt: 'WaitWell splash screen: real-time A&E wait updates for NHS patients'
-  },
-  {
-    name: 'Dreamlab',
-    role: 'UX/UI Design\nFrontend Development\nBackend Development',
-    href: 'work/dreamlab.html',
-    // A project with `video` gets a looping video cover instead of an image
-    video: 'assets/video/dreamlab/dreamlab-cover.mp4',
-    poster: 'assets/video/dreamlab/dreamlab-cover-poster.jpg',
-    alt: 'Dreamlab landing page and patient dashboard'
-  }
-];
-
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Debug messages in the console: off by default.
+// Add ?debug to the address to turn them on (e.g. index.html?debug).
+const DEBUG = new URLSearchParams(window.location.search).has('debug');
 
 
 /* =========================================================
-   1. Cover column
+   1. Hero: the typed word (homepage)
+   The four words and sentences come from the hidden "ghost" copies
+   in index.html. The live copy types a word letter by letter, then
+   its sentence fades in, holds, and both fade out; the next word is
+   swapped in while they're hidden.
+   Off screen: the loop stops (no timers left running). Each time the
+   heading comes back into view (scrolling back up, or the Back button
+   restoring the page), it starts over from the first word.
+   Reduced motion: no typing, the word and sentence just swap.
    ========================================================= */
-function initCoverColumn() {
-  const stage = document.querySelector('.cover-stage');
-  const column = document.querySelector('.cover-column');
-  const track = document.querySelector('.cover-track');
-  const nameLabel = document.querySelector('.cover-name');
-  const roleLabel = document.querySelector('.cover-role');
-  if (!column || !track) return;
+function initHeroWords() {
+  const live = document.querySelector('.hero-variant--live');
+  const ghosts = document.querySelectorAll('.hero-variant--ghost');
+  if (!live || !ghosts.length) return;
 
-  // Tile positions are read from the real layout, see tileTop()
-  const COUNT = PROJECTS.length;     // 2 projects
-  const COPIES = 3;                  // the list is repeated 3 times (6 tiles)
-  const START = COUNT;               // index 2 = first tile of the middle copy
-  const AUTO_DELAY = 3200;           // auto-advance interval
-  const USER_PAUSE = 4000;           // pause after the user scrolls
-  const SCROLL_END_DELAY = 180;      // "scrolling has stopped" debounce
-  const TRANSITION_MS = 650;         // tile fade/scale time in layout.css (.6s) + a margin
+  const article = live.querySelector('.hero-article');
+  const word = live.querySelector('.hero-word');
+  const sentence = live.querySelector('.hero-sentence');
 
-  /* --- Build the tiles: 3 copies of the project list ---
-     Only the middle copy is focusable and read by screen readers;
-     the other two copies exist only to make the loop seamless. */
-  const tiles = [];
-  const videos = [];   // video covers (one per copy), tiles[i] ↔ videos[i] or undefined
-  for (let copy = 0; copy < COPIES; copy++) {
-    PROJECTS.forEach((project) => {
-      const link = document.createElement('a');
-      link.className = 'cover-tile';
-      link.href = project.href;
-      link.setAttribute('aria-label', project.name + ' case study');
-      if (copy !== 1) {
-        link.setAttribute('aria-hidden', 'true');
-        link.tabIndex = -1;
-      }
+  const items = Array.from(ghosts).map((ghost) => ({
+    article: ghost.querySelector('.hero-article').textContent,
+    word: ghost.querySelector('.hero-word').textContent,
+    sentence: ghost.querySelector('.hero-sentence').textContent
+  }));
 
-      let media;
-      if (project.video) {
-        // Video cover: muted and looping. It is started by playVideos()
-        // below (not by the autoplay attribute), so it never plays
-        // off screen or when the user prefers reduced motion; then the
-        // poster image shows instead.
-        media = document.createElement('video');
-        media.muted = true;
-        media.loop = true;
-        media.playsInline = true;
-        media.setAttribute('muted', '');
-        media.setAttribute('playsinline', '');
-        media.preload = 'metadata';
-        media.poster = project.poster;
-        media.src = project.video;
-        media.setAttribute('aria-label', project.alt);
-      } else {
-        media = document.createElement('img');
-        media.src = project.image;
-        media.alt = project.alt;
-      }
-      media.width = 300;
-      media.height = 375;
+  // Timings (ms)
+  const START = 400;          // first word, after load
+  const LETTER_GAP = 90;      // between letters
+  const LETTER_TIME = 300;    // one letter's fade + rise
+  const SENTENCE_TIME = 400;  // sentence fade + rise
+  const HOLD = 3200;          // word + sentence fully shown
+  const FADE_OUT = 400;
+  const HIDDEN_WAIT = 450;    // after fading out, before switching
+  const BEFORE_TYPE = 350;    // after switching, before typing
 
-      link.appendChild(media);
-      track.appendChild(link);
-      tiles.push(link);
-      videos.push(project.video ? media : undefined);
-    });
+  let index = 0;
+  let fadeOuts = [];          // the running fade-out animations
+  let timers = [];            // pending timeouts, cleared by stop()
+
+  // setTimeout that stop() can cancel
+  function later(fn, ms) {
+    timers.push(setTimeout(fn, ms));
   }
 
-  /* --- State --- */
-  let activeIndex = -1;     // tile currently in the centre
-  let activeProject = 0;    // 0..1, the labels already show project 0 in the HTML
-  let targetIndex = null;   // where a smooth scroll is heading (for fast key presses)
-  let isHovering = false;
-  let hasFocus = false;
-  let isTouching = false;
-  let isOnScreen = true;
-  let pausedUntil = 0;
-  let scrollEndTimer = null;
-  let lastActiveChange = 0; // when the centre tile last changed (performance.now())
-
-  /* Play the video covers only while the hero is on screen and motion
-     is allowed; otherwise pause them (reduced motion: back to the poster). */
-  function updateVideos() {
-    const shouldPlay = isOnScreen && !document.hidden && !reducedMotion.matches;
-    videos.forEach((video) => {
-      if (!video) return;
-      if (shouldPlay) {
-        const promise = video.play();
-        if (promise) promise.catch(() => {}); // autoplay blocked: poster stays
-      } else if (!video.paused) {
-        video.pause();
-        if (reducedMotion.matches) video.load(); // show the poster again
-      }
-    });
-  }
-  document.addEventListener('visibilitychange', updateVideos);
-  reducedMotion.addEventListener('change', updateVideos);
-
-  /* --- Geometry: always read from the real layout ---
-     tileTop(i) is the scrollTop that puts tile i exactly in the centre
-     of the column. It is the same point the browser snaps to
-     (scroll-snap-align: center), so scrolling there and then switching
-     snapping back on never causes a correction.
-     All tiles have the same layout size; the active / inactive
-     difference is only a transform on the image inside, which doesn't
-     move anything. */
-  function tileTop(index) {
-    const tile = tiles[index];
-    return tile.offsetTop + tile.offsetHeight / 2 - column.clientHeight / 2;
-  }
-
-  // Distance from one tile to the next
-  function pitch() {
-    return tiles[1].offsetTop - tiles[0].offsetTop;
-  }
-
-  // The tile closest to the centre right now
-  function nearestIndex() {
-    const index = Math.round((column.scrollTop - tileTop(0)) / pitch());
-    return Math.max(0, Math.min(tiles.length - 1, index));
-  }
-
-  /* Snapping is switched off while the script scrolls (a smooth scroll
-     and mandatory snapping fight each other: overshoot, then snap back)
-     and switched on again when the scroll has ended. */
-  function setSnap(on) {
-    column.style.scrollSnapType = on ? '' : 'none';
-  }
-
-  // If the tile size changed (resize, headline alignment), put the
-  // current tile back in the centre without animation.
-  let layoutKey = '';
-  function recentre() {
-    const key = pitch() + '/' + column.clientHeight;
-    if (key === layoutKey) return;
-    layoutKey = key;
-    if (activeIndex >= 0) column.scrollTo({ top: tileTop(activeIndex), behavior: 'auto' });
-  }
-
-  /* --- Two-column hero (1100px and wider): match the headline ---
-     The active tile is exactly as tall as the headline's text: from the
-     top of the capitals in the first line to the baseline of the last
-     line. Its vertical centre sits on the headline's centre.
-     The sizes go to CSS as variables on .covers (see layout.css); the
-     crop frame, labels, padding and column height all follow from them.
-     Below 1100px the variables are removed and the CSS sizes apply. */
-  const title = document.querySelector('.hero-title');
-  const covers = document.querySelector('.covers');
-  const twoColumns = window.matchMedia('(min-width: 1100px)');
-  const GAP_RATIO = 0.04;            // gap between tiles = 4% of the tile height
-  const PAD_RATIO = 0.32;            // space above/below the active tile (gap + peek)
-
-  // Zero-size marks at the start and end of the headline; each one
-  // sits on the baseline of its line (styled in layout.css).
-  let firstMark = null;
-  let lastMark = null;
-  if (title && covers) {
-    firstMark = document.createElement('span');
-    lastMark = document.createElement('span');
-    [firstMark, lastMark].forEach((mark) => {
-      mark.className = 'baseline-probe';
-      mark.setAttribute('aria-hidden', 'true');
-    });
-    title.prepend(firstMark);
-    title.append(lastMark);
-  }
-
-  // Height of a capital letter in the headline's font, in px.
-  // Measured on a canvas; if that isn't possible, 0.7em is close.
-  const capCanvas = document.createElement('canvas').getContext('2d');
-  function capHeight() {
-    const style = getComputedStyle(title);
-    if (capCanvas) {
-      capCanvas.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      const ascent = capCanvas.measureText('H').actualBoundingBoxAscent;
-      if (ascent > 0) return ascent;
+  // Put item i in the live copy, one <span> per letter
+  function show(i) {
+    article.textContent = items[i].article;
+    sentence.textContent = items[i].sentence;
+    word.textContent = '';
+    for (const char of items[i].word) {
+      const letter = document.createElement('span');
+      letter.className = 'hero-letter';
+      letter.textContent = char;
+      word.appendChild(letter);
     }
-    return parseFloat(style.fontSize) * 0.7;
   }
 
-  function alignToHeadline() {
-    if (!firstMark) return;
+  function next() {
+    index = (index + 1) % items.length;
+    show(index);
+  }
 
-    if (!twoColumns.matches) {
-      ['--cover-h', '--cover-gap', '--cover-pad', '--cover-shift'].forEach((name) => covers.style.removeProperty(name));
-      recentre();
+  function type() {
+    // The fade-out kept the word and sentence hidden until now
+    fadeOuts.forEach((animation) => animation.cancel());
+    fadeOuts = [];
+    live.classList.add('is-running');
+
+    if (reducedMotion.matches) {
+      later(() => { next(); type(); }, HOLD);
       return;
     }
 
-    // 1. Size: first line's cap top → last line's baseline
-    const capTop = firstMark.getBoundingClientRect().bottom - capHeight();
-    const baseline = lastMark.getBoundingClientRect().bottom;
-    const height = Math.round(baseline - capTop);
-    if (height <= 0) return;
-    covers.style.setProperty('--cover-h', height + 'px');
-    // Whole pixels, so every tile position is a whole pixel too
-    covers.style.setProperty('--cover-gap', Math.round(height * GAP_RATIO) + 'px');
-    covers.style.setProperty('--cover-pad', Math.round(height * PAD_RATIO) + 'px');
-
-    // 2. Position: move the column by the distance between the two centres.
-    // The headline slides up 24px while it fades in on page load; take
-    // that out, so we align with where it ends up.
-    const slide = new DOMMatrixReadOnly(getComputedStyle(title).transform).m42;
-    const headlineCentre = (capTop + baseline) / 2 - slide;
-    const stageBox = stage.getBoundingClientRect();
-    const tileCentre = stageBox.top + stageBox.height / 2;
-    const shift = parseFloat(getComputedStyle(covers).marginTop) + headlineCentre - tileCentre;
-    covers.style.setProperty('--cover-shift', shift + 'px');
-
-    recentre();
-  }
-
-  alignToHeadline();
-  window.addEventListener('resize', alignToHeadline);
-  // The headline's lines change when the web font arrives or the column
-  // gets narrower: measure again.
-  if (document.fonts) {
-    document.fonts.ready.then(alignToHeadline);
-    document.fonts.addEventListener('loadingdone', alignToHeadline);
-  }
-  if (title && 'ResizeObserver' in window) {
-    new ResizeObserver(alignToHeadline).observe(title);
-  }
-
-  /* Scroll the column so tile `index` is centred (snapping off
-     until the scroll has ended, see settle()) */
-  function scrollToTile(index, smooth) {
-    const clamped = Math.max(0, Math.min(tiles.length - 1, index));
-    targetIndex = clamped;
-    setSnap(false);
-    column.scrollTo({
-      top: tileTop(clamped),
-      behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto'
+    const letters = word.querySelectorAll('.hero-letter');
+    const count = letters.length;   // local, so the last letter's delay is right
+    letters.forEach((letter, i) => {
+      letter.animate(
+        [{ opacity: 0, transform: 'translateY(.25em)' }, { opacity: 1, transform: 'none' }],
+        { duration: LETTER_TIME, delay: i * LETTER_GAP, easing: 'ease-out', fill: 'backwards' }
+      );
     });
-    waitForScrollEnd(SCROLL_END_DELAY); // also covers "already there": no scroll events
+
+    // The sentence starts when the last letter has landed
+    const sentenceDelay = (count - 1) * LETTER_GAP + LETTER_TIME;
+    sentence.animate(
+      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+      { duration: SENTENCE_TIME, delay: sentenceDelay, easing: 'ease-out', fill: 'backwards' }
+    );
+
+    later(hide, sentenceDelay + SENTENCE_TIME + HOLD);
   }
 
-  /* Mark the centre tile as active and update the labels */
-  function setActive(index) {
-    if (index === activeIndex || !tiles[index]) return;
-    // Every tile knows where it is relative to the active one:
-    // above (.is-before), centre (.is-active) or below (.is-after).
-    // CSS uses this to shrink inactive covers toward the centre.
-    tiles.forEach((tile, i) => {
-      tile.classList.toggle('is-before', i < index);
-      tile.classList.toggle('is-active', i === index);
-      tile.classList.toggle('is-after', i > index);
-    });
-    activeIndex = index;
-    lastActiveChange = performance.now();
-
-    // Only touch the labels when the project actually changes,
-    // so screen readers don't repeat the same name.
-    const projectIndex = index % COUNT;
-    if (projectIndex !== activeProject) {
-      activeProject = projectIndex;
-      nameLabel.textContent = PROJECTS[projectIndex].name;
-      roleLabel.textContent = PROJECTS[projectIndex].role;
-    }
+  function hide() {
+    // fill: 'forwards' keeps them hidden until type() cancels it
+    fadeOuts = [word, sentence].map((el) =>
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_OUT, easing: 'ease', fill: 'forwards' })
+    );
+    later(() => {
+      next();
+      later(type, BEFORE_TYPE);
+    }, FADE_OUT + HIDDEN_WAIT);
   }
 
-  /* Infinite loop: when scrolling has stopped in the first or last copy,
-     jump to the same tile in the middle copy. For the jump to be
-     invisible, everything on screen must be identical before and after:
-     - distance: the real distance between the two tiles (offsetTop),
-       added to the current scrollTop;
-     - tile states: we wait until the fade/scale of the last change has
-       finished, then switch transitions off for the jump, so the tiles
-       we land on are in exactly the same state as the ones we left;
-     - videos: the three tiles on screen pass their playback position on. */
-  function loopJump(index, jumpTo) {
-    for (let offset = -1; offset <= 1; offset++) {
-      const from = videos[index + offset];
-      const to = videos[jumpTo + offset];
-      if (from && to && Math.abs(to.currentTime - from.currentTime) > 0.04) {
-        to.currentTime = from.currentTime;
-      }
-    }
-
-    setSnap(false);
-    column.classList.add('no-transition');
-    column.scrollTo({
-      top: column.scrollTop + tiles[jumpTo].offsetTop - tiles[index].offsetTop,
-      behavior: 'auto'
-    });
-    setActive(jumpTo);
-    void column.offsetHeight; // force the browser to apply the styles now
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => column.classList.remove('no-transition'));
-    });
+  // Stop everything: timers, and the letter / sentence / fade animations
+  function stop() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    live.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+    fadeOuts = [];
   }
 
-  /* Runs when scrolling has ended: loop jump if needed, snapping back on */
-  function settle() {
-    if (isTouching) return; // wait until the finger is lifted
-    targetIndex = null;
-
-    const index = nearestIndex();
-    let jumpTo = index;
-    if (index < START) jumpTo = index + COUNT;
-    else if (index >= START + COUNT) jumpTo = index - COUNT;
-
-    if (jumpTo !== index) {
-      // Tiles still fading / scaling: jump when they have finished
-      const wait = TRANSITION_MS - (performance.now() - lastActiveChange);
-      if (wait > 0) {
-        setSnap(true);
-        waitForScrollEnd(wait);
-        return;
-      }
-      loopJump(index, jumpTo);
-    }
-    setSnap(true);
+  // Start over from the first word. Without .is-running the live word
+  // and sentence are hidden (CSS) until type() runs.
+  function start() {
+    stop();
+    index = 0;
+    live.classList.remove('is-running');
+    show(0);
+    if (reducedMotion.matches) type();
+    else later(type, START);
   }
 
-  // One timer for "scrolling has ended"; every scroll event restarts it
-  function waitForScrollEnd(delay) {
-    clearTimeout(scrollEndTimer);
-    scrollEndTimer = setTimeout(settle, delay);
-  }
-
-  /* --- Scrolling --- */
-  column.addEventListener('scroll', () => {
-    setActive(nearestIndex());
-    waitForScrollEnd(SCROLL_END_DELAY);
-  }, { passive: true });
-
-  // Browsers with the scrollend event tell us straight away; the timer
-  // above is the fallback. Ignore it if a script scroll was replaced by
-  // a new one and hasn't arrived yet.
-  column.addEventListener('scrollend', () => {
-    if (targetIndex !== null && Math.abs(column.scrollTop - tileTop(targetIndex)) > 1) return;
-    waitForScrollEnd(0);
-  });
-
-  /* --- Pausing --- */
-
-  // Any user input pauses auto-advance for 4 seconds.
-  // It also turns label announcements on (they're off during autoplay,
-  // so screen readers aren't interrupted every 3 seconds).
-  function pauseForUser() {
-    pausedUntil = Date.now() + USER_PAUSE;
-    nameLabel.setAttribute('aria-live', 'polite');
-  }
-
-  // The user takes over: the browser's own snapping is back in charge
-  column.addEventListener('wheel', () => {
-    targetIndex = null;
-    setSnap(true);
-    pauseForUser();
-  }, { passive: true });
-
-  column.addEventListener('touchstart', () => {
-    isTouching = true;
-    targetIndex = null;
-    setSnap(true);
-    pauseForUser();
-  }, { passive: true });
-
-  ['touchend', 'touchcancel'].forEach((type) => {
-    column.addEventListener(type, () => {
-      isTouching = false;
-      pauseForUser();
-      waitForScrollEnd(SCROLL_END_DELAY);
-    }, { passive: true });
-  });
-
-  // Keyboard: ↑ / ↓ move one tile when the column is focused
-  column.addEventListener('keydown', (event) => {
-    pauseForUser();
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    event.preventDefault();
-    const from = targetIndex !== null ? targetIndex : activeIndex;
-    scrollToTile(from + (event.key === 'ArrowDown' ? 1 : -1), true);
-  });
-
-  // Mouse over the column: pause (mouse only, so a tap doesn't
-  // leave it paused forever on touch screens)
-  stage.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') isHovering = true;
-  });
-  stage.addEventListener('pointerleave', () => { isHovering = false; });
-
-  // Keyboard focus inside the column: pause, so the tile doesn't move away
-  column.addEventListener('focusin', () => { hasFocus = true; });
-  column.addEventListener('focusout', (event) => {
-    if (!column.contains(event.relatedTarget)) hasFocus = false;
-  });
-
-  // Don't animate (or play videos) while the hero is off screen
+  // Runs while the heading is on screen, starts over when it comes back
+  let onScreen = false;
   new IntersectionObserver(([entry]) => {
-    isOnScreen = entry.isIntersecting;
-    updateVideos();
-  }).observe(column);
+    if (entry.isIntersecting === onScreen) return;
+    onScreen = entry.isIntersecting;
+    if (onScreen) start();
+    else stop();
+  }).observe(live.closest('.hero-title'));
 
-  /* --- Auto-advance --- */
-  setInterval(() => {
-    const paused = reducedMotion.matches || isHovering || hasFocus || isTouching ||
-      !isOnScreen || document.hidden || Date.now() < pausedUntil;
-    if (paused) return;
-    nameLabel.setAttribute('aria-live', 'off');
-    scrollToTile(activeIndex + 1, true);
-  }, AUTO_DELAY);
-
-  /* --- Start on the first tile of the middle copy, no animation --- */
-  scrollToTile(START, false);
-  setActive(START);
-  targetIndex = null;
+  // Back button: the page comes back from the browser's cache as it was
+  // left, so start over if the heading is on screen
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && onScreen) start();
+  });
 }
 
 
@@ -453,7 +169,8 @@ function initSideMenu() {
   const anchor = document.querySelector('.side-menu-anchor');
   if (!menu || !anchor) return;
 
-  const links = menu.querySelectorAll('.side-nav a');
+  // Main links only (the sub-lists sit inside .side-nav too)
+  const links = menu.querySelectorAll('.side-nav > a');
   const darkSections = document.querySelectorAll('[data-dark]');
   const navSections = document.querySelectorAll('[data-nav]');
 
@@ -472,9 +189,16 @@ function initSideMenu() {
      (no flicker at the threshold).
      We use the scroll event rather than an IntersectionObserver because it
      runs before each frame is drawn, so pinning and hiding are never a
-     frame late. Same code for both pages. */
+     frame late. Same code for both pages.
+     data-pin-after=".hero-title" (homepage): pin earlier, as soon as that
+     element has scrolled up to 16px above the menu's first item (the red
+     dot), so the menu never sits on top of the hero heading. */
+  const pinAfter = anchor.dataset.pinAfter ? document.querySelector(anchor.dataset.pinAfter) : null;
+  const firstItem = menu.querySelector('.side-name');
+
   function updatePin() {
-    const pinned = anchor.getBoundingClientRect().top <= 0;
+    const pinned = anchor.getBoundingClientRect().top <= 0 || (pinAfter !== null &&
+      pinAfter.getBoundingClientRect().bottom <= firstItem.offsetTop - 16);
     menu.classList.toggle('is-pinned', pinned);
     document.body.classList.toggle('side-menu-pinned', pinned); // hides the header nav
 
@@ -492,26 +216,27 @@ function initSideMenu() {
   window.addEventListener('resize', updatePin);
   updatePin();
 
-  /* --- b. Colour: white over the blue band (homepage) ---
+  /* --- b. Colour: white over the blue My story box (homepage) ---
      Each menu item (the name and every link) checks its own background,
-     because the band's edge can pass through the middle of the menu.
+     because the box's edge can pass through the middle of the menu.
      For each item we watch a 1px line across the screen at the item's
      height. If a dark section crosses that line, the item turns white.
      (The footer doesn't need this: the menu hides before reaching it.) */
-  // The name, the main links, and the sub-list (its line and its links)
+  // The name, the main links, the sub-items, and the sub-item groups
+  // (a group draws the tree line that runs past it)
   const subnavs = [...menu.querySelectorAll('.side-subnav')];
-  const items = [menu.querySelector('.side-name'), ...links, ...subnavs,
-    ...menu.querySelectorAll('.side-subnav a')];
+  const items = [menu.querySelector('.side-name'), ...links,
+    ...menu.querySelectorAll('.side-subnav a, .side-subgroup')];
   let darkObservers = [];
 
   function watchDarkSections() {
     darkObservers.forEach((observer) => observer.disconnect());
-    darkObservers = items.map((item) => {
-      // Item's vertical centre when the menu is pinned (menu top = 0).
-      // For a sub-list it's the top edge: that's where its 1px line is.
-      const line = Math.round(subnavs.includes(item)
-        ? item.offsetTop
-        : item.offsetTop + item.offsetHeight / 2);
+    const menuTop = menu.getBoundingClientRect().top;
+    // Hidden items have no position: skip them (this runs again when they show)
+    darkObservers = items.filter((item) => item.offsetParent).map((item) => {
+      // Item's vertical centre when the menu is pinned (menu top = 0)
+      const box = item.getBoundingClientRect();
+      const line = Math.round(box.top - menuTop + box.height / 2);
       const bottom = Math.max(0, window.innerHeight - line - 1);
       const darkInView = new Set();
 
@@ -541,12 +266,42 @@ function initSideMenu() {
   /* --- c. Active item: follows the section in the middle of the screen ---
      Sections say which item they belong to with data-nav="work|about";
      links say which item they are with data-nav-link="...".
-     Homepage: landing and Work → Work; My story, the blue band, Education,
-     Skills and AI → About. The footer has no item, so About stays current
+     Homepage: the hero and Projects → Work; My story, What I bring,
+     CV and AI → About. The footer has no item, so About stays current
      until the menu hides.
      A sub-list with data-subnav-for="about" is shown only while About is
      the current item (its own links are handled in d. below).
      Case study pages: page content → Work. */
+  /* Opening and closing a sub-list (or a group of sub-headings):
+     its height grows from 0 to full while it fades in, so the items
+     below slide down instead of jumping; closing is the reverse.
+     The -8px margin cancels the menu's 8px gap while it's closed.
+     Reduced motion: instant. */
+  function toggleList(list, hide) {
+    if (list.slideAnimation) list.slideAnimation.cancel();
+    list.hidden = false;
+    const full = list.scrollHeight;
+    const open = { height: `${full}px`, opacity: 1, marginTop: '0px' };
+    const closed = { height: '0px', opacity: 0, marginTop: '-8px' };
+
+    function done() {
+      list.hidden = hide;
+      list.style.overflow = '';
+      list.slideAnimation = null;
+      watchDarkSections(); // items have moved, appeared or gone
+      updatePin();         // the menu's height changed: re-check the footer
+    }
+
+    if (reducedMotion.matches) {
+      done();
+      return;
+    }
+    list.style.overflow = 'hidden';
+    list.slideAnimation = list.animate(hide ? [open, closed] : [closed, open],
+      { duration: 250, easing: 'ease' });
+    list.slideAnimation.onfinish = done;
+  }
+
   const inView = new Set();
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -570,19 +325,11 @@ function initSideMenu() {
     });
 
     // Show the current item's sub-list, hide the others
-    let changed = false;
     subnavs.forEach((subnav) => {
       if (!subnav.dataset.subnavFor) return;
       const hide = subnav.dataset.subnavFor !== current;
-      if (subnav.hidden !== hide) {
-        subnav.hidden = hide;
-        changed = true;
-      }
+      if (subnav.hidden !== hide) toggleList(subnav, hide);
     });
-    if (changed) {
-      watchDarkSections(); // the sub-items now have (or lost) a position
-      updatePin();         // the menu's height changed: re-check the footer
-    }
   }, { rootMargin: '-49% 0px -50% 0px' });
   navSections.forEach((section) => sectionObserver.observe(section));
 
@@ -593,8 +340,8 @@ function initSideMenu() {
      is current (CSS turns it blue). Between sections, e.g. the TL;DR
      after the hero, the previous link simply stays current.
      data-spy-line="25" moves that line from the middle to 25% from the
-     top. The homepage needs it: Education and Skills are two short rows,
-     so after jumping to Education the middle is already in Skills. */
+     top. The homepage needs it: the CV button is a short row, so after
+     jumping to it the middle is already in the next section. */
   const spyNav = menu.querySelector('.side-subnav[data-spy]');
   if (spyNav) {
     // Links inside a .side-subgroup are an item's sub-headings: see e. below
@@ -619,9 +366,9 @@ function initSideMenu() {
       });
       if (!current) return;
 
-      // In a gap inside a section that holds other items' sections (the
-      // homepage's Education holds Skills and CV), the last of those
-      // that has started above the line stays current
+      // In a gap inside a section that holds other items' sections, the
+      // last of those that has started above the line stays current
+      // (no page uses this at the moment; it's kept for nested sections)
       const line = window.innerHeight * spyLine / 100;
       const holder = current.section;
       pairs.forEach((pair) => {
@@ -636,19 +383,13 @@ function initSideMenu() {
 
       // A group of sub-headings shows only while the link just above it
       // is the current one
-      let changed = false;
       groups.forEach((group) => {
         const hide = group.previousElementSibling !== current.link;
         if (group.hidden !== hide) {
-          group.hidden = hide;
-          changed = true;
+          toggleList(group, hide);
+          updateSubHeadings();
         }
       });
-      if (changed) {
-        updateSubHeadings();
-        watchDarkSections(); // items below the group moved
-        updatePin();         // the menu's height changed: re-check the footer
-      }
     }, { rootMargin: `-${spyLine}% 0px -${99 - spyLine}% 0px` });
     pairs.forEach((pair) => spyObserver.observe(pair.section));
 
@@ -691,7 +432,7 @@ function initSideMenu() {
 
 
 /* =========================================================
-   3. Work section: hide a row's peek image if it doesn't fit
+   3. Row peeks ("View my CV"): hide the peek if it doesn't fit
    The peek sits 20px after the row's arrow, so how far right it reaches
    depends on the title's width. If it would stick out past the right
    edge of the main column, that row gets .peek-off (CSS hides its peek).
@@ -838,13 +579,13 @@ function initStripControls() {
    opens it straight away, scrolled to the button.
    ========================================================= */
 
-/* The CV: one tall image (1630 x 4306), and the peek: its top at
+/* The CV: one tall image (1630 x 4996), and the peek: its top at
    312 x 441 (156 x 220 at 2x). ?v= stops browsers showing an old CV
    from cache. A new CV: see "CV" in the README. */
 const CV_PAGES = [
-  'assets/cv/cv.png?v=3'
+  'assets/cv/cv.png?v=4'
 ];
-const CV_PEEK = 'assets/cv/cv-peek.png?v=3';
+const CV_PEEK = 'assets/cv/cv-peek.png?v=4';
 
 // One CV page, alt "CV, page 1 of N". The full-size images get their
 // src later (see initCvSheet), so they don't slow the homepage's load.
@@ -857,7 +598,7 @@ function cvPage(index, total) {
 }
 
 function initCvSheet() {
-  const button = document.getElementById('cv');
+  const button = document.querySelector('.row--cv');
   const dialog = document.querySelector('.cv-view');
   if (!button || !dialog) return;
 
@@ -1066,61 +807,203 @@ function initCvSheet() {
 }
 
 
-initCoverColumn();
+initHeroWords();
 initSideMenu();
 initWorkPeeks();
 initHeroVideo();
 initStripControls();
 initCvSheet();
-initWorkLines();
+initProjectVideos();
+initProjectScroll();
+initSlideUps();
 
 
 /* =========================================================
-   7. Work lines (homepage): each dividing line under a case-study row
-   draws in from the left (work.css) once per page view, when it is
-   actually on screen (threshold .6). The second line starts at
-   least 200ms after the first. Coming back with the Back button
-   (page restored from the back/forward cache) plays them again.
-   Reduced motion: no animation, they're just there.
+   7. Project video (homepage, Dreamlab)
+   Muted and looping. It plays only while it is on screen and
+   motion is allowed; otherwise it pauses (reduced motion: back to
+   the poster). There is no autoplay attribute, so without JS, or
+   with reduced motion, the poster is what you see.
    ========================================================= */
-function initWorkLines() {
-  const lines = Array.from(document.querySelectorAll('.work-section--cases .line'));
-  if (!lines.length || reducedMotion.matches) return;
-  if (!('IntersectionObserver' in window)) {
-    lines.forEach((line) => line.classList.add('is-drawn'));
-    return;
-  }
+function initProjectVideos() {
+  const videos = document.querySelectorAll('.project-video');
+  if (!videos.length) return;
 
-  const GAP = 200;     // ms between one line's start and the next
-  let lastStart = -Infinity;
+  const onScreen = new Set();
+
+  function update(video) {
+    const shouldPlay = onScreen.has(video) && !document.hidden && !reducedMotion.matches;
+    if (shouldPlay) {
+      const promise = video.play();
+      if (promise) promise.catch(() => {});   // autoplay blocked: poster stays
+    } else if (!video.paused) {
+      video.pause();
+      if (reducedMotion.matches) video.load(); // show the poster again
+    }
+  }
+  const updateAll = () => videos.forEach(update);
 
   const observer = new IntersectionObserver((entries) => {
-    entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => lines.indexOf(a.target) - lines.indexOf(b.target))
-      .forEach((entry) => {
-        const now = performance.now();
-        const delay = Math.max(0, lastStart + GAP - now);
-        lastStart = now + delay;
-        entry.target.style.setProperty('--draw-delay', delay + 'ms');
-        entry.target.classList.add('is-drawn');
-        observer.unobserve(entry.target);
-      });
-  }, { threshold: 0.6 });
-
-  function start() {
-    lastStart = -Infinity;
-    lines.forEach((line) => {
-      line.classList.remove('is-drawn');
-      observer.observe(line);
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+      update(entry.target);
     });
+  });
+  videos.forEach((video) => observer.observe(video));
+
+  document.addEventListener('visibilitychange', updateAll);
+  reducedMotion.addEventListener('change', updateAll);
+}
+
+
+/* =========================================================
+   8. Projects scroll at their own pace (homepage, 900px and up)
+   Both columns of each row move while you scroll, by different
+   amounts. p goes from 0 (the row's top reaches the bottom of the
+   screen) to 1 (the row's bottom leaves the top of the screen):
+     text column:    translateY  +100px -> -100px
+     mockup column:  translateY  +150px -> -150px
+     mockup images:  scale        1.1   ->  1     (each image, from its centre)
+   Smoothing: the values aren't applied straight away. Every frame
+   each one moves 10% of the way to its target, so things glide
+   into place and keep moving a moment after the scroll stops. The
+   loop stops when everything is within 0.1px of its target. On load
+   the values start at their targets (no glide, no jump).
+   The row itself is measured (it never moves), so the movement
+   can't feed back into the measurement.
+   Off (no transforms at all) below 900px, with reduced motion, and
+   for a row whose mockups have wrapped under its text (about
+   900-1090px). With ?debug the console says whether it's on or off, and why.
+   ========================================================= */
+function initProjectScroll() {
+  const rows = Array.from(document.querySelectorAll('.project')).map((row) => ({
+    row,
+    name: row.querySelector('.project-title')?.textContent || 'row',
+    text: row.querySelector('.project-text'),
+    media: row.querySelector('.project-media'),
+    images: Array.from(row.querySelectorAll('.mockup, .project-video')),
+    now: null      // current values { text, media, scale }, null = not started
+  })).filter((r) => r.text && r.media);
+  if (!rows.length) return;
+
+  const desktop = window.matchMedia('(min-width: 900px)');
+  const TEXT_MOVE = 100;    // px: +100 -> -100
+  const MEDIA_MOVE = 150;   // px: +150 -> -150
+  const ZOOM = 0.1;         // scale 1.1 -> 1
+  const EASE = 0.1;         // share of the distance covered each frame
+  let frame = 0;
+  let lastReport = '';
+
+  function report(text) {
+    if (!DEBUG || text === lastReport) return;
+    lastReport = text;
+    console.info('[projects] ' + text);
   }
 
-  start();
-  // Restored from the back/forward cache: collapse and play again
-  window.addEventListener('pageshow', (event) => {
-    if (!event.persisted) return;
-    observer.disconnect();
-    start();
+  function clear(r) {
+    r.text.style.transform = '';
+    r.media.style.transform = '';
+    r.images.forEach((img) => { img.style.transform = ''; });
+    r.now = null;
+  }
+
+  // Where each value should be at this scroll position
+  function target(r, screenH) {
+    const rect = r.row.getBoundingClientRect();
+    const p = Math.min(Math.max((screenH - rect.top) / (screenH + rect.height), 0), 1);
+    return {
+      text: TEXT_MOVE * (1 - 2 * p),
+      media: MEDIA_MOVE * (1 - 2 * p),
+      scale: 1 + ZOOM * (1 - p)
+    };
+  }
+
+  function apply(r) {
+    r.text.style.transform = 'translateY(' + r.now.text.toFixed(2) + 'px)';
+    r.media.style.transform = 'translateY(' + r.now.media.toFixed(2) + 'px)';
+    const scale = 'scale(' + r.now.scale.toFixed(4) + ')';
+    r.images.forEach((img) => { img.style.transform = scale; });
+  }
+
+  // One frame: move every value 10% closer to its target.
+  // Returns true while something is still moving.
+  function step(instant) {
+    const screenH = window.innerHeight;
+    let reason = '';
+    if (reducedMotion.matches) reason = 'reduced motion is on (macOS: System Settings > Accessibility > Display > Reduce motion)';
+    else if (!desktop.matches) reason = 'window narrower than 900px';
+
+    let moving = false;
+    const states = [];
+    rows.forEach((r) => {
+      const stacked = r.media.offsetTop >= r.text.offsetTop + r.text.offsetHeight;
+      if (reason || stacked) {
+        if (r.now) clear(r);
+        if (!reason) states.push(r.name + ': off (mockups wrapped under the text)');
+        return;
+      }
+      states.push(r.name + ': on');
+
+      const goal = target(r, screenH);
+      if (!r.now || instant) {
+        r.now = goal;              // first paint: straight to the target
+      } else {
+        ['text', 'media', 'scale'].forEach((key) => {
+          const gap = goal[key] - r.now[key];
+          const done = key === 'scale' ? Math.abs(gap) < 0.0001 : Math.abs(gap) < 0.1;
+          if (done) {
+            r.now[key] = goal[key];
+          } else {
+            r.now[key] += gap * EASE;
+            moving = true;
+          }
+        });
+      }
+      apply(r);
+    });
+
+    report(reason ? 'Scroll movement is OFF: ' + reason + '.'
+                  : 'Scroll movement (text and mockups, smoothed): ' + states.join(', ') + '.');
+    return moving;
+  }
+
+  function loop() {
+    frame = step(false) ? requestAnimationFrame(loop) : 0;
+  }
+
+  // Scroll or resize: (re)start the loop if it has stopped
+  const start = () => {
+    if (!frame) frame = requestAnimationFrame(loop);
+  };
+
+  window.addEventListener('scroll', start, { passive: true });
+  window.addEventListener('resize', start);
+  desktop.addEventListener('change', start);
+  reducedMotion.addEventListener('change', start);
+  step(true);
+}
+
+
+/* =========================================================
+   9. About: the two big headings and the research note slide up,
+   line by line, every time they come into view. Without JS, or
+   with reduced motion, they're simply shown.
+   ========================================================= */
+function initSlideUps() {
+  const items = document.querySelectorAll('[data-slide]');
+  if (!items.length || reducedMotion.matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // 30% visible: play. Completely gone: reset, ready to play again
+      if (entry.intersectionRatio >= 0.3) entry.target.classList.add('is-in');
+      else if (!entry.isIntersecting) entry.target.classList.remove('is-in');
+    });
+  }, { threshold: [0, 0.3] });
+
+  items.forEach((item) => {
+    item.classList.add('slide');   // hides it until it's in view
+    observer.observe(item);
   });
 }

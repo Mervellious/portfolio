@@ -12,8 +12,8 @@
 
 /* ---------- 1. Stage ---------- */
 /* Desktop (960px and up): the stage fills the screen below the header,
-   edge to edge (the header is 78px: 20px padding top and bottom +
-   37.6px of text, measured). Below 960px the stage is 960 x 540 and the
+   edge to edge (the header is 57px: 20px padding top and bottom +
+   the 17px nav line, measured). Below 960px the stage is 960 x 540 and the
    wrapper scrolls sideways, so the frames stay tappable; below 600px
    the stage is narrower and the scroll ends after the last artwork
    (see "Phones" below). */
@@ -33,7 +33,7 @@
 @media (min-width: 960px) {
   .studio {
     width: 100%;
-    height: calc(100svh - 78px);
+    height: calc(100svh - 57px);
     aspect-ratio: auto;
   }
 }
@@ -590,7 +590,7 @@
    (Architects Daughter, site blue). They scale with the drawing the
    same way the note does: --art-u is one drawing unit, worked out from
    the screen because the sheet sits outside the stage (desktop: the
-   stage is the full width and the screen height minus the 78px
+   stage is the full width and the screen height minus the 57px
    header; below 960px it is 960 x 540). Title 31.6 units, description
    24.3 units: 26px and 20px at 1440 x 900; never smaller than 21px
    and 18px. */
@@ -600,7 +600,7 @@
 
 @media (min-width: 960px) {
   .sheet--art {
-    --art-u: calc(min(100svh - 78px, 100vw * 900 / 1750) / 900);
+    --art-u: calc(min(100svh - 57px, 100vw * 900 / 1750) / 900);
   }
 }
 
