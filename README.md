@@ -36,7 +36,7 @@ assets/video/dreamlab/   the homepage project video, the case study hero video a
 assets/video/waitwell/   the WaitWell hero video and its poster
 ```
 
-Handoff note: "How I work with AI" sits on the page background, after the full-width AI tools ticker. From top to bottom: the heading and an intro paragraph side by side (from 900 px); the prompting techniques as tilted pills next to the prompt checklist with tick badges (side by side from 1100 px); then three principle cards (3 across, slightly tilted, from 1200 px). Below those widths each row stacks. It is no longer notebook-style, and the notebook styles (paper, ruled lines, red margin line) have been removed from the site.
+Handoff note: "How I work with AI" sits on the page background, after the full-width AI tools ticker. The heading sits in the left column, like What I bring (above the content below ~1092 px). From top to bottom: an intro paragraph; the prompting techniques as tilted pills next to the prompt checklist with tick badges (side by side from 1100 px); then three principle cards (3 across, slightly tilted, from 1200 px). Below those widths each row stacks. It is no longer notebook-style, and the notebook styles (paper, ruled lines, red margin line) have been removed from the site.
 
 ## Adding a page that uses the side menu
 

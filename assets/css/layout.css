@@ -573,17 +573,23 @@ img.research-note.slide.is-in {
 
 /* ---------- 5. What I bring ---------- */
 /* On the page background, ink text. On desktop the left padding lines
-   the content up with the main column. */
-.bring-band {
+   the content up with the main column. The AI section (6b) uses the
+   same layout: heading in a 180px column, content beside it. */
+.bring-band,
+.ai {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 48px;
+}
+
+.bring-band {
   padding: 96px var(--gutter) 0;   /* the gap below is set by the CV section */
   color: var(--ink);
 }
 
-.bring-title {
+.bring-title,
+.ai-title {
   flex: 0 0 180px;
   font-size: 26px;
   line-height: 1.1;
@@ -648,9 +654,8 @@ img.research-note.slide.is-in {
    width of the "What I bring" title) + 48px gap, then the button, so
    it starts where the What I bring items start and wraps under at
    the same window widths (then it starts at the left edge). */
-/* The AI section (6b) uses the same column, so its content lines up too */
-.cv-section,
-.ai {
+/* The AI section (6b) has its heading in that column (see section 5) */
+.cv-section {
   display: flex;
   flex-wrap: wrap;
   column-gap: 48px;
@@ -667,8 +672,7 @@ img.research-note.slide.is-in {
   }
 }
 
-.cv-section::before,
-.ai::before {
+.cv-section::before {
   content: "";
   flex: 0 0 180px;
 }
@@ -687,19 +691,11 @@ img.research-note.slide.is-in {
 
 
 /* ---------- 6b. How I work with AI (+ the ticker above it) ---------- */
-/* On the page background, ink text. Its content sits in the same column
-   as the What I bring items and "View my CV" (see section 6). */
+/* On the page background, ink text. Laid out like What I bring: the
+   heading in the left column, the content beside it (see section 5). */
 .ai {
   padding: 40px var(--gutter) 160px;
   color: var(--ink);
-}
-
-/* Same type as the "What I bring" heading */
-.ai-title {
-  font-size: 26px;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  font-weight: 700;
 }
 
 /* Small labels: "Prompting techniques", "Principle 01"… */
@@ -712,15 +708,10 @@ img.research-note.slide.is-in {
   color: var(--grey);
 }
 
-/* 1. Heading, then the intro 24px below */
-.ai-top {
-  display: grid;
-  gap: 24px;
-  margin-bottom: 72px;
-}
-
+/* 1. The intro */
 .ai-intro {
   max-width: 640px;
+  margin-bottom: 72px;
   font-size: 19px;
   line-height: 1.45;
 }
