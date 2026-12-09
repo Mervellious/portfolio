@@ -209,7 +209,7 @@
   margin-top: 0;
 }
 
-/* Big blue statement (03 · The problem), left-aligned, one mask per
+/* Big blue statement (Why Dreamlab, WaitWell The problem), left-aligned, one mask per
    line. The longer line is 23.86 × the font size wide; (100vw - 316px)
    is the column at 1400px+ and slightly more than it below, so
    .0411 (= 1 / 24.3, ~2% spare) keeps each line on one line from
@@ -1308,6 +1308,77 @@
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
+}
+
+/* WaitWell 5W's (The problem): one column on phones, a line between
+   items. From 900px: WHAT on the left, centred, beside a 2×2 grid
+   (lines: left edge, centre, right edge and one across the middle) */
+.ww-5w {
+  margin: 64px 0 0;
+}
+
+.ww-5w dt {
+  font-weight: 600;          /* the rest: .mono-label .card-label */
+}
+
+.ww-5w dd {
+  margin: 0;
+  font-size: var(--case-text-size);
+  line-height: var(--case-text-lh);
+}
+
+.ww-5w > div {
+  padding: 24px 0;
+}
+
+.ww-5w > div + div {
+  border-top: 1.5px solid var(--ink);
+}
+
+@media (min-width: 900px) {
+  .ww-5w {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+  }
+
+  .ww-5w > div {
+    padding: 32px;
+  }
+
+  .ww-5w > div + div {
+    border-top: 0;
+  }
+
+  .ww-5w > .ww-5w-what {
+    grid-row: 1 / span 2;
+    align-self: center;
+    padding-left: 0;
+  }
+
+  /* Left edge and centre line */
+  .ww-5w > div:not(.ww-5w-what) {
+    border-left: 1.5px solid var(--ink);
+  }
+
+  /* Right edge */
+  .ww-5w > div:nth-child(3),
+  .ww-5w > div:nth-child(5) {
+    border-right: 1.5px solid var(--ink);
+  }
+
+  /* Line across the middle */
+  .ww-5w > div:nth-child(4),
+  .ww-5w > div:nth-child(5) {
+    border-top: 1.5px solid var(--ink);
+  }
+}
+
+/* Phones: the statement wraps naturally (no line per mask) */
+@media (max-width: 899.98px) {
+  .case-statement--wrap .mask,
+  .case-statement--wrap .mask > span {
+    display: inline;
+  }
 }
 
 /* WaitWell user flow diagrams: full column width, never bigger than
