@@ -409,6 +409,96 @@
   margin-bottom: 6px;
 }
 
+/* WaitWell: focus pills, small, no tilt or hover (they aren't links).
+   The rest of the style: .ai-pill .ai-pill--outline-blue (layout.css) */
+.case-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+  contain: inline-size;    /* never wider than the facts: wraps instead */
+}
+
+/* Optical alignment: the font draws W and C a little in from their
+   box (W: .037em, C: .05em), so both are pulled back by that much and
+   the "W" of WaitWell and the "C" of Case study line up exactly. */
+.hero-info--tight .case-title--text {
+  margin-left: -.037em;
+}
+
+.hero-info--tight .case-kind {
+  margin-left: -.05em;
+}
+
+.ai-pill--small,
+.ai-pill--small:hover {
+  padding: 6px 14px 7px;
+  font-size: 14px;
+  transform: none;
+}
+
+/* WaitWell title area (desktop). The row starts at the content
+   column's left edge (the side menu width, like "What is WaitWell")
+   and ends at the teaser video's right edge, so the facts never go
+   past it. It is a container, so the rules below follow the space it
+   really has (the video gets narrower on short screens):
+   - title | facts 64px after it | pills under both, their row ending
+     at the facts' right edge (it can start further left);
+   - the title shrinks first: its width is about 4.1 × its size, and
+     629px = the 64px gap + the 565px facts row (48px gaps), so
+     (space - 629px) / 4.3 is the size that still fits (min 56px);
+   - with the title at 56px, the facts' gaps go down to 32px;
+   - if even that doesn't fit, everything stacks (title size as before). */
+@media (min-width: 900px) {
+  .hero-info--tight {
+    display: block;
+    width: calc((100% + var(--hero-w)) / 2 - var(--side-menu-w));
+    margin-left: var(--side-menu-w);
+    margin-right: 0;
+    container-type: inline-size;
+  }
+
+  /* Stacked: as wide as the facts (or the title), so the pills wrap
+     inside it; the facts 32px under the title, as before */
+  .hero-info-grid {
+    display: grid;
+    grid-template-columns: max-content;
+  }
+
+  .hero-info--tight .case-facts--row {
+    margin-top: 32px;
+  }
+
+  @container (min-width: 820px) {
+    .hero-info-grid {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    .hero-info--tight .case-title--text {
+      font-size: clamp(56px, min(6vw, (100cqi - 629px) / 4.3), 96px);
+    }
+
+    .hero-info--tight .case-facts--row {
+      margin-top: 0;
+    }
+
+    .hero-info--tight .case-pills {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+  }
+
+  @container (min-width: 820px) and (max-width: 869.98px) {
+    .hero-info--tight .case-facts--row {
+      column-gap: 32px;
+    }
+  }
+}
+
 /* Role: its text is as big as the body paragraphs (the label stays small) */
 .case-fact--role dd {
   font-size: var(--case-text-size);
