@@ -1490,11 +1490,8 @@
   }
 }
 
-/* WaitWell 5W's (The problem) and the personas (Who it's for): one
-   column on phones, a line between items. The 5W's are a box
-   (.ww-5w--row, below); the personas, from 900px, have the intro on
-   the left, centred, beside a 2×2 grid (lines: left edge, centre,
-   right edge and one across the middle) */
+/* WaitWell 5W's (The problem): one column on phones, a line between
+   items; the box and the row are .ww-5w--row, below */
 .ww-5w {
   margin: 64px 0 0;
 }
@@ -1515,59 +1512,6 @@
 
 .ww-5w > div + div {
   border-top: 1.5px solid var(--ink);
-}
-
-@media (min-width: 900px) {
-  /* As wide as the old WaitWell phones row: three phones (each drawn
-     --flow-h × 1.0898 × 532/1003 wide, less .04 × --flow-h on each
-     side, see .flow-shot--shadow) and two gaps */
-  /* The intro column a little wider than each cell */
-  .ww-5w--persona {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
-    max-width: calc(3 * var(--flow-h) * (1.0898 * 532 / 1003 - .08) + 2 * var(--flow-gap));
-  }
-
-  .ww-5w--persona > div {
-    padding: 32px;
-  }
-}
-
-/* Narrower screens: 24px cell padding, so the text keeps some room */
-@media (min-width: 900px) and (max-width: 1199.98px) {
-  .ww-5w--persona > div {
-    padding: 24px;
-  }
-}
-
-@media (min-width: 900px) {
-
-  .ww-5w--persona > div + div {
-    border-top: 0;
-  }
-
-  .ww-5w--persona > .ww-5w-what {
-    grid-row: 1 / span 2;
-    align-self: center;
-    padding-left: 0;
-  }
-
-  /* Left edge and centre line */
-  .ww-5w--persona > div:not(.ww-5w-what) {
-    border-left: 1.5px solid var(--ink);
-  }
-
-  /* Right edge */
-  .ww-5w--persona > div:nth-child(3),
-  .ww-5w--persona > div:nth-child(5) {
-    border-right: 1.5px solid var(--ink);
-  }
-
-  /* Line across the middle */
-  .ww-5w--persona > div:nth-child(4),
-  .ww-5w--persona > div:nth-child(5) {
-    border-top: 1.5px solid var(--ink);
-  }
 }
 
 /* The problem's 5W's: a box with a line between items (one column);
@@ -1592,6 +1536,129 @@
   .ww-5w--row > div + div {
     border-top: 0;
     border-left: 1.5px solid var(--ink);
+  }
+}
+
+/* WaitWell personas. Below 1240px: two cards, 12px apart, the blue
+   one (name, intro) on top and the white one (2×2 grid) under it.
+   From 1240px: one white card, the blue panel on the left (1fr) and
+   the 2×2 grid on the right (2fr). Lines only inside the grid. As
+   wide as the 5W's (--title-right, set by main.js; 760px when not set) */
+.ww-persona {
+  display: grid;
+  gap: 12px;
+  max-width: var(--title-right, 760px);
+  margin-top: 64px;                 /* under the audience list */
+}
+
+.ww-persona + .ww-persona {
+  margin-top: 40px;
+}
+
+.ww-persona-intro,
+.ww-persona-grid {
+  border-radius: 28px;
+}
+
+.ww-persona-intro {
+  padding: 32px;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.ww-persona-name {
+  margin: 0 0 16px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+
+.ww-persona-intro p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ww-persona-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.ww-persona-grid > div {
+  padding: 24px;
+}
+
+/* Line down the middle and one across the middle */
+.ww-persona-grid > div:nth-child(odd) {
+  border-right: 1.5px solid var(--ink);
+}
+
+.ww-persona-grid > div:nth-child(n+3) {
+  border-top: 1.5px solid var(--ink);
+}
+
+.ww-persona-grid dt {
+  margin-bottom: 12px;
+  font-weight: 600;                 /* the rest: .mono-label .card-label */
+}
+
+.ww-persona-grid dd {
+  margin: 0;
+  font-size: var(--case-text-size); /* 17px */
+  line-height: var(--case-text-lh); /* 1.5 */
+  color: var(--ink);
+}
+
+/* Phones: smaller corners, padding and text, so the 2×2 still fits */
+@media (max-width: 699.98px) {
+  .ww-persona-intro,
+  .ww-persona-grid {
+    border-radius: 20px;
+  }
+
+  .ww-persona-intro {
+    padding: 24px;
+  }
+
+  .ww-persona-grid > div {
+    padding: 16px;
+  }
+
+  .ww-persona-grid dd {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1240px) {
+  /* One white card */
+  .ww-persona {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .ww-persona-intro,
+  .ww-persona-grid {
+    border-radius: 0;
+  }
+
+  .ww-persona-intro {
+    padding: 40px;
+  }
+
+  /* Two equal rows that fill the card's height */
+  .ww-persona-grid {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .ww-persona-grid > div {
+    padding: 32px;
   }
 }
 
