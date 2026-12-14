@@ -28,6 +28,10 @@
   /* Smaller body text: Pain points and the Who it's for texts */
   --case-text-sm-size: 16px;
   --case-text-sm-lh: 1.45;
+  /* Phone rows (.flow-row): phone height and the gap between phones.
+     Also used for the WaitWell 5W's width (same as its phones row). */
+  --flow-h: clamp(360px, 36vw, 540px);
+  --flow-gap: clamp(24px, 4vw, 56px);
 }
 
 
@@ -752,10 +756,9 @@
    its screens, all the same height, side by side with equal gaps.
    Below 700px they stack, centred. */
 .flow-row {
-  --flow-h: clamp(360px, 36vw, 540px);
   display: flex;
   align-items: flex-start;
-  gap: clamp(24px, 4vw, 56px);
+  gap: var(--flow-gap);
   margin-top: 64px;
 }
 
@@ -1426,14 +1429,28 @@
 }
 
 @media (min-width: 900px) {
+  /* As wide as the WaitWell phones row above: three phones (each drawn
+     --flow-h × 1.0898 × 532/1003 wide, less .04 × --flow-h on each
+     side, see .flow-shot--shadow) and two gaps */
   .ww-5w {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+    max-width: calc(3 * var(--flow-h) * (1.0898 * 532 / 1003 - .08) + 2 * var(--flow-gap));
   }
 
   .ww-5w > div {
     padding: 32px;
   }
+}
+
+/* Narrower screens: 24px cell padding, so the text keeps some room */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .ww-5w > div {
+    padding: 24px;
+  }
+}
+
+@media (min-width: 900px) {
 
   .ww-5w > div + div {
     border-top: 0;
