@@ -32,6 +32,15 @@
      Also used for the WaitWell 5W's width (same as its phones row). */
   --flow-h: clamp(360px, 36vw, 540px);
   --flow-gap: clamp(24px, 4vw, 56px);
+  /* Corner radius of the WaitWell white cards (personas, 5W's) */
+  --ww-card-radius: 28px;
+}
+
+/* Phones: smaller card corners */
+@media (max-width: 699.98px) {
+  :root {
+    --ww-card-radius: 20px;
+  }
 }
 
 
@@ -1514,12 +1523,14 @@
   border-top: 1.5px solid var(--ink);
 }
 
-/* The problem's 5W's: a box with a line between items (one column);
+/* The problem's 5W's: a white card with a line between items (one column);
    from 1240px one row of five columns, Who and Why wider. As wide as
    the paragraph above (--title-right, set by main.js) */
 .ww-5w--row {
-  border: 1.5px solid var(--ink);
   max-width: var(--title-right, 760px);
+  border-radius: var(--ww-card-radius);
+  overflow: hidden;
+  background: var(--white);
 }
 
 .ww-5w--row > div {
@@ -1557,7 +1568,7 @@
 
 .ww-persona-intro,
 .ww-persona-grid {
-  border-radius: 28px;
+  border-radius: var(--ww-card-radius);
 }
 
 .ww-persona-intro {
@@ -1613,13 +1624,9 @@
   color: var(--ink);
 }
 
-/* Phones: smaller corners, padding and text, so the 2×2 still fits */
+/* Phones: smaller padding and text, so the 2×2 still fits (the
+   corners get smaller through --ww-card-radius) */
 @media (max-width: 699.98px) {
-  .ww-persona-intro,
-  .ww-persona-grid {
-    border-radius: 20px;
-  }
-
   .ww-persona-intro {
     padding: 24px;
   }
@@ -1638,7 +1645,7 @@
   .ww-persona {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 0;
-    border-radius: 28px;
+    border-radius: var(--ww-card-radius);
     overflow: hidden;
     background: var(--white);
   }
