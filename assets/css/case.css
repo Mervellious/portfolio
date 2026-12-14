@@ -669,17 +669,6 @@
   line-height: var(--case-text-sm-lh);
 }
 
-/* Four pain points (WaitWell): two on top, two below; stacked on phones */
-.pain-points--two {
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 600px) {
-  .pain-points--two {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* Research methods */
 .methods {
   --min: 260px;
