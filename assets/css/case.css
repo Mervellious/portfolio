@@ -1441,6 +1441,11 @@
   .ww-5w > div {
     padding: 32px;
   }
+
+  /* Personas: the intro column a little wider than each cell */
+  .ww-5w--persona {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 /* Narrower screens: 24px cell padding, so the text keeps some room */
