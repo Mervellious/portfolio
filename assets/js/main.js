@@ -497,6 +497,33 @@ function initHeroVideo() {
   if (document.fonts) document.fonts.ready.then(measure);
 }
 
+/* WaitWell "What is WaitWell": the phones end at the title area's
+   right edge (the Tools column / pills row). No CSS rule holds that
+   edge, so it is measured here and saved as --title-right on the
+   section. When the title area is stacked (narrow desktop), it is
+   removed and the section uses the full column. */
+function initTitleRight() {
+  const section = document.querySelector('.ww-what');
+  const pills = document.querySelector('.hero-info--tight .case-pills');
+  const grid = document.querySelector('.hero-info--tight .hero-info-grid');
+  if (!section || !pills || !grid) return;
+
+  function measure() {
+    const sideBySide = getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1;
+    if (sideBySide) {
+      const right = pills.getBoundingClientRect().right - section.getBoundingClientRect().left;
+      section.style.setProperty('--title-right', Math.round(right) + 'px');
+    } else {
+      section.style.removeProperty('--title-right');
+    }
+  }
+
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+}
+
 
 /* =========================================================
    5. Screens strip arrow buttons
@@ -811,6 +838,7 @@ initHeroWords();
 initSideMenu();
 initWorkPeeks();
 initHeroVideo();
+initTitleRight();
 initStripControls();
 initCvSheet();
 initProjectVideos();

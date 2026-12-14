@@ -436,8 +436,8 @@
 
 .ai-pill--small,
 .ai-pill--small:hover {
-  padding: 6px 14px 7px;
-  font-size: 14px;
+  padding: 8px 18px 9px;
+  font-size: 18px;
   transform: none;
 }
 
@@ -460,6 +460,11 @@
     margin-left: var(--side-menu-w);
     margin-right: 0;
     container-type: inline-size;
+  }
+
+  /* Pills centred under the title area (title left to Tools right) */
+  .hero-info--tight .case-pills {
+    justify-content: center;
   }
 
   /* Stacked: as wide as the facts (or the title), so the pills wrap
@@ -492,7 +497,6 @@
 
     .hero-info--tight .case-pills {
       grid-column: 1 / -1;
-      justify-content: flex-end;
     }
   }
 
@@ -1401,6 +1405,64 @@
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
+}
+
+/* What is WaitWell: text, then two phones (side by side from 700px).
+   --ww-phone-h = the phone's height (frame only). Each PNG has
+   transparent space for its shadow: drawn taller and pulled back by
+   negative margins, so the box is just the phone (both 0.497 × tall). */
+.ww-what {
+  --ww-phone-h: min(300px, (100vw - 2 * var(--gutter) - 16px) / 2 / .4983);
+}
+
+.ww-what-phones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.ww-phone {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+.ww-phone--sms {
+  height: calc(var(--ww-phone-h) * 1.1739);
+  margin: calc(var(--ww-phone-h) * -.087) calc(var(--ww-phone-h) * -.0826);
+}
+
+.ww-phone--status {
+  height: calc(var(--ww-phone-h) * 1.0914);
+  margin: calc(var(--ww-phone-h) * -.0239) calc(var(--ww-phone-h) * -.0403) calc(var(--ww-phone-h) * -.0675);
+}
+
+@media (min-width: 700px) {
+  .ww-what {
+    --ww-phone-h: clamp(260px, 26vw, 380px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: start;      /* the phones' top = the heading's top */
+  }
+
+  .ww-what-phones {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Phones end at the title area's right edge (Tools), measured by
+     main.js (initTitleRight); the full column if it isn't set */
+  .ww-what {
+    column-gap: 64px;
+    max-width: var(--title-right, none);
+  }
+
+  .ww-what-phones {
+    gap: 24px;
+  }
 }
 
 /* WaitWell 5W's (The problem): one column on phones, a line between
