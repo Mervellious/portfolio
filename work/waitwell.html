@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=22">
-  <link rel="stylesheet" href="../assets/css/case.css?v=6">
+  <link rel="stylesheet" href="../assets/css/case.css?v=7">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=11" defer></script>
@@ -160,13 +160,15 @@
     <section class="case-section" id="audience" aria-labelledby="audience-label">
       <h2 class="section-title" id="audience-label" data-reveal><span class="section-name">Who it's for</span></h2>
       <!-- Same block as Dreamlab's Who it's for (.audience): the intro,
-           then each audience with a small map-pin (decorative) -->
-      <div class="audience" data-reveal-group>
-        <p>WaitWell is designed for anyone attending an NHS A&amp;E department, with a focus on:</p>
-        <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span><strong>Adults over 55</strong>, who are more vulnerable in A&amp;E and may have reduced mobility.</span></p>
-        <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span><strong>Carers and family members</strong> accompanying a patient, who need updates but have no formal role in the system</span></p>
-        <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span><strong>People experiencing anxiety or distress</strong>, for whom uncertainty significantly amplifies their stress</span></p>
-        <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span><strong>Non-native English speakers</strong>, who struggle with clinical language and system-specific terminology</span></p>
+           then each audience. .audience--row: no map-pins, five columns
+           on wide screens -->
+      <div class="audience audience--row" data-reveal-group>
+        <p class="audience-intro">WaitWell is designed for anyone attending an NHS A&amp;E department, with a focus on:</p>
+        <p><span><strong>Adults over 60</strong>, who are more vulnerable in A&amp;E and may need more support during a long wait.</span></p>
+        <p><span><strong>People with mobility or sensory needs</strong>, who may find it hard to move around, read signs or follow spoken updates.</span></p>
+        <p><span><strong>People with mental health conditions</strong> such as anxiety, who may find a crowded, busy room and an open-ended wait especially overwhelming.</span></p>
+        <p><span><strong>Non-native English speakers</strong>, who may struggle with clinical language and system-specific terminology.</span></p>
+        <p><span><strong>Parents and carers of young children</strong>, who are looking after a child in pain or distress while trying to understand how long they'll wait.</span></p>
       </div>
 
       <!-- Personas: same diagram as the 5W's in The problem. The intro

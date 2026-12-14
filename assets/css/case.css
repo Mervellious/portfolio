@@ -627,6 +627,31 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* WaitWell's Who it's for: five groups, no pins. One column on
+   phones, three from 700px, five from 1240px (as wide as the 5W's:
+   --title-right, set by main.js; 760px when not set) */
+.audience--row {
+  max-width: var(--title-right, 760px);
+  margin-left: 0;
+}
+
+@media (min-width: 700px) {
+  .audience--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+
+  .audience--row .audience-intro {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1240px) {
+  .audience--row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 /* Pain points (Who it's for, under their h3) */
 .pain-points {
   --min: 220px;
