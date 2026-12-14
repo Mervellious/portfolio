@@ -500,21 +500,23 @@ function initHeroVideo() {
 /* WaitWell "What is WaitWell": the phones end at the title area's
    right edge (the Tools column / pills row). No CSS rule holds that
    edge, so it is measured here and saved as --title-right on the
-   section. When the title area is stacked (narrow desktop), it is
-   removed and the section uses the full column. */
+   page (also used by The problem: paragraph and 5W's). It is the
+   distance from the content column's left edge. When the title area
+   is stacked (narrow desktop), it is removed and they fall back. */
 function initTitleRight() {
   const section = document.querySelector('.ww-what');
   const pills = document.querySelector('.hero-info--tight .case-pills');
   const grid = document.querySelector('.hero-info--tight .hero-info-grid');
-  if (!section || !pills || !grid) return;
+  const page = section && section.closest('.case-page');
+  if (!section || !pills || !grid || !page) return;
 
   function measure() {
     const sideBySide = getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1;
     if (sideBySide) {
       const right = pills.getBoundingClientRect().right - section.getBoundingClientRect().left;
-      section.style.setProperty('--title-right', Math.round(right) + 'px');
+      page.style.setProperty('--title-right', Math.round(right) + 'px');
     } else {
-      section.style.removeProperty('--title-right');
+      page.style.removeProperty('--title-right');
     }
   }
 

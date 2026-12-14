@@ -1465,9 +1465,11 @@
   }
 }
 
-/* WaitWell 5W's (The problem): one column on phones, a line between
-   items. From 900px: WHAT on the left, centred, beside a 2×2 grid
-   (lines: left edge, centre, right edge and one across the middle) */
+/* WaitWell 5W's (The problem) and the personas (Who it's for): one
+   column on phones, a line between items. The 5W's are a box
+   (.ww-5w--row, below); the personas, from 900px, have the intro on
+   the left, centred, beside a 2×2 grid (lines: left edge, centre,
+   right edge and one across the middle) */
 .ww-5w {
   margin: 64px 0 0;
 }
@@ -1491,60 +1493,87 @@
 }
 
 @media (min-width: 900px) {
-  /* As wide as the WaitWell phones row above: three phones (each drawn
+  /* As wide as the old WaitWell phones row: three phones (each drawn
      --flow-h × 1.0898 × 532/1003 wide, less .04 × --flow-h on each
      side, see .flow-shot--shadow) and two gaps */
-  .ww-5w {
+  /* The intro column a little wider than each cell */
+  .ww-5w--persona {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
     max-width: calc(3 * var(--flow-h) * (1.0898 * 532 / 1003 - .08) + 2 * var(--flow-gap));
   }
 
-  .ww-5w > div {
+  .ww-5w--persona > div {
     padding: 32px;
-  }
-
-  /* Personas: the intro column a little wider than each cell */
-  .ww-5w--persona {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
 /* Narrower screens: 24px cell padding, so the text keeps some room */
 @media (min-width: 900px) and (max-width: 1199.98px) {
-  .ww-5w > div {
+  .ww-5w--persona > div {
     padding: 24px;
   }
 }
 
 @media (min-width: 900px) {
 
-  .ww-5w > div + div {
+  .ww-5w--persona > div + div {
     border-top: 0;
   }
 
-  .ww-5w > .ww-5w-what {
+  .ww-5w--persona > .ww-5w-what {
     grid-row: 1 / span 2;
     align-self: center;
     padding-left: 0;
   }
 
   /* Left edge and centre line */
-  .ww-5w > div:not(.ww-5w-what) {
+  .ww-5w--persona > div:not(.ww-5w-what) {
     border-left: 1.5px solid var(--ink);
   }
 
   /* Right edge */
-  .ww-5w > div:nth-child(3),
-  .ww-5w > div:nth-child(5) {
+  .ww-5w--persona > div:nth-child(3),
+  .ww-5w--persona > div:nth-child(5) {
     border-right: 1.5px solid var(--ink);
   }
 
   /* Line across the middle */
-  .ww-5w > div:nth-child(4),
-  .ww-5w > div:nth-child(5) {
+  .ww-5w--persona > div:nth-child(4),
+  .ww-5w--persona > div:nth-child(5) {
     border-top: 1.5px solid var(--ink);
   }
+}
+
+/* The problem's 5W's: a box with a line between items (one column);
+   from 1240px one row of five columns, Who and Why wider. As wide as
+   the paragraph above (--title-right, set by main.js) */
+.ww-5w--row {
+  border: 1.5px solid var(--ink);
+  max-width: var(--title-right, 760px);
+}
+
+.ww-5w--row > div {
+  padding: 20px;
+}
+
+@media (min-width: 1240px) {
+  .ww-5w--row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  /* A line between columns instead of between rows */
+  .ww-5w--row > div + div {
+    border-top: 0;
+    border-left: 1.5px solid var(--ink);
+  }
+}
+
+/* The problem paragraph: as wide as What is WaitWell (to the phones'
+   and Tools' right edge, set by main.js); 760px when that isn't set */
+.case-body--title-wide {
+  max-width: var(--title-right, 760px);
 }
 
 /* Phones: the statement wraps naturally (no line per mask) */
