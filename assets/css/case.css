@@ -1359,6 +1359,7 @@
 @media (min-width: 900px) {
   .ww-coverage-scroll {
     --ww-name-w: 250px;
+    max-width: var(--title-right, none);   /* as wide as the persona cards */
     overflow-x: visible;
   }
 
