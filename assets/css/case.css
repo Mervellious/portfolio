@@ -28,10 +28,6 @@
   /* Smaller body text: Pain points and the Who it's for texts */
   --case-text-sm-size: 16px;
   --case-text-sm-lh: 1.45;
-  /* Phone rows (.flow-row): phone height and the gap between phones.
-     Also used for the WaitWell 5W's width (same as its phones row). */
-  --flow-h: clamp(360px, 36vw, 540px);
-  --flow-gap: clamp(24px, 4vw, 56px);
   /* Corner radius of the WaitWell white cards (personas, 5W's) */
   --ww-card-radius: 28px;
   /* Lines inside the WaitWell white cards (5W's, personas) */
@@ -424,7 +420,7 @@
   margin-bottom: 6px;
 }
 
-/* WaitWell: focus pills, small, no tilt or hover (they aren't links).
+/* Case focus pills (WaitWell, Dreamlab): small, no tilt or hover (they aren't links).
    The rest of the style: .ai-pill .ai-pill--outline-blue (layout.css) */
 .case-pills {
   display: flex;
@@ -434,11 +430,12 @@
   contain: inline-size;    /* never wider than the facts: wraps instead */
 }
 
-/* Optical alignment: the font draws W and C a little in from their
-   box (W: .037em, C: .05em), so both are pulled back by that much and
-   the "W" of WaitWell and the "C" of Case study line up exactly. */
+/* Optical alignment: the font draws the first letter of the title and
+   the C of "Case study" a little in from their box, so both are pulled
+   back by that much and they line up exactly. --hero-title-nudge is
+   the title's letter (WaitWell's W: .037em; Dreamlab sets its own D). */
 .hero-info--tight .case-title--text {
-  margin-left: -.037em;
+  margin-left: var(--hero-title-nudge, -.037em);
 }
 
 .hero-info--tight .case-kind {
@@ -452,16 +449,18 @@
   transform: none;
 }
 
-/* WaitWell title area (desktop). The row starts at the content
-   column's left edge (the side menu width, like "What is WaitWell")
+/* Case title area (desktop; WaitWell, Dreamlab). The row starts at the
+   content column's left edge (the side menu width, like "What is …")
    and ends at the teaser video's right edge, so the facts never go
    past it. It is a container, so the rules below follow the space it
    really has (the video gets narrower on short screens):
    - title | facts 64px after it | pills under both, their row ending
      at the facts' right edge (it can start further left);
    - the title shrinks first: its width is about 4.1 × its size, and
-     629px = the 64px gap + the 565px facts row (48px gaps), so
-     (space - 629px) / 4.3 is the size that still fits (min 56px);
+     the 64px gap + the 565px facts row (48px gaps) leave the rest, so
+     (space - 64px - 565px) / 4.3 is the size that still fits (min
+     56px). 565px and 4.3 are WaitWell's; a page with other facts or
+     title sets --hero-facts-w and --hero-title-k (Dreamlab, below);
    - with the title at 56px, the facts' gaps go down to 32px;
    - if even that doesn't fit, everything stacks (title size as before). */
 @media (min-width: 900px) {
@@ -489,8 +488,9 @@
     margin-top: 32px;
   }
 
+  /* One row (WaitWell: from 820px; Dreamlab: from 1010px, below) */
   @container (min-width: 820px) {
-    .hero-info-grid {
+    .hero-info--tight:not(.hero-info--dreamlab) .hero-info-grid {
       display: grid;
       grid-template-columns: auto auto;
       justify-content: start;
@@ -498,21 +498,63 @@
       align-items: start;
     }
 
-    .hero-info--tight .case-title--text {
-      font-size: clamp(56px, min(6vw, (100cqi - 629px) / 4.3), 96px);
+    .hero-info--tight:not(.hero-info--dreamlab) .case-title--text {
+      font-size: clamp(56px, min(6vw, (100cqi - 64px - var(--hero-facts-w, 565px)) / var(--hero-title-k, 4.3)), 96px);
     }
 
-    .hero-info--tight .case-facts--row {
+    .hero-info--tight:not(.hero-info--dreamlab) .case-facts--row {
       margin-top: 0;
     }
 
-    .hero-info--tight .case-pills {
+    .hero-info--tight:not(.hero-info--dreamlab) .case-pills {
       grid-column: 1 / -1;
     }
   }
 
   @container (min-width: 820px) and (max-width: 869.98px) {
-    .hero-info--tight .case-facts--row {
+    .hero-info--tight:not(.hero-info--dreamlab) .case-facts--row {
+      column-gap: 32px;
+    }
+  }
+}
+
+/* Dreamlab's title area: wider facts (692px: the Role line and 10
+   tools) and a wider title ("Dreamlab" is about 4.4 × its size), set
+   with the variables above. A container query can't use a variable,
+   so the two points where it switches layout are its own: one row
+   from 960px (the facts' gaps 32px up to 1010px), the same rules as
+   WaitWell's row. */
+.hero-info--dreamlab {
+  --hero-facts-w: 692px;
+  --hero-title-k: 4.5;
+  --hero-title-nudge: -.075em;
+}
+
+@media (min-width: 900px) {
+  @container (min-width: 960px) {
+    .hero-info--dreamlab .hero-info-grid {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: 64px;
+      align-items: start;
+    }
+
+    .hero-info--dreamlab .case-title--text {
+      font-size: clamp(56px, min(6vw, (100cqi - 64px - var(--hero-facts-w)) / var(--hero-title-k)), 96px);
+    }
+
+    .hero-info--dreamlab .case-facts--row {
+      margin-top: 0;
+    }
+
+    .hero-info--dreamlab .case-pills {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: 960px) and (max-width: 1009.98px) {
+    .hero-info--dreamlab .case-facts--row {
       column-gap: 32px;
     }
   }
@@ -781,53 +823,6 @@
   mix-blend-mode: multiply;
 }
 
-/* Row after "What is Dreamlab": the patient flow video and two of
-   its screens, all the same height, side by side with equal gaps.
-   Below 700px they stack, centred. */
-.flow-row {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--flow-gap);
-  margin-top: 64px;
-}
-
-.flow-row > * {
-  flex: 0 0 auto;
-  width: auto;
-  height: var(--flow-h);
-  max-width: 100%;
-}
-
-/* The video file has empty space around its phone (the phone fills
-   about 93% of the frame's height), the two screenshots have none.
-   So the video is drawn a little bigger and pulled back by that empty
-   space: its phone ends up exactly as tall as the other two, with the
-   same gaps. */
-.flow-row > video {
-  height: calc(var(--flow-h) * 1.077);
-  margin: calc(var(--flow-h) * -.023) calc(var(--flow-h) * -.029) calc(var(--flow-h) * -.054) calc(var(--flow-h) * -.031);
-}
-
-/* WaitWell screens in a .flow-row (532×1007 PNGs): the file has
-   transparent space around the phone for its shadow (37px left and
-   right, 22px above, 61px below; the phone itself is 458×924). Same
-   idea as the video: drawn bigger and pulled back by that space, so the
-   phone is exactly --flow-h tall, the first one starts on the left edge
-   of the column and the gaps between phones are the row's own gap. */
-.flow-row > .flow-shot--shadow {
-  height: calc(var(--flow-h) * 1.0898);
-  margin: calc(var(--flow-h) * -.0238) calc(var(--flow-h) * -.04) calc(var(--flow-h) * -.066);
-}
-
-@media (max-width: 699.98px) {
-  .flow-row {
-    --flow-h: 480px;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-  }
-}
-
 /* Diagrams: site map and task flows */
 .diagram-img {
   width: 100%;
@@ -995,8 +990,8 @@
 }
 
 /* WaitWell screens: the PNGs have transparent shadow space around the
-   phone (phone at x 38-494, y 22-942 of 532 x 1003). Same method as
-   .flow-shot--shadow: drawn bigger and pulled back by that space, so the
+   phone (phone at x 38-494, y 22-942 of 532 x 1003). Drawn bigger
+   and pulled back by that space, so the
    visible phone is as wide as a Dreamlab screen's phone (416 of 420px,
    shown at 220px) and the strip's own gap and captions line up. */
 .strip > figure > .strip-shot--shadow {
@@ -1478,47 +1473,63 @@
   }
 }
 
-/* What is WaitWell: text, then two phones (side by side from 700px).
-   --ww-phone-h = the phone's height (frame only). Each PNG has
-   transparent space for its shadow: drawn taller and pulled back by
-   negative margins, so the box is just the phone (both 0.497 × tall). */
-.ww-what {
-  --ww-phone-h: min(300px, (100vw - 2 * var(--gutter) - 16px) / 2 / .4983);
+/* What is WaitWell / What is Dreamlab: text, then two phones (side by
+   side from 700px). --what-phone-h = the phone's height (frame only).
+   Each file has space around the phone (for its shadow): drawn taller
+   and pulled back by negative margins, so the box is just the phone
+   (about 0.49 × as wide as tall). The offsets are per file, below. */
+.case-what {
+  --what-phone-h: min(300px, (100vw - 2 * var(--gutter) - 16px) / 2 / .4983);
 }
 
-.ww-what-phones {
+.case-what-phones {
   display: flex;
   justify-content: center;
   gap: 16px;
   margin-top: 40px;
 }
 
-.ww-phone {
+.case-phone {
   display: block;
   width: auto;
   max-width: none;
 }
 
 .ww-phone--sms {
-  height: calc(var(--ww-phone-h) * 1.1739);
-  margin: calc(var(--ww-phone-h) * -.087) calc(var(--ww-phone-h) * -.0826);
+  height: calc(var(--what-phone-h) * 1.1739);
+  margin: calc(var(--what-phone-h) * -.087) calc(var(--what-phone-h) * -.0826);
 }
 
 .ww-phone--status {
-  height: calc(var(--ww-phone-h) * 1.0914);
-  margin: calc(var(--ww-phone-h) * -.0239) calc(var(--ww-phone-h) * -.0403) calc(var(--ww-phone-h) * -.0675);
+  height: calc(var(--what-phone-h) * 1.0914);
+  margin: calc(var(--what-phone-h) * -.0239) calc(var(--what-phone-h) * -.0403) calc(var(--what-phone-h) * -.0675);
+}
+
+/* Dreamlab: the patient flow video (white background and shadow built
+   in, made page-coloured by .phone-video; phone body 1308px tall in
+   706 × 1408) and the Welcome back screen (no shadow in the file, so
+   it gets one like the video's) */
+.dl-phone--video {
+  height: calc(var(--what-phone-h) * 1.0765);
+  margin: calc(var(--what-phone-h) * -.0229) calc(var(--what-phone-h) * -.026) calc(var(--what-phone-h) * -.0535) calc(var(--what-phone-h) * -.0275);
+}
+
+.dl-phone--welcome {
+  height: calc(var(--what-phone-h) * 1.0047);
+  margin: calc(var(--what-phone-h) * -.0023);
+  filter: drop-shadow(0 calc(var(--what-phone-h) * .02) calc(var(--what-phone-h) * .025) rgba(11, 11, 11, .2));
 }
 
 @media (min-width: 700px) {
-  .ww-what {
-    --ww-phone-h: clamp(260px, 26vw, 380px);
+  .case-what {
+    --what-phone-h: clamp(260px, 26vw, 380px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 40px;
     align-items: start;      /* the phones' top = the heading's top */
   }
 
-  .ww-what-phones {
+  .case-what-phones {
     margin-top: 0;
   }
 }
@@ -1526,12 +1537,12 @@
 @media (min-width: 900px) {
   /* Phones end at the title area's right edge (Tools), measured by
      main.js (initTitleRight); the full column if it isn't set */
-  .ww-what {
+  .case-what {
     column-gap: 64px;
     max-width: var(--title-right, none);
   }
 
-  .ww-what-phones {
+  .case-what-phones {
     gap: 24px;
   }
 }

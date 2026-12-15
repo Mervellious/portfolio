@@ -497,14 +497,14 @@ function initHeroVideo() {
   if (document.fonts) document.fonts.ready.then(measure);
 }
 
-/* WaitWell "What is WaitWell": the phones end at the title area's
+/* Case pages, "What is …": the phones end at the title area's
    right edge (the Tools column / pills row). No CSS rule holds that
    edge, so it is measured here and saved as --title-right on the
    page (also used by The problem: paragraph and 5W's). It is the
    distance from the content column's left edge. When the title area
    is stacked (narrow desktop), it is removed and they fall back. */
 function initTitleRight() {
-  const section = document.querySelector('.ww-what');
+  const section = document.querySelector('.case-what');
   const pills = document.querySelector('.hero-info--tight .case-pills');
   const grid = document.querySelector('.hero-info--tight .hero-info-grid');
   const page = section && section.closest('.case-page');
