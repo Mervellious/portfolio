@@ -414,7 +414,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 40px;
+  margin-top: 24px;
+  margin-bottom: 16px;     /* 156px to "What is …" with the section's 140px */
   contain: inline-size;    /* never wider than the facts: wraps instead */
 }
 
@@ -508,8 +509,9 @@
 }
 
 /* Dreamlab's title area: the same rules and size as WaitWell's, and
-   the row ends at exactly the same x. Its facts have three columns
-   (Role | Type | Timeline, with Tools under Timeline) and are spread
+   the row ends at exactly the same x. Its facts have three columns:
+   Role | Type | Timeline, then Tools under Type and Tech stack under
+   Timeline (6px apart, like a label and its text). They are spread
    across what WaitWell's facts would take, less the extra width of
    its title ("Dreamlab" is about .28em wider than "WaitWell", nudge
    included): 565px wide (517px when the gaps are 32px) minus that. */
@@ -523,6 +525,7 @@
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: space-between;
+    row-gap: 6px;              /* the same as .case-facts dt's margin */
   }
 
   .hero-info--dreamlab .case-fact--role {
@@ -530,6 +533,10 @@
   }
 
   .hero-info--dreamlab .case-fact--tools {
+    grid-column: 2;
+  }
+
+  .hero-info--dreamlab .case-fact--stack {
     grid-column: 3;
   }
 
