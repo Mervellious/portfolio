@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=22">
-  <link rel="stylesheet" href="../assets/css/case.css?v=18">
+  <link rel="stylesheet" href="../assets/css/case.css?v=19">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=12" defer></script>
@@ -172,17 +172,33 @@
         <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span>Individuals living with sleep disorders or mental health conditions who are asked to keep a record of their dreams.</span></p>
       </div>
 
-      <h3 class="case-h3 case-h3--sub" data-reveal>Personas</h3>
-      <div class="personas" data-reveal-group>
-        <div class="card persona">
-          <p class="persona-quote">“I wish I had more control over what happens during my sleep.”</p>
-          <p class="card-text">Matthew, 63, is a teacher in Devon with REM sleep behaviour disorder. He acts out his dreams, sometimes hitting his partner. His doctor wants a consistent dream record; he never knows what to write.</p>
+      <!-- Personas: same cards as WaitWell (.case-persona): blue panel
+           (name, intro), then Says, Thinks, Does and Feels in a 2×2 grid -->
+      <article class="case-persona" aria-labelledby="persona-nora" data-reveal>
+        <div class="case-persona-intro">
+          <h3 class="case-persona-name" id="persona-nora">Nora</h3>
+          <p>Nora, 42, is a clinical psychologist in Munich who uses EMDR, a therapy for trauma. She asks her patients to record their dreams, and they send them through messages, emails and handwritten notes. Sorting them is a job of its own.</p>
         </div>
-        <div class="card persona">
-          <p class="persona-quote">“I want to spend my time on therapy, not paperwork.”</p>
-          <p class="card-text">Nora, 42, is a clinical psychologist in Munich who uses EMDR. Dream notes reach her through messages, emails and handwriting, and sorting them is a job of its own.</p>
+        <dl class="case-persona-grid">
+          <div><dt class="mono-label card-label">Says</dt><dd>I want to spend my time on therapy, not paperwork.</dd></div>
+          <div><dt class="mono-label card-label">Thinks</dt><dd>I need a better way to sort these dream records. It's a big administrative burden, and it takes up so much time.</dd></div>
+          <div><dt class="mono-label card-label">Does</dt><dd>Tries to gather notes from different places into one place on her computer.</dd></div>
+          <div><dt class="mono-label card-label">Feels</dt><dd>Frustrated, stretched for time.</dd></div>
+        </dl>
+      </article>
+
+      <article class="case-persona" aria-labelledby="persona-mariana" data-reveal>
+        <div class="case-persona-intro">
+          <h3 class="case-persona-name" id="persona-mariana">Mariana</h3>
+          <p>Mariana, 34, is an oneirologist (a dream researcher) in London, studying the mechanisms behind lucid dreaming, being aware that you are dreaming. She collects dream reports from participants, but inconsistent, incomplete or subjective entries often make the data hard to validate and analyse reliably.</p>
         </div>
-      </div>
+        <dl class="case-persona-grid">
+          <div><dt class="mono-label card-label">Says</dt><dd>If we want to understand lucid dreaming, we need dream data we can actually trust.</dd></div>
+          <div><dt class="mono-label card-label">Thinks</dt><dd>Many of the dream records I have are unclear. Participants skip details or can't describe their dreams. How can I analyse them?</dd></div>
+          <div><dt class="mono-label card-label">Does</dt><dd>Collects dream records from participants and looks for patterns and signs of lucid dreaming.</dd></div>
+          <div><dt class="mono-label card-label">Feels</dt><dd>Overwhelmed, unsure.</dd></div>
+        </dl>
+      </article>
     </section>
 
     <!-- 04 The problem -->

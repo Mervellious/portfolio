@@ -731,31 +731,6 @@
   transform-origin: top left;
 }
 
-/* Personas: stacked, centred blocks. Each keeps the width a card had
-   in the old two-column grid (min 320px, 32px gap): half the column
-   minus 16px when the column is 672px+ wide, otherwise the full column.
-   A container query reads the column width, so this also holds at
-   900px, where the side menu narrows the column. */
-.personas {
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  gap: 56px;              /* its h3 sets the space above */
-}
-
-.personas .persona {
-  width: 100%;
-  margin-inline: auto;
-  padding-top: 0;
-  border-top: 0;          /* no line above the persona blocks */
-}
-
-@container (min-width: 672px) {
-  .personas .persona {
-    max-width: calc((100% - 32px) / 2);
-  }
-}
-
 /* Card: 2px top line + blue mono label */
 .card {
   padding-top: 18px;
@@ -779,21 +754,6 @@
   font-size: 15px;
   line-height: 1.5;
 }
-
-/* Persona card */
-.persona {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 24px;
-}
-
-.persona-quote {
-  font-size: 22px;
-  line-height: 1.3;
-  color: var(--blue);
-}
-
 
 /* ---------- 6. Phone videos and media rows ---------- */
 /* Phone videos are rendered on pure white. multiply turns the white
