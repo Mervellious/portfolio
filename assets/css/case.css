@@ -34,6 +34,8 @@
   --flow-gap: clamp(24px, 4vw, 56px);
   /* Corner radius of the WaitWell white cards (personas, 5W's) */
   --ww-card-radius: 28px;
+  /* Lines inside the WaitWell white cards (5W's, personas) */
+  --ww-divider: 1px solid var(--ww-line);
 }
 
 /* Phones: smaller card corners */
@@ -1555,7 +1557,7 @@
 }
 
 .ww-5w > div + div {
-  border-top: 1.5px solid var(--ink);
+  border-top: var(--ww-divider);
 }
 
 /* The problem's 5W's: a white card with a line between items (one column);
@@ -1581,7 +1583,7 @@
   /* A line between columns instead of between rows */
   .ww-5w--row > div + div {
     border-top: 0;
-    border-left: 1.5px solid var(--ink);
+    border-left: var(--ww-divider);
   }
 }
 
@@ -1640,11 +1642,11 @@
 
 /* Line down the middle and one across the middle */
 .ww-persona-grid > div:nth-child(odd) {
-  border-right: 1.5px solid var(--ink);
+  border-right: var(--ww-divider);
 }
 
 .ww-persona-grid > div:nth-child(n+3) {
-  border-top: 1.5px solid var(--ink);
+  border-top: var(--ww-divider);
 }
 
 .ww-persona-grid dt {
