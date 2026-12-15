@@ -204,18 +204,6 @@
 }
 
 /* Directly under a section title, the first block needs no extra space */
-/* Dreamlab: section titles shown in capitals (CSS only, so screen
-   readers still read the words normally). h3 sub-headings and the
-   side nav are not affected. */
-.case-page--caps-titles .section-title .section-name {
-  text-transform: uppercase;
-}
-
-/* Dreamlab: section titles at 23px (line-height stays 1.2) */
-.case-page--caps-titles .section-title {
-  font-size: 23px;
-}
-
 .section-title + .case-h3--sub {
   margin-top: 0;
 }
@@ -367,9 +355,9 @@
   margin-top: 40px;
 }
 
-/* Below 900px Role takes the full width, so its longest line
-   ("Designed and built end to end:") never breaks a word onto its own
-   line; Type | Timeline and Tools follow in the two columns. */
+/* Below 900px Role takes the full width, so a long role line never
+   breaks a word onto its own line; Type | Timeline and Tools follow
+   in the two columns. */
 @media (max-width: 899.98px) {
   .case-facts--row > .case-fact--role {
     grid-column: 1 / -1;
@@ -459,8 +447,8 @@
    - the title shrinks first: its width is about 4.1 × its size, and
      the 64px gap + the 565px facts row (48px gaps) leave the rest, so
      (space - 64px - 565px) / 4.3 is the size that still fits (min
-     56px). 565px and 4.3 are WaitWell's; a page with other facts or
-     title sets --hero-facts-w and --hero-title-k (Dreamlab, below);
+     56px). The size is --hero-title-size, so other rules can use it
+     (Dreamlab's facts, below);
    - with the title at 56px, the facts' gaps go down to 32px;
    - if even that doesn't fit, everything stacks (title size as before). */
 @media (min-width: 900px) {
@@ -488,9 +476,10 @@
     margin-top: 32px;
   }
 
-  /* One row (WaitWell: from 820px; Dreamlab: from 1010px, below) */
+  /* One row from 820px */
   @container (min-width: 820px) {
-    .hero-info--tight:not(.hero-info--dreamlab) .hero-info-grid {
+    .hero-info-grid {
+      --hero-title-size: clamp(56px, min(6vw, (100cqi - 64px - var(--hero-facts-w, 565px)) / var(--hero-title-k, 4.3)), 96px);
       display: grid;
       grid-template-columns: auto auto;
       justify-content: start;
@@ -498,64 +487,61 @@
       align-items: start;
     }
 
-    .hero-info--tight:not(.hero-info--dreamlab) .case-title--text {
-      font-size: clamp(56px, min(6vw, (100cqi - 64px - var(--hero-facts-w, 565px)) / var(--hero-title-k, 4.3)), 96px);
+    .hero-info--tight .case-title--text {
+      font-size: var(--hero-title-size);
     }
 
-    .hero-info--tight:not(.hero-info--dreamlab) .case-facts--row {
+    .hero-info--tight .case-facts--row {
       margin-top: 0;
     }
 
-    .hero-info--tight:not(.hero-info--dreamlab) .case-pills {
+    .hero-info--tight .case-pills {
       grid-column: 1 / -1;
     }
   }
 
   @container (min-width: 820px) and (max-width: 869.98px) {
-    .hero-info--tight:not(.hero-info--dreamlab) .case-facts--row {
+    .hero-info--tight .case-facts--row {
       column-gap: 32px;
     }
   }
 }
 
-/* Dreamlab's title area: wider facts (692px: the Role line and 10
-   tools) and a wider title ("Dreamlab" is about 4.4 × its size), set
-   with the variables above. A container query can't use a variable,
-   so the two points where it switches layout are its own: one row
-   from 960px (the facts' gaps 32px up to 1010px), the same rules as
-   WaitWell's row. */
+/* Dreamlab's title area: the same rules and size as WaitWell's, and
+   the row ends at exactly the same x. Its facts have three columns
+   (Role | Type | Timeline, with Tools under Timeline) and are spread
+   across what WaitWell's facts would take, less the extra width of
+   its title ("Dreamlab" is about .28em wider than "WaitWell", nudge
+   included): 565px wide (517px when the gaps are 32px) minus that. */
 .hero-info--dreamlab {
-  --hero-facts-w: 692px;
-  --hero-title-k: 4.5;
   --hero-title-nudge: -.075em;
+  --hero-title-extra: .278;
 }
 
 @media (min-width: 900px) {
-  @container (min-width: 960px) {
-    .hero-info--dreamlab .hero-info-grid {
-      display: grid;
-      grid-template-columns: auto auto;
-      justify-content: start;
-      column-gap: 64px;
-      align-items: start;
-    }
+  .hero-info--dreamlab .case-facts--row {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
 
-    .hero-info--dreamlab .case-title--text {
-      font-size: clamp(56px, min(6vw, (100cqi - 64px - var(--hero-facts-w)) / var(--hero-title-k)), 96px);
-    }
+  .hero-info--dreamlab .case-fact--role {
+    grid-row: span 2;
+  }
 
+  .hero-info--dreamlab .case-fact--tools {
+    grid-column: 3;
+  }
+
+  @container (min-width: 820px) {
     .hero-info--dreamlab .case-facts--row {
-      margin-top: 0;
-    }
-
-    .hero-info--dreamlab .case-pills {
-      grid-column: 1 / -1;
+      width: calc(var(--hero-facts-w, 565px) - var(--hero-title-extra) * var(--hero-title-size));
     }
   }
 
-  @container (min-width: 960px) and (max-width: 1009.98px) {
+  @container (min-width: 820px) and (max-width: 869.98px) {
     .hero-info--dreamlab .case-facts--row {
-      column-gap: 32px;
+      width: calc(var(--hero-facts-w, 565px) - 48px - var(--hero-title-extra) * var(--hero-title-size));
     }
   }
 }
