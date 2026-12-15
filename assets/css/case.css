@@ -1372,63 +1372,108 @@
   }
 }
 
-/* Cards: crop-corner, blue number, the same text size as the pain
-   point cards. One column below 900px. */
-.ww-cards {
+/* Research findings: a light list on the page background, as wide as
+   the comparison table (--title-right; 760px without JS). A light line
+   above the first row and under every row. Each row: "Finding N", the
+   finding, then Insight / Action and the status pill. From 700px the
+   pill sits on the right and Insight / Action are side by side. */
+.ww-findings-list {
+  max-width: var(--title-right, 760px);
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ww-line);
+}
+
+.ww-finding {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--ww-line);
+}
+
+.ww-finding-label {
+  margin: 0 0 10px;
+  font-weight: 600;                   /* the rest: .mono-label .card-label */
+}
+
+.ww-finding-text {
+  max-width: 720px;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ww-finding-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.ww-finding-notes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  font-size: var(--case-text-sm-size);
-  line-height: var(--case-text-sm-lh);
-}
-
-.ww-cards--tools {
-  margin-top: 72px;
-}
-
-.ww-cards--tools .card-label {
-  margin-bottom: 12px;
-}
-
-.ww-cards--features {
-  row-gap: 48px;
-}
-
-@media (min-width: 900px) {
-  .ww-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* The gap: the UK paragraph, then the big statement (case-statement
-   type, centred, wrapping naturally inside a 900px box). The block spans
-   the column, so the paragraph can use the persona text's width and
-   centring (.personas .persona): full width, and half the column minus
-   16px from a 672px column up. Justified, with hyphenation. */
-.ww-gap {
-  container-type: inline-size;
-  margin-top: 120px;
-}
-
-.ww-gap-text {
+  gap: 16px;
   width: 100%;
-  max-width: none;
-  margin: 0 auto 40px;
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  max-width: 760px;
+  margin: 0;
 }
 
-@container (min-width: 672px) {
-  .ww-gap-text {
-    max-width: calc((100% - 32px) / 2);
+.ww-finding-notes dt {
+  margin-bottom: 6px;
+  font-weight: 600;                   /* the rest: .mono-label .card-label */
+}
+
+.ww-finding-notes dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ww-note--insight dd {
+  color: var(--grey);
+}
+
+/* Status pill: small, not tilted, no hover */
+.ww-status {
+  flex: none;
+  margin: 0;
+  padding: 5px 12px 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.ww-status--included {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.ww-status--planned {
+  background: var(--white);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+
+.ww-status--out {
+  color: var(--grey);
+  box-shadow: inset 0 0 0 1.5px var(--ww-line);
+}
+
+@media (min-width: 700px) {
+  .ww-finding-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 24px;
   }
-}
 
-.case-statement.ww-statement {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
+  .ww-finding-notes {
+    flex: 0 1 760px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
 }
 
 /* What is WaitWell: text, then two phones (side by side from 700px).
@@ -1692,13 +1737,6 @@
 .ww-flow-link img {
   width: 100%;
   height: auto;
-}
-
-/* Lead-in before the feature cards */
-.ww-lead {
-  margin-top: 120px;
-  margin-bottom: 40px;
-  font-weight: 600;
 }
 
 

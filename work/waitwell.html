@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=22">
-  <link rel="stylesheet" href="../assets/css/case.css?v=11">
+  <link rel="stylesheet" href="../assets/css/case.css?v=12">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=11" defer></script>
@@ -262,28 +262,76 @@
         </div>
       </div>
 
-      <div class="ww-cards ww-cards--tools" data-reveal-group>
-        <div class="crop-corner"><p class="mono-label card-label">01</p><p>Existing wait-time apps help the user choose where to go, but they stop at the door.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">02</p><p>Check-in and queue systems start at arrival, but they are built mainly around operational efficiency.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">03</p><p>A&amp;E care tracking software in the US came closest, with SMS access and step-by-step guidance.</p></div>
-      </div>
-
-      <div class="ww-gap">
-        <p class="case-body ww-gap-text" lang="en" data-reveal>In the UK, most digital tools in A&amp;E focus on the front door: self check-in, triage and queue position. Full-journey guidance exists in the US and some EU countries, and is only starting to appear in the NHS, inside individual trusts' own apps that patients need to download.</p>
-        <p class="case-statement ww-statement" data-reveal>WaitWell fills this gap: a patient-centred guide from triage to discharge.</p>
-      </div>
-
-      <p class="case-body ww-lead" data-reveal>The research shaped every key feature in WaitWell:</p>
-      <div class="ww-cards ww-cards--features" data-reveal-group>
-        <div class="crop-corner"><p class="mono-label card-label">01</p><p>Explain each step in plain language, not just a queue number.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">02</p><p>Notify patients when their turn is close, so they don't have to listen for their name.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">03</p><p>Send automatic delay messages, so no one is left in silence.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">04</p><p>Let loved ones who can't be there follow the patient's status live.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">05</p><p>Build accessibility into every screen: large text, high contrast and multiple languages.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">06</p><p>Share progress, not results: anything medical is explained by the doctor in person.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">07</p><p>Show which doctor is looking after the patient.</p></div>
-        <div class="crop-corner"><p class="mono-label card-label">08</p><p>Put hospital information in one place: pharmacy, cafés, prayer rooms, interpreter services and PALS.</p></div>
-      </div>
+      <!-- Findings: a light list. Each row: "Finding N", the finding,
+           then Insight and Action (a <dl>, so the labels are read) and
+           the status pill (after them in the reading order) -->
+      <ol class="ww-findings-list" aria-label="Research findings and the design decisions they led to" data-reveal>
+        <li class="ww-finding">
+          <p class="ww-finding-label mono-label card-label">Finding 1</p>
+          <p class="ww-finding-text">Existing check-in and queue systems give patients a queue number, but they don't cover the whole care journey.</p>
+          <div class="ww-finding-bottom">
+            <dl class="ww-finding-notes">
+              <div class="ww-note--insight"><dt class="mono-label card-label">Insight</dt><dd>Patients need help understanding each step of their care, not just their place in the queue.</dd></div>
+              <div><dt class="mono-label card-label">Action</dt><dd>Create a patient-centred guide from triage to discharge. Explain each step in plain language.</dd></div>
+            </dl>
+            <p class="ww-status ww-status--included"><span class="visually-hidden">Status: </span>Included</p>
+          </div>
+        </li>
+        <li class="ww-finding">
+          <p class="ww-finding-label mono-label card-label">Finding 2</p>
+          <p class="ww-finding-text">Wait-time apps share live data on how busy nearby A&amp;Es are, so people can choose where to go. But they stop at the door.</p>
+          <div class="ww-finding-bottom">
+            <dl class="ww-finding-notes">
+              <div class="ww-note--insight"><dt class="mono-label card-label">Insight</dt><dd>Useful before arrival, but the real need starts once patients are inside.</dd></div>
+            </dl>
+            <p class="ww-status ww-status--out"><span class="visually-hidden">Status: </span>Out of scope</p>
+          </div>
+        </li>
+        <li class="ww-finding">
+          <p class="ww-finding-label mono-label card-label">Finding 3</p>
+          <p class="ww-finding-text">Most A&amp;E departments have no patient call screen. Instead, staff call out the name of the next patient.</p>
+          <div class="ww-finding-bottom">
+            <dl class="ww-finding-notes">
+              <div class="ww-note--insight"><dt class="mono-label card-label">Insight</dt><dd>This isn't inclusive: names from other languages are often mispronounced, and people with hearing loss can miss theirs. Patients also feel they can't leave their seat, in case they miss their turn.</dd></div>
+              <div><dt class="mono-label card-label">Action</dt><dd>Send a message to notify patients when their turn is close.</dd></div>
+            </dl>
+            <p class="ww-status ww-status--included"><span class="visually-hidden">Status: </span>Included</p>
+          </div>
+        </li>
+        <li class="ww-finding">
+          <p class="ww-finding-label mono-label card-label">Finding 4</p>
+          <p class="ww-finding-text">Language barriers and medical terms leave some patients unsure of their category.</p>
+          <div class="ww-finding-bottom">
+            <dl class="ww-finding-notes">
+              <div class="ww-note--insight"><dt class="mono-label card-label">Insight</dt><dd>Patients are already in pain or worried about someone they love. Not understanding what's happening adds frustration.</dd></div>
+              <div><dt class="mono-label card-label">Action</dt><dd>Add multilingual support.</dd></div>
+            </dl>
+            <p class="ww-status ww-status--planned"><span class="visually-hidden">Status: </span>To be included</p>
+          </div>
+        </li>
+        <li class="ww-finding">
+          <p class="ww-finding-label mono-label card-label">Finding 5</p>
+          <p class="ww-finding-text">When there's a delay, patients aren't told, so they have to keep going back to the desk to ask for updates.</p>
+          <div class="ww-finding-bottom">
+            <dl class="ww-finding-notes">
+              <div class="ww-note--insight"><dt class="mono-label card-label">Insight</dt><dd>This creates a cycle of stress for both patients and staff. If updates came to patients first, they wouldn't need to ask.</dd></div>
+              <div><dt class="mono-label card-label">Action</dt><dd>Design a delay screen and notify patients when there's a delay.</dd></div>
+            </dl>
+            <p class="ww-status ww-status--included"><span class="visually-hidden">Status: </span>Included</p>
+          </div>
+        </li>
+        <li class="ww-finding">
+          <p class="ww-finding-label mono-label card-label">Finding 6</p>
+          <p class="ww-finding-text">Patients see different staff during their stay but don't know who is responsible for their care.</p>
+          <div class="ww-finding-bottom">
+            <dl class="ww-finding-notes">
+              <div class="ww-note--insight"><dt class="mono-label card-label">Insight</dt><dd>Not knowing who to ask makes patients feel like no one is in charge of their care.</dd></div>
+              <div><dt class="mono-label card-label">Action</dt><dd>Design a separate screen that shows the doctor and the care team.</dd></div>
+            </dl>
+            <p class="ww-status ww-status--included"><span class="visually-hidden">Status: </span>Included</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <!-- Design process -->
