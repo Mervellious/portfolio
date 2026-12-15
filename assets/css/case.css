@@ -1488,52 +1488,52 @@
   }
 }
 
-/* WaitWell 5W's (The problem): one column on phones, a line between
-   items; the box and the row are .ww-5w--row, below */
-.ww-5w {
+/* 5W's (The problem; WaitWell, Dreamlab): one column on phones, a
+   line between items; the box and the row are .case-5w--row, below */
+.case-5w {
   margin: 64px 0 0;
 }
 
-.ww-5w dt {
+.case-5w dt {
   font-weight: 600;          /* the rest: .mono-label .card-label */
 }
 
-.ww-5w dd {
+.case-5w dd {
   margin: 0;
   font-size: var(--case-text-size);
   line-height: var(--case-text-lh);
 }
 
-.ww-5w > div {
+.case-5w > div {
   padding: 24px 0;
 }
 
-.ww-5w > div + div {
+.case-5w > div + div {
   border-top: var(--ww-divider);
 }
 
 /* The problem's 5W's: a white card with a line between items (one column);
    from 1240px one row of five columns, Who and Why wider. As wide as
    the paragraph above (--title-right, set by main.js) */
-.ww-5w--row {
+.case-5w--row {
   max-width: var(--title-right, 760px);
   border-radius: var(--ww-card-radius);
   overflow: hidden;
   background: var(--white);
 }
 
-.ww-5w--row > div {
+.case-5w--row > div {
   padding: 20px;
 }
 
 @media (min-width: 1240px) {
-  .ww-5w--row {
+  .case-5w--row {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
   }
 
   /* A line between columns instead of between rows */
-  .ww-5w--row > div + div {
+  .case-5w--row > div + div {
     border-top: 0;
     border-left: var(--ww-divider);
   }
