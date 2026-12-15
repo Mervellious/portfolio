@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=22">
-  <link rel="stylesheet" href="../assets/css/case.css?v=19">
+  <link rel="stylesheet" href="../assets/css/case.css?v=20">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=12" defer></script>
@@ -166,10 +166,14 @@
     <!-- 03 Who it's for -->
     <section class="case-section" id="audience" aria-labelledby="audience-label">
       <h2 class="section-title" id="audience-label" data-reveal><span class="section-name">Who it's for</span></h2>
-      <!-- Each audience starts with a small map-pin (decorative) -->
-      <div class="audience" data-reveal-group>
-        <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span>Specialists, such as psychologists, neuroscientists and oneirologists, who conduct dream research and need consistent, structured dream data from their patients.</span></p>
-        <p><svg class="audience-pin" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 19C8 19 15 12.6 15 8A7 7 0 0 0 1 8C1 12.6 8 19 8 19Z"/><circle cx="8" cy="8" r="2.5"/></svg><span>Individuals living with sleep disorders or mental health conditions who are asked to keep a record of their dreams.</span></p>
+      <!-- Same block as WaitWell's Who it's for (.audience--row): the
+           intro, then each audience. .audience--four: four columns -->
+      <div class="audience audience--row audience--four" data-reveal-group>
+        <p class="audience-intro">Dreamlab is designed for people who keep a record of their dreams, and the specialists who work with that data, with a focus on:</p>
+        <p><span><strong>Psychologists and therapists</strong> who use dreams in their work and ask their patients to keep a dream record.</span></p>
+        <p><span><strong>Oneirologists (dream researchers)</strong> who collect dream reports from participants and need entries they can validate and analyse.</span></p>
+        <p><span><strong>People with sleep disorders</strong> who are asked by their doctor to keep a record of their dreams.</span></p>
+        <p><span><strong>People with mental health conditions</strong> who record their dreams as part of their therapy.</span></p>
       </div>
 
       <!-- Personas: same cards as WaitWell (.case-persona): blue panel

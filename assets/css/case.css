@@ -649,32 +649,14 @@
   }
 }
 
-/* Pin + text side by side, so wrapped lines stay clear of the pin */
+/* Each text sits in a span inside its p (this used to keep it clear of a pin) */
 .audience p {
   display: flex;
   gap: .6em;
 }
 
-/* Map-pin: blue outline, as tall as a capital letter (about .72em),
-   pushed down so it sits level with the capitals of the first line.
-   The stroke stays 1.5px whatever the icon's size. */
-.audience-pin {
-  flex: none;
-  height: .72em;
-  width: auto;
-  aspect-ratio: 16 / 20;
-  margin-top: calc((var(--case-text-sm-lh) * 1em - .72em) / 2);
-  overflow: visible;
-  color: var(--blue);
-  stroke-width: 1.5px;
-}
-
-.audience-pin * {
-  vector-effect: non-scaling-stroke;
-}
-
-/* WaitWell's Who it's for: five groups, no pins. One column on
-   phones, three from 700px, five from 1240px (as wide as the 5W's:
+/* Who it's for as a row (WaitWell, Dreamlab): no pins. One column
+   on phones, three from 700px, five from 1240px (as wide as the 5W's:
    --title-right, set by main.js; 760px when not set) */
 .audience--row {
   max-width: var(--title-right, 760px);
@@ -695,6 +677,20 @@
 @media (min-width: 1240px) {
   .audience--row {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Dreamlab: four groups. Two columns (2×2) from 700px, four from
+   1240px. Gaps, width and text stay as in .audience--row */
+@media (min-width: 700px) {
+  .audience--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1240px) {
+  .audience--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
