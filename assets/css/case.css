@@ -142,14 +142,7 @@
   font-weight: 600;
 }
 
-/* Centred reading column (Research: What I asked, What I learned) */
-.case-measure {
-  max-width: 760px;
-  margin-inline: auto;
-  padding: 24px 0;
-}
-
-/* Wide grid cap (Research: Methodology, test tasks) */
+/* Wide grid cap (Research: test tasks, changes after testing) */
 .case-wide {
   max-width: 1040px;
 }
@@ -163,44 +156,6 @@
 
 .case-body + .case-body {
   margin-top: 16px;
-}
-
-/* Numbered list (Research: What I learned, What I asked), numbers in blue mono */
-.num-list {
-  max-width: 760px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: num;
-  font-size: var(--case-text-size);
-  line-height: var(--case-text-lh);
-}
-
-/* The number sits in the 36px left padding; the text flows as one paragraph */
-.num-list li {
-  position: relative;
-  padding-left: 36px;
-  counter-increment: num;
-}
-
-.case-body + .num-list {
-  margin-top: 24px;
-}
-
-.num-list li + li {
-  margin-top: 16px;
-}
-
-.num-list li::before {
-  content: counter(num, decimal-leading-zero);
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding-top: .35em;     /* sits on the first line of the 17px text */
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--blue);
 }
 
 /* Directly under a section title, the first block needs no extra space */
@@ -657,12 +612,14 @@
   }
 }
 
-/* Research methods */
+/* Research methods: as wide as the persona cards (--title-right),
+   body text size */
 .methods {
+  max-width: var(--title-right, 760px);
   --min: 260px;
   --gap: 40px 48px;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: var(--case-text-size);
+  line-height: var(--case-text-lh);
 }
 
 .method-step {
@@ -907,31 +864,6 @@
 
 
 /* ---------- 9. Research ---------- */
-
-/* What I asked: a title, then the numbered questions */
-.q-block {
-  display: grid;
-  gap: 20px;
-}
-
-.q-title {
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-}
-
-.num-list--sm {
-  font-size: 16px;
-  line-height: 1.45;
-}
-
-.num-list--sm li + li {
-  margin-top: 14px;
-}
-
-.num-list--sm li::before {
-  padding-top: 3px;
-}
 
 /* Usability test tasks: 1 column, then 2 + 2, then 4 on one row.
    Long tasks wrap inside their column. */
@@ -1290,6 +1222,42 @@
 .case-finding {
   padding: 28px 0;
   border-bottom: 1px solid var(--ww-line);
+}
+
+/* Dreamlab Survey insights: IF and THEN parts, stacked on phones,
+   side by side (32px apart) from 700px. Under the lead-in sentence */
+.dl-insights {
+  margin-top: 24px;
+}
+
+.dl-insight p {
+  margin: 0;
+  font-size: var(--case-text-size); /* 17px */
+  line-height: var(--case-text-lh); /* 1.5 */
+}
+
+.dl-insight .dl-insight-then {
+  margin-top: 12px;              /* under the IF part on phones */
+  color: var(--ink);
+}
+
+/* IF / THEN: blue, bold, uppercase, at the start of the sentence */
+.dl-insight-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+@media (min-width: 700px) {
+  .dl-insight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .dl-insight .dl-insight-then {
+    margin-top: 0;
+  }
 }
 
 .ww-finding-label {
