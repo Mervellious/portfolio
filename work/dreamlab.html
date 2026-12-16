@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=24">
-  <link rel="stylesheet" href="../assets/css/case.css?v=26">
+  <link rel="stylesheet" href="../assets/css/case.css?v=27">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=13" defer></script>
@@ -100,6 +100,7 @@
             <div class="side-subgroup" hidden>
               <a href="#research-methodology">Methodology</a>
               <a href="#research-insights">Survey Insights</a>
+              <a href="#research-guided">Creating the Guided Questions</a>
               <a href="#research-test">Usability Test Tasks</a>
               <a href="#research-findings">Findings</a>
               <a href="#research-improvements">Changes After Testing</a>
@@ -245,6 +246,24 @@
           <p class="dl-insight-then"><span class="dl-insight-label">Then</span> specialists spend less time sorting data and make fewer errors.</p>
         </li>
       </ul>
+
+      <h3 class="case-h3 case-h3--sub case-h3--loose" id="research-guided" data-reveal>From Insights to Questions</h3>
+      <p class="case-body case-body--title-wide" data-reveal>The clinician survey showed me which details specialists need from a dream record. I used them to write the guided questions in the patient's dream entry form.</p>
+      <!-- Same carousel as Final product (.strip), screens the size of
+           the What is Dreamlab phones (.dl-guided) -->
+      <div class="strip dl-guided" id="dl-guided-screens" tabindex="0" role="region" aria-label="Guided question screens, scroll horizontally" data-reveal-group data-reveal-visible-only>
+        <figure><img src="../assets/img/dreamlab/iterations/Q1.png" width="780" height="1688" loading="lazy" alt="Guided question: What part of the dream stands out most to you? With a text box to describe it."></figure>
+        <figure><img src="../assets/img/dreamlab/iterations/Q2.png" width="780" height="1688" loading="lazy" alt="Guided question: Are there any symbols, objects, or recurring elements in your dream? With a text box to describe them."></figure>
+        <figure><img src="../assets/img/dreamlab/iterations/Q3.png" width="780" height="1688" loading="lazy" alt="Guided question: Did anyone appear in your dream? Yes, someone I know; yes, someone I don't know; yes, both; or no. Then a text box for who appeared."></figure>
+        <figure><img src="../assets/img/dreamlab/iterations/Q4.png" width="780" height="1688" loading="lazy" alt="Guided question: In the dream, did you feel more active or more like an observer? Mostly active, mostly observing, both, or not sure."></figure>
+        <figure><img src="../assets/img/dreamlab/iterations/Q5.png" width="780" height="1688" loading="lazy" alt="Guided question: How was your mood the day before the dream? Relaxed, sad, stressed, neutral, emotionally overwhelmed, or not sure."></figure>
+        <figure><img src="../assets/img/dreamlab/iterations/Q6.png" width="780" height="1688" loading="lazy" alt="Guided question: Have you had this dream before? No, yes once before, yes more than once, or not sure."></figure>
+        <figure><img src="../assets/img/dreamlab/iterations/Q7.png" width="780" height="1688" loading="lazy" alt="Guided question: How would you rate your sleep that night? Very poor to very good, with a Submit button."></figure>
+      </div>
+      <div class="strip-controls dl-guided-controls" data-strip-controls="dl-guided-screens" data-reveal>
+        <button class="strip-btn" type="button" data-strip-prev aria-label="Previous screens" aria-controls="dl-guided-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="strip-btn" type="button" data-strip-next aria-label="Next screens" aria-controls="dl-guided-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
 
       <h3 class="case-h3 case-h3--sub case-h3--part" id="research-test" data-reveal>Usability Test Tasks</h3>
       <div class="cols tasks case-wide" data-reveal-group>

@@ -860,6 +860,27 @@
   margin: calc(-22 * var(--shot-s)) calc(-38 * var(--shot-s)) calc(-61 * var(--shot-s));
 }
 
+/* Dreamlab guided questions (Research): screens as tall as the What is
+   Dreamlab phones (same --what-phone-h as .case-what; 780 x 1688 files),
+   strip and arrows as wide as the persona cards. 16px + the strip's
+   8px top padding = 24px from the paragraph, like the insights list. */
+.dl-guided {
+  --what-phone-h: min(300px, (100vw - 2 * var(--gutter) - 16px) / 2 / .4983);
+  --strip-shot-w: calc(var(--what-phone-h) * 780 / 1688);
+  margin-top: 16px;
+}
+
+.dl-guided,
+.dl-guided-controls {
+  max-width: var(--title-right, 760px);
+}
+
+@media (min-width: 700px) {
+  .dl-guided {
+    --what-phone-h: clamp(260px, 26vw, 380px);
+  }
+}
+
 
 /* ---------- 9. Research ---------- */
 
