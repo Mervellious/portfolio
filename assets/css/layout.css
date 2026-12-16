@@ -281,26 +281,27 @@
   background: var(--red);
 }
 
-/* Sub-list as a tree, inside the main nav right under its item:
+/* Sub-list as a dot rail, inside the main nav right under its item:
    the About sub-list on the homepage (under ABOUT), "On this page"
-   on case study pages (under WORK). A thin blue line runs down from
-   under the item, with a short tick to each sub-item. */
+   on case study pages (under WORK). A thin grey line runs down the
+   left, with a dot for each item. Gaps: 11px between sections (27px
+   from the top of one label's text to the next, 16px line height). */
 .side-subnav {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding-left: 24px;
-  /* Room for the 24px indent: the list may use the menu's right
+  gap: 11px;
+  padding-left: 32px;   /* labels 28px from the line, line 4px in */
+  /* Room for the 32px indent: the list may use the menu's right
      padding, up to 12px before the page column */
   align-self: stretch;  /* full width, not just as wide as its text */
   margin-right: calc(12px - var(--gutter));
   font-family: var(--font-label);
   font-size: 11px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .06em;
+  text-transform: none;   /* not uppercase like the main links */
+  letter-spacing: 0;
   color: var(--ink);
 }
 
@@ -319,52 +320,86 @@
   color: var(--blue);
 }
 
-/* The tree lines. Each sub-item draws its own piece:
-   ::before = the line from the item above (or the parent) down to
-   this item's first text line, then the 10px tick to the right;
-   ::after  = the line going on past this item, to the next one
-   (not after the last item, so the line ends at its tick). */
-.side-subnav a::before,
-.side-subnav a::after,
+/* The rail. Each section label draws its own piece:
+   ::before = its dot, centred on the line and on the text line;
+   ::after  = the line from the gap above it down through the label
+   (the first starts at its dot, the last ends at its dot). */
+.side-subnav > a::before,
+.side-subnav > a::after,
 .side-subgroup::after {
   content: "";
   position: absolute;
-  left: -20px;
-  border: 0 solid var(--blue);
-  transition: border-color .3s;
+  transition: background-color .3s;
 }
 
-.side-subnav a::before {
-  top: -8px;
-  width: 10px;
-  height: 16px;            /* down to the middle of the first line */
-  border-left-width: 1px;
-  border-bottom-width: 1px;
+.side-subnav > a::before {
+  left: -30px;
+  top: 5.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #BDBDB8;
+  z-index: 1;           /* above the line */
 }
 
-.side-subnav a:not(:last-child)::after {
-  top: 8px;
+/* Current section: a bigger blue dot */
+.side-subnav > a[aria-current="location"]::before {
+  left: -31px;
+  top: 4.5px;
+  width: 7px;
+  height: 7px;
+  background: var(--blue);
+}
+
+.side-subnav > a::after,
+.side-subgroup::after {
+  left: -28px;
+  width: 1px;
+  top: -11px;           /* the gap above */
   bottom: 0;
-  border-left-width: 1px;
+  background: var(--ww-line, #D9D6CF);   /* index has no case.css */
 }
 
-/* A sub-item's own sub-items (case study: Research's sub-headings):
-   a smaller tree, 24px further in, hanging from that sub-item.
-   Shown only while that sub-item is current (main.js). The parent
-   tree's line carries on beside it (::after). */
+.side-subnav > a:first-child::after {
+  top: 8px;
+}
+
+.side-subnav > a:last-child::after {
+  bottom: 8px;
+}
+
+/* A section's sub-sections (case study: Research's sub-headings):
+   no dots, 14px further in. Shown only while that section is
+   current (main.js). The rail runs on beside them (::after).
+   Gaps: 8.5px from the parent, 6px between, 16.5px to the next
+   section (25, 22 and 32px text top to text top). */
 .side-subgroup {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding-left: 24px;
+  gap: 6px;
+  margin: -2.5px 0 5.5px;   /* with the 11px gap: 8.5px and 16.5px */
+  padding-left: 14px;
 }
 
 .side-subgroup::after {
-  top: 0;
-  bottom: 0;
-  border-left-width: 1px;
+  top: -8.5px;
+}
+
+.side-subgroup:not([hidden]) + a::after {
+  top: -16.5px;
+}
+
+.side-subgroup a {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--grey);
+}
+
+.side-subgroup a[aria-current="location"] {
+  font-weight: 500;
+  color: var(--blue);
 }
 
 .side-subgroup[hidden],
@@ -372,20 +407,24 @@
   display: none;
 }
 
-/* Over the blue My story box: white text and lines, the current item
-   in ink (main.js adds .is-on-dark to each item separately) */
+/* Over the blue My story box: white text, line and dots, the current
+   item and its dot in ink (main.js adds .is-on-dark to each item) */
 .side-subnav a.is-on-dark {
   color: var(--white);
 }
 
-.side-subnav a.is-on-dark::before,
-.side-subnav a.is-on-dark::after,
+.side-subnav > a.is-on-dark::before,
+.side-subnav > a.is-on-dark::after,
 .side-subgroup.is-on-dark::after {
-  border-color: var(--white);
+  background: var(--white);
 }
 
 .side-subnav a.is-on-dark[aria-current="location"] {
   color: var(--ink);
+}
+
+.side-subnav > a.is-on-dark[aria-current="location"]::before {
+  background: var(--ink);
 }
 
 .side-subnav a.is-on-dark:hover,
