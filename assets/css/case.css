@@ -785,6 +785,7 @@
 /* ---------- 8. Screens strip ---------- */
 /* Kicker: "scroll →" sits after the line */
 .strip {
+  --strip-shot-w: 220px;   /* each screen's width */
   display: flex;
   gap: 24px;
   overflow-x: auto;
@@ -794,12 +795,12 @@
 }
 
 .strip figure {
-  flex: 0 0 220px;
+  flex: 0 0 var(--strip-shot-w);
   scroll-snap-align: start;
 }
 
 .strip img {
-  width: 220px;
+  width: var(--strip-shot-w);
   height: auto;
   transition: transform .5s var(--ease-out);
 }
@@ -853,7 +854,7 @@
    visible phone is as wide as a Dreamlab screen's phone (416 of 420px,
    shown at 220px) and the strip's own gap and captions line up. */
 .strip > figure > .strip-shot--shadow {
-  --shot-s: calc(220px * 416 / 420 / 456);
+  --shot-s: calc(var(--strip-shot-w) * 416 / 420 / 456);
   width: calc(532 * var(--shot-s));
   max-width: none;
   margin: calc(-22 * var(--shot-s)) calc(-38 * var(--shot-s)) calc(-61 * var(--shot-s));
