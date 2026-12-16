@@ -1273,12 +1273,13 @@
   }
 }
 
-/* Research findings: a light list on the page background, as wide as
-   the comparison table (--title-right; 760px without JS). A light line
-   above the first row and under every row. Each row: "Finding N", the
-   finding, then Insight / Action and the status pill. From 700px the
-   pill sits on the right and Insight / Action are side by side. */
-.ww-findings-list {
+/* Light list (WaitWell findings, Dreamlab Survey insights): on the
+   page background, as wide as the persona cards (--title-right; 760px
+   without JS). A light line above the first row and under every row.
+   WaitWell rows (.ww-finding-*): "Finding N", the finding, then
+   Insight / Action and the status pill. From 700px the pill sits on
+   the right and Insight / Action are side by side. */
+.case-findings-list {
   max-width: var(--title-right, 760px);
   margin: 64px 0 0;
   padding: 0;
@@ -1286,7 +1287,7 @@
   border-top: 1px solid var(--ww-line);
 }
 
-.ww-finding {
+.case-finding {
   padding: 28px 0;
   border-bottom: 1px solid var(--ww-line);
 }
