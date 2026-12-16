@@ -371,7 +371,7 @@
 /* A section's sub-sections (case study: Research's sub-headings):
    no dots, 14px further in. Shown only while that section is
    current (main.js). The rail runs on beside them (::after).
-   Gaps: 8.5px from the parent, 6px between, 16.5px to the next
+   Gaps: 9px from the parent, 6px between, 16px to the next
    section (25, 22 and 32px text top to text top). */
 .side-subgroup {
   position: relative;
@@ -379,22 +379,20 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  margin: -2.5px 0 5.5px;   /* with the 11px gap: 8.5px and 16.5px */
+  margin: -2px 0 5px;   /* with the 11px gap: 9px and 16px */
   padding-left: 14px;
 }
 
 .side-subgroup::after {
-  top: -8.5px;
+  top: -9px;
 }
 
 .side-subgroup:not([hidden]) + a::after {
-  top: -16.5px;
+  top: -16px;
 }
 
 .side-subgroup a {
-  font-size: 10px;
-  font-weight: 400;
-  color: var(--grey);
+  font-weight: 400;   /* 11px and ink like the sections, but lighter */
 }
 
 .side-subgroup a[aria-current="location"] {
