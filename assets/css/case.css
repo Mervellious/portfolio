@@ -25,9 +25,6 @@
   /* Body text: shared by every 17px paragraph and list */
   --case-text-size: 17px;
   --case-text-lh: 1.5;
-  /* Smaller body text: the Who it's for texts */
-  --case-text-sm-size: 16px;
-  --case-text-sm-lh: 1.45;
   /* Corner radius of the WaitWell white cards (personas, 5W's) */
   --ww-card-radius: 28px;
   /* Lines inside the WaitWell white cards (5W's, personas) */
@@ -544,15 +541,15 @@
   gap: var(--gap, 40px 32px);
 }
 
-/* Who it's for: the audience texts, in the smaller body text.
+/* Who it's for: the audience texts, in the body text size.
    One under the other in a narrow, indented column (full width below
    900px). Both pages use .audience--row (below) instead. */
 .audience {
   display: grid;
   gap: 24px;
   max-width: 420px;
-  font-size: var(--case-text-sm-size);
-  line-height: var(--case-text-sm-lh);
+  font-size: var(--case-text-size);   /* 17px */
+  line-height: var(--case-text-lh);   /* 1.5 */
 }
 
 @media (max-width: 899.98px) {
