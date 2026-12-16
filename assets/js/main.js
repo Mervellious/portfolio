@@ -223,7 +223,7 @@ function initSideMenu() {
      height. If a dark section crosses that line, the item turns white.
      (The footer doesn't need this: the menu hides before reaching it.) */
   // The name, the main links, the sub-items, and the sub-item groups
-  // (a group draws the tree line that runs past it)
+  // (a group draws the piece of the dot rail line that runs past it)
   const subnavs = [...menu.querySelectorAll('.side-subnav')];
   const items = [menu.querySelector('.side-name'), ...links,
     ...menu.querySelectorAll('.side-subnav a, .side-subgroup')];
