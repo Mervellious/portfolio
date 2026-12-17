@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=24">
-  <link rel="stylesheet" href="../assets/css/case.css?v=27">
+  <link rel="stylesheet" href="../assets/css/case.css?v=29">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=13" defer></script>
@@ -101,9 +101,7 @@
               <a href="#research-methodology">Methodology</a>
               <a href="#research-insights">Survey Insights</a>
               <a href="#research-guided">Creating the Guided Questions</a>
-              <a href="#research-test">Usability Test Tasks</a>
-              <a href="#research-findings">Findings</a>
-              <a href="#research-improvements">Changes After Testing</a>
+              <a href="#research-usability">Usability Testing</a>
             </div>
             <a href="#process">Design Process</a>
             <!-- Design process's sub-headings, same as Research's above -->
@@ -265,49 +263,39 @@
         <button class="strip-btn" type="button" data-strip-next aria-label="Next screens" aria-controls="dl-guided-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg></button>
       </div>
 
-      <h3 class="case-h3 case-h3--sub case-h3--part" id="research-test" data-reveal>Usability Test Tasks</h3>
-      <div class="cols tasks case-wide" data-reveal-group>
-        <div class="crop-corner"><p class="mono-label card-label">01</p><p class="col-title">Onboarding</p>
-          <ul class="task-list"><li><span class="task-num">1.1</span>Sign up as a participant</li><li><span class="task-num">1.2</span>Sign up as a professional</li></ul></div>
-        <div class="crop-corner"><p class="mono-label card-label">02</p><p class="col-title">“I forgot my dream”</p>
-          <ul class="task-list"><li><span class="task-num">2.1</span>Submit the dream entry form</li></ul></div>
-        <div class="crop-corner"><p class="mono-label card-label">03</p><p class="col-title">Dream submission</p>
-          <ul class="task-list"><li><span class="task-num">3.1</span>Describe your dream in the text field</li><li><span class="task-num">3.2</span>Follow the instructions and complete the questionnaire</li></ul></div>
-        <div class="crop-corner"><p class="mono-label card-label">04</p><p class="col-title">Profile &amp; dreams</p>
-          <ul class="task-list"><li><span class="task-num">4.1</span>Go to your profile</li><li><span class="task-num">4.2</span>Find your previously recorded dreams</li><li><span class="task-num">4.3</span>Delete one of your saved dreams</li></ul></div>
-      </div>
-
-      <h3 class="case-h3 case-h3--sub case-h3--part" id="research-findings" data-reveal>Findings</h3>
-      <div class="findings" data-reveal-group>
-        <div class="finding">
-          <div><p class="mono-label card-label">01</p><p class="card-title">An extra login step slowed everyone down.</p><p class="card-text">Users went through a repeated login step when entering Dreamlab.</p></div>
+      <h3 class="case-h3 case-h3--sub case-h3--loose" id="research-usability" data-reveal>Usability Testing</h3>
+      <!-- One row per problem: the text on the left, the before and
+           after screens on the right (stacked below 900px), each with
+           its Before / After caption above it -->
+      <div class="dl-usability">
+        <div class="dl-usability-row" data-reveal>
+          <div class="dl-usability-text">
+            <p class="case-body">Usability testing showed that users felt overwhelmed by the number of emotion tags on the dream entry form.</p>
+            <p class="case-body">I grouped the emotion tags into main categories with dropdowns.</p>
+          </div>
+          <div class="dl-usability-screens">
+            <figure><figcaption class="small-label">Before</figcaption>
+              <img src="../assets/img/dreamlab/iterations/emotion-tags-before.png" width="390" height="1064" loading="lazy" alt="Emotion question before testing: 24 emotion tags in one long grid."></figure>
+            <figure><figcaption class="small-label">After</figcaption>
+              <video data-play-in-view
+                     src="../assets/video/dreamlab/emotion-tags-after.mp4"
+                     width="780" height="1688" preload="metadata"
+                     autoplay muted loop playsinline
+                     aria-label="Emotion question after testing: an emotion group's dropdown opens and emotion tags are selected."></video></figure>
+          </div>
         </div>
-        <div class="finding">
-          <div><p class="mono-label card-label">02</p><p class="card-title">Too many emotion tags.</p><p class="card-text">Users felt overwhelmed by the number of emotion tags.</p></div>
+        <div class="dl-usability-row" data-reveal>
+          <div class="dl-usability-text">
+            <p class="case-body">Users also found signing in repetitive: they clicked "Enter Dreamlab", then had to choose "Sign up as participant" or "Sign up as professional" on the next page.</p>
+            <p class="case-body">I removed this extra step and put two buttons straight on the home page: Patient login and Clinician login.</p>
+          </div>
+          <div class="dl-usability-screens">
+            <figure><figcaption class="small-label">Before</figcaption>
+              <img src="../assets/img/dreamlab/iterations/landing-before.jpg" width="390" height="844" loading="lazy" alt="Landing page before testing: Unlock the science of your dreams, with one Enter Dreamlab button."></figure>
+            <figure><figcaption class="small-label">After</figcaption>
+              <img src="../assets/img/dreamlab/iterations/landing-after.png" width="780" height="1688" loading="lazy" alt="Landing page after testing: Unlock the science of your dreams, with Patient login and Clinician login buttons."></figure>
+          </div>
         </div>
-        <div class="finding">
-          <div><p class="mono-label card-label">03</p><p class="card-title">Nobody could find Edit.</p><p class="card-text">Users struggled to find the Edit and Delete actions for their dreams.</p></div>
-        </div>
-      </div>
-
-      <h3 class="case-h3 case-h3--sub case-h3--part" id="research-improvements" data-reveal>Changes After Testing</h3>
-      <!-- Before/after screens. Each image keeps its own aspect ratio
-           (width/height attributes); the screens in a row are equally
-           wide, so the ones with the same shape are equally tall. -->
-      <div class="cols improvements case-wide" data-reveal-group>
-        <div class="crop-corner"><p class="mono-label card-label">01</p><p class="col-title">Login: <span class="card-text ba-note">Allowed direct access to Dreamlab by removing an extra step from the login flow.</span></p>
-          <div class="ba-pair ba-pair--trio">
-            <figure><img src="../assets/img/dreamlab/iterations/landing-before.jpg" width="390" height="844" loading="lazy" alt="Landing page before testing: Unlock the science of your dreams, with one Enter Dreamlab button."><figcaption class="small-label">Before</figcaption></figure>
-            <figure><img src="../assets/img/dreamlab/iterations/signin-before.png" width="780" height="1688" loading="lazy" alt="Sign-in page before testing: email, password and Continue, with sign-up options for participants and professionals."><figcaption class="small-label">Before</figcaption></figure>
-            <span class="ba-arrow" aria-hidden="true">→</span>
-            <figure><img src="../assets/img/dreamlab/iterations/landing-after.png" width="780" height="1688" loading="lazy" alt="Landing page after testing: Unlock the science of your dreams, with Patient login and Clinician login buttons."><figcaption class="small-label">After</figcaption></figure>
-          </div></div>
-        <div class="crop-corner"><p class="mono-label card-label">02</p><p class="col-title">Emotion tags: <span class="card-text ba-note">Grouped the emotion tags under main categories with dropdowns.</span></p>
-          <div class="ba-pair">
-            <figure><img src="../assets/img/dreamlab/iterations/emotion-tags-before.png" width="390" height="1064" loading="lazy" alt="Emotion question before testing: 24 emotion tags in one long grid."><figcaption class="small-label">Before</figcaption></figure>
-            <span class="ba-arrow" aria-hidden="true">→</span>
-            <figure><img src="../assets/img/dreamlab/iterations/emotion-tags-after.png" width="780" height="2128" loading="lazy" alt="Emotion question after testing: five groups (Joyful, Calm, Fearful, Upset, Other), each opening to its emotions."><figcaption class="small-label">After</figcaption></figure>
-          </div></div>
       </div>
     </section>
 

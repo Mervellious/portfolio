@@ -13,7 +13,7 @@
    6. Phone videos and media rows
    7. Moodboard collage
    8. Screens strip
-   9. Research: stats, questions, tasks, findings, before → after
+   9. Research: Dreamlab usability testing
    10. Blue band
    11. Next project
    12. Scroll reveal (reveal.js)
@@ -122,26 +122,16 @@
   margin-top: 64px;
 }
 
-/* Wider break before a major sub-part (Research) */
-.case-h3--part {
-  margin-top: 120px;
-}
-
 /* Between Design process sub-parts */
 .case-h3--loose {
   margin-top: 96px;
 }
 
-/* 19px column title (Methodology, test tasks, improvements) */
+/* 19px column title (Methodology) */
 .col-title {
   margin-bottom: 10px;
   font-size: 19px;
   font-weight: 600;
-}
-
-/* Wide grid cap (Research: test tasks, changes after testing) */
-.case-wide {
-  max-width: 1040px;
 }
 
 /* Plain body paragraph (shared body type) */
@@ -623,27 +613,6 @@
   margin-top: 14px;
 }
 
-/* Crop-mark corner.
-   Decorative ::before in the top-left; the content sits just inside it.
-   In a reveal group the corner draws in first, then the content fades up
-   (see "Scroll reveal"). */
-.crop-corner {
-  position: relative;
-  padding: 20px 0 0 20px;
-}
-
-.crop-corner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 14px;
-  height: 14px;
-  border-top: 1.5px solid var(--blue);
-  border-left: 1.5px solid var(--blue);
-  transform-origin: top left;
-}
-
 /* Card: 2px top line + blue mono label */
 .card {
   padding-top: 18px;
@@ -653,14 +622,6 @@
 .card-label {
   margin-bottom: 10px;
   color: var(--blue);   /* case studies: small mono labels are blue */
-}
-
-.card-title {
-  margin-bottom: 8px;
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -.01em;
 }
 
 .card-text {
@@ -884,147 +845,73 @@
 
 /* ---------- 9. Research ---------- */
 
-/* Usability test tasks: 1 column, then 2 + 2, then 4 on one row.
-   Long tasks wrap inside their column. */
-.tasks {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+/* Dreamlab Usability testing: one row per problem, as wide as the
+   persona cards, a grey line between the rows. Stacked below 900px:
+   the text, then the before and after screens side by side */
+.dl-usability {
+  max-width: var(--title-right, 760px);
 }
 
-@media (min-width: 600px) {
-  .tasks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  .tasks {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.tasks .col-title {
-  margin-bottom: 14px;
-}
-
-.task-list {
+.dl-usability-row {
   display: grid;
-  gap: 10px;
-  padding: 0;
-  list-style: none;
+  gap: 24px;
+  padding: 40px 0;
 }
 
-.task-list li {
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 1.4;
+/* First row right under the heading (20px, like Survey insights) */
+.dl-usability-row:first-child {
+  padding-top: 0;
 }
 
-.task-num {
-  padding-top: 2px;
-  font-family: var(--font-label);
-  font-size: 12px;
-  color: var(--blue);
+.dl-usability-row + .dl-usability-row {
+  border-top: 1px solid var(--ww-line);
 }
 
-/* What testing showed: finding | recommendations, stacked below 900px */
-.finding {
-  display: grid;
-  gap: 24px 56px;
-  padding: 28px 0;
+.dl-usability-text .case-body + .case-body {
+  margin-top: 20px;
 }
 
-@media (min-width: 900px) {
-  .finding {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
+/* Screens 350px tall; on phones smaller, so two fit side by side
+   (the widest screens are 390 x 844, so width x 844 / 390 = height) */
+.dl-usability-screens {
+  --ba-h: min(350px, (100vw - 2 * var(--gutter) - 24px) / 2 * 844 / 390);
+  display: flex;
+  gap: 24px;
 }
 
-
-/* Improvements: before → after pairs, stacked below 900px, then
-   3 on one row. Within a pair, before and after always sit side by
-   side; the phones shrink to fit the column instead of wrapping. */
-.improvements {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 56px;
-}
-
-.improvements .col-title {
-  margin-bottom: 18px;
-}
-
-/* Each improvement on its own row. All screens share one visible
-   height (--ba-h): 350px, or less when the three Login screens and
-   two arrows wouldn't fit the card (Login screens are 390 x 844, so
-   width x 844 / 390 = height). Each image keeps its aspect ratio
-   (width/height attributes). The card is the size container. */
-.improvements > .crop-corner {
-  container-type: inline-size;
-}
-
-/* No blue corner on these items; the padding stays, so the content
-   keeps its left edge */
-.improvements > .crop-corner::before {
-  content: none;
-}
-
-.ba-pair {
-  --ba-h: min(350px, calc((100cqi - 2 * (22px + 24px)) / 3 * 844 / 390));
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
+/* Caption above each screen, centred, 12px gap (like the Final
+   product captions, which sit 12px under their screens) */
+.dl-usability-screens figure {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 12px;
 }
 
-.ba-pair figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.ba-pair img {
+.dl-usability-screens img,
+.dl-usability-screens video {
+  display: block;
   width: auto;
   max-width: none;
   height: var(--ba-h);
 }
 
-.ba-pair figcaption {
-  text-align: center;
-}
+@media (min-width: 900px) {
+  .dl-usability-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: center;
+  }
 
-.ba-arrow {
-  flex: 0 0 auto;
-  margin-bottom: 24px;    /* centres on the image, not image + caption */
-  font-size: 22px;
-  color: var(--blue);
-}
+  /* Text centred on the screen alone: the padding matches the
+     caption above the screen (15.4px line + 12px gap) */
+  .dl-usability-text {
+    padding-top: 27.4px;
+  }
 
-/* Three screens (Login): Before, Before, arrow, After. The two
-   Before screens sit side by side with the grid's 12px gap. */
-.ba-pair--trio {
-  grid-template-columns: repeat(4, auto);
-}
-
-/* Description on the title's line, in body text style; wraps under
-   the title when it doesn't fit */
-.ba-note {
-  font-weight: 400;
-}
-
-.ba-pair figcaption {
-  text-align: center;
-}
-
-.ba-arrow {
-  flex: 0 0 auto;
-  margin-bottom: 24px;    /* centres on the image, not image + caption */
-  font-size: 22px;
-  color: var(--blue);
+  .dl-usability-screens {
+    --ba-h: 350px;
+  }
 }
 
 
@@ -1705,36 +1592,6 @@
 
   .js [data-reveal=""]:not(.is-in),
   .js [data-reveal-group]:not(.is-in) .reveal-item {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  /* Crop corner in a reveal group: the item itself doesn't fade; its
-     corner draws in, then its content fades up 300ms later (the
-     corner's ease starts slowly, so this keeps it visibly first).
-     --i (the stagger index) is inherited from the item. */
-  .js [data-reveal-group] .reveal-item.crop-corner {
-    opacity: 1;
-    transform: none;
-  }
-
-  .js [data-reveal-group] .crop-corner::before {
-    transition: transform .6s var(--ease-line);
-    transition-delay: calc(var(--i, 0) * var(--stagger, 80ms));
-  }
-
-  .js [data-reveal-group] .crop-corner > * {
-    transition:
-      opacity .8s var(--ease-out),
-      transform .8s var(--ease-out);
-    transition-delay: calc(var(--i, 0) * var(--stagger, 80ms) + 300ms);
-  }
-
-  .js [data-reveal-group]:not(.is-in) .crop-corner::before {
-    transform: scale(0);
-  }
-
-  .js [data-reveal-group]:not(.is-in) .crop-corner > * {
     opacity: 0;
     transform: translateY(24px);
   }
