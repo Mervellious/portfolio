@@ -10,6 +10,7 @@
    7. Project video (homepage): plays on screen, not with reduced motion
    8. Projects: text and mockups scroll at their own pace (homepage, desktop)
    9. About: headings and note slide up into view (homepage)
+   10. Image viewer: screens open large over the page (case studies)
    ========================================================= */
 
 'use strict';
@@ -846,6 +847,7 @@ initCvSheet();
 initProjectVideos();
 initProjectScroll();
 initSlideUps();
+initImageViewer();
 
 
 /* =========================================================
@@ -1035,5 +1037,84 @@ function initSlideUps() {
   items.forEach((item) => {
     item.classList.add('slide');   // hides it until it's in view
     observer.observe(item);
+  });
+}
+
+
+/* =========================================================
+   10. Image viewer (case studies): a screen with data-viewer opens
+   large over the page. data-large: a sharper file, loaded only
+   when the screen is opened (the small one shows until it's in).
+   Closes with ×, Esc or a click outside the image; focus goes
+   back to the screen. Reduced motion: no fade.
+   ========================================================= */
+function initImageViewer() {
+  const dialog = document.querySelector('.img-view');
+  const openers = document.querySelectorAll('[data-viewer]');
+  if (!dialog || !openers.length) return;
+
+  const big = dialog.querySelector('.img-view-img');
+  const closeButton = dialog.querySelector('.img-view-close');
+  const FADE = 200;
+  let opener = null;
+
+  // The page behind doesn't scroll (same as the CV sheet)
+  function lockPage(on) {
+    const root = document.documentElement.style;
+    root.overflow = on ? 'hidden' : '';
+    root.scrollbarGutter = on ? 'stable' : '';
+  }
+
+  function fade(from, to) {
+    if (reducedMotion.matches) return Promise.resolve();
+    return dialog.animate([{ opacity: from }, { opacity: to }], { duration: FADE, easing: 'ease' })
+      .finished.catch(() => {});
+  }
+
+  function open(button) {
+    const small = button.querySelector('img');
+    opener = button;
+    big.src = small.currentSrc || small.src;   // already loaded: shows at once
+    big.alt = small.alt;
+    // The screen's shape, so the large file swaps in at the same size
+    big.style.setProperty('--ratio', small.width / small.height);
+    const large = button.dataset.large;
+    if (large) {
+      const sharp = new Image();
+      sharp.onload = () => { if (opener === button) big.src = large; };
+      sharp.src = large;
+    }
+    lockPage(true);
+    dialog.showModal();
+    closeButton.focus({ preventScroll: true });
+    fade(0, 1);
+  }
+
+  async function close() {
+    if (!dialog.open) return;
+    await fade(1, 0);
+    dialog.close();
+  }
+
+  // Closed: unlock the page, focus back on the screen
+  dialog.addEventListener('close', () => {
+    lockPage(false);
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+
+  openers.forEach((button) => {
+    button.addEventListener('click', () => open(button));
+  });
+
+  // Esc: fade out first
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
+
+  // Anywhere but the image closes it
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== big) close();
   });
 }
