@@ -20,7 +20,7 @@
 
   <link rel="stylesheet" href="../assets/css/base.css?v=5">
   <link rel="stylesheet" href="../assets/css/layout.css?v=24">
-  <link rel="stylesheet" href="../assets/css/case.css?v=29">
+  <link rel="stylesheet" href="../assets/css/case.css?v=30">
   <!-- reveal.js: no defer on purpose, it marks <html> with .js before anything is drawn -->
   <script src="../assets/js/reveal.js"></script>
   <script src="../assets/js/main.js?v=13" defer></script>
@@ -101,6 +101,7 @@
               <a href="#research-methodology">Methodology</a>
               <a href="#research-insights">Survey Insights</a>
               <a href="#research-guided">Creating the Guided Questions</a>
+              <a href="#research-dataviz">Designing the Data Visualisations</a>
               <a href="#research-usability">Usability Testing</a>
             </div>
             <a href="#process">Design Process</a>
@@ -261,6 +262,21 @@
       <div class="strip-controls dl-guided-controls" data-strip-controls="dl-guided-screens" data-reveal>
         <button class="strip-btn" type="button" data-strip-prev aria-label="Previous screens" aria-controls="dl-guided-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg></button>
         <button class="strip-btn" type="button" data-strip-next aria-label="Next screens" aria-controls="dl-guided-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+
+      <h3 class="case-h3 case-h3--sub case-h3--loose" id="research-dataviz" data-reveal>Designing the Data Visualisations</h3>
+      <p class="case-body case-body--title-wide" data-reveal>The survey showed that an organised, searchable system would save specialists time and reduce errors. I created charts so clinicians could spot and analyse their patients' patterns more easily, and patients could also check their own data.</p>
+      <!-- Same carousel as the guided questions (.strip), bigger
+           landscape screens with their names under them (.dl-viz) -->
+      <div class="strip dl-viz" id="dl-viz-screens" tabindex="0" role="region" aria-label="Data visualisation screens, scroll horizontally" data-reveal-group data-reveal-visible-only>
+        <figure><img src="../assets/img/dreamlab/pattern-analysis.webp" width="1320" height="939" loading="lazy" alt="Clinician Pattern Analysis: dream themes by patient, most recurring themes and how patients felt after waking."><figcaption class="small-label">Pattern Analysis</figcaption></figure>
+        <figure><img src="../assets/img/dreamlab/sleep-insights.webp" width="1320" height="939" loading="lazy" alt="Clinician Sleep Insights: sleep alerts, average sleep, nightmares, sleep quality per patient and a list of sleep alerts."><figcaption class="small-label">Sleep Insights</figcaption></figure>
+        <figure><img src="../assets/img/dreamlab/sleep-overview.webp" width="1320" height="939" loading="lazy" alt="Patient Sleep Overview: average sleep, good nights and nightmares, with a line chart of sleep quality over 30 days."><figcaption class="small-label">Sleep Overview</figcaption></figure>
+        <figure><img src="../assets/img/dreamlab/mood-tracker.webp" width="1320" height="939" loading="lazy" alt="Patient Mood Tracker: moods selected, mood mix by week, mood frequency and a mood calendar."><figcaption class="small-label">Mood Tracker</figcaption></figure>
+      </div>
+      <div class="strip-controls dl-viz-controls" data-strip-controls="dl-viz-screens" data-reveal>
+        <button class="strip-btn" type="button" data-strip-prev aria-label="Previous screens" aria-controls="dl-viz-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="strip-btn" type="button" data-strip-next aria-label="Next screens" aria-controls="dl-viz-screens"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg></button>
       </div>
 
       <h3 class="case-h3 case-h3--sub case-h3--loose" id="research-usability" data-reveal>Usability Testing</h3>

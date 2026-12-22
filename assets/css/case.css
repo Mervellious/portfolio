@@ -842,6 +842,28 @@
   }
 }
 
+/* Dreamlab data visualisations (Research): landscape screens, 32px
+   apart, as wide as the persona cards. Two show in full and the third
+   peeks in (one and a peek on phones). The screen width comes from
+   the strip's own width (100cqi) */
+.dl-viz {
+  container-type: inline-size;
+  --strip-shot-w: calc(100cqi - 72px);   /* 1 screen + 40px peek */
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.dl-viz,
+.dl-viz-controls {
+  max-width: var(--title-right, 760px);
+}
+
+@media (min-width: 700px) {
+  .dl-viz {
+    --strip-shot-w: calc((100cqi - 98px) / 2);   /* 2 screens + 34px peek */
+  }
+}
+
 
 /* ---------- 9. Research ---------- */
 
