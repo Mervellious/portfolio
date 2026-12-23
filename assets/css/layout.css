@@ -259,6 +259,11 @@
   color: var(--ink);
 }
 
+/* Over the black AI tools band: the current item in blue instead */
+.side-nav > a.is-on-ink[aria-current="true"] {
+  color: var(--blue);
+}
+
 .side-nav > a.is-on-dark:hover,
 .side-nav > a.is-on-dark:focus-visible {
   color: var(--red);
@@ -423,6 +428,15 @@
 
 .side-subnav > a.is-on-dark[aria-current="location"]::before {
   background: var(--ink);
+}
+
+/* Over the black AI tools band: the current item and its dot in blue */
+.side-subnav a.is-on-ink[aria-current="location"] {
+  color: var(--blue);
+}
+
+.side-subnav > a.is-on-ink[aria-current="location"]::before {
+  background: var(--blue);
 }
 
 .side-subnav a.is-on-dark:hover,
@@ -965,7 +979,7 @@ img.research-note.slide.is-in {
   margin: calc(48px - 29px) 0 80px;
   align-items: center;
   overflow: hidden;
-  background: var(--blue);
+  background: var(--ink)   /* black, like the Principle 01 card */;
   color: var(--white);
 }
 
@@ -975,7 +989,7 @@ img.research-note.slide.is-in {
   z-index: 1;
   padding: 22px clamp(20px, 3vw, 44px);
   border-right: 1px solid rgba(255, 255, 255, .4);
-  background: var(--blue);
+  background: var(--ink);
   font-family: var(--font-label);
   font-size: 11px;
   text-transform: uppercase;
@@ -1031,7 +1045,7 @@ img.research-note.slide.is-in {
   }
 
   /* The label starts at the content column; the side menu passes
-     over the plain blue on the left */
+     over the plain black on the left */
   .ticker {
     margin-top: calc(64px - 29px);
     padding-left: var(--side-menu-w);

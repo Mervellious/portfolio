@@ -247,6 +247,8 @@ function initSideMenu() {
           else darkInView.delete(entry.target);
         });
         item.classList.toggle('is-on-dark', darkInView.size > 0);
+        // data-dark="ink" (the black AI tools band): the current item turns blue there
+        item.classList.toggle('is-on-ink', [...darkInView].some((s) => s.dataset.dark === 'ink'));
       }, { rootMargin: `-${line}px 0px -${bottom}px 0px` });
 
       darkSections.forEach((section) => observer.observe(section));
