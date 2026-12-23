@@ -1,12 +1,10 @@
-/* Work sheet pop-up (sheet.js): the home page's About tiles and the
-   Studio page open it. Moved here unchanged from studio.css.
-   3. Work sheet   4. Artwork sheet (Studio only) */
+/* Work sheet pop-up (sheet.js): the home page's About tiles open it. */
 
 
-/* ---------- 3. Work sheet (dialog; also the artwork sheet, 4) ---------- */
+/* ---------- Work sheet (dialog) ---------- */
 /* One dialog for every work sheet, filled from SHEETS in sheet.js.
    It covers the screen but draws nothing, so
-   the studio stays exactly as it is behind it. A click anywhere but
+   the page stays exactly as it is behind it. A click anywhere but
    the sheet closes it. */
 .sheet-view {
   position: fixed;
@@ -250,48 +248,3 @@
   }
 }
 
-
-/* ---------- 4. Artwork sheet ---------- */
-/* The work sheet (above) for an artwork: the same dialog, border,
-   inner frame and ×; sheet.js sizes it in screen px (not scaled) and
-   places the artwork's slot and the text column. The artwork shows
-   whole, at its own proportions, with no outline (like on the wall). */
-.sheet--art .sheet-cover {
-  outline: none;
-}
-
-/* Title and description: handwritten, like the note on the wall
-   (Architects Daughter, site blue). They scale with the drawing the
-   same way the note does: --art-u is one drawing unit, worked out from
-   the screen because the sheet sits outside the stage (desktop: the
-   stage is the full width and the screen height minus the 57px
-   header; below 960px it is 960 x 540). Title 31.6 units, description
-   24.3 units: 26px and 20px at 1440 x 900; never smaller than 21px
-   and 18px. */
-.sheet--art {
-  --art-u: calc(min(540px, 960px * 900 / 1750) / 900);
-}
-
-@media (min-width: 960px) {
-  .sheet--art {
-    --art-u: calc(min(100svh - 57px, 100vw * 900 / 1750) / 900);
-  }
-}
-
-.art-sheet-title,
-.art-sheet-note {
-  font-family: 'Architects Daughter', var(--font-label);
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--blue);
-}
-
-.art-sheet-title {
-  margin: 0 0 8px;
-  font-size: max(21px, calc(31.6 * var(--art-u)));
-}
-
-.art-sheet-note {
-  margin: 0;
-  font-size: max(18px, calc(24.3 * var(--art-u)));
-}

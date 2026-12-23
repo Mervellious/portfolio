@@ -1,17 +1,10 @@
-/* Work sheets (home page About tiles, Studio page) and the Studio
-   artwork sheets, with no backdrop (the page stays exactly as it is
-   behind them). The sheet content is in SHEETS below; the images are
-   in assets/img/studio/. Styles: assets/css/sheet.css.
-   Every wall item hangs slightly tilted (--tilt on its button, in deg).
-   When it opens, the image straightens while it lifts off the wall;
-   when it closes, it tilts back as it settles.
-   Strip boxes 1–5 open their work sheet, and the artworks (ART 1–6)
-   their artwork sheet: the same dialog and behaviour for both (below). */
+/* Work sheets: the home page's About tiles open them, with no
+   backdrop (the page stays exactly as it is behind them). The sheet
+   content is in SHEETS below; the images are in assets/img/sheets/.
+   Styles: assets/css/sheet.css. */
 
-// Where a wall item's image is right now, on screen: its centre, size
-// and turn (deg). Read from the image's live transform, so it includes
-// the tilt and, while hovered or focused, the small lift. The button
-// itself isn't turned, so its box is the image's box at rest.
+// Where a tile's image is right now, on screen: its centre, size and
+// turn (deg), read from the image's live transform.
 function poseOf(item) {
   const box = item.getBoundingClientRect();
   const img = item.querySelector('img');
@@ -32,42 +25,32 @@ function straightOf(item) {
   return { cx: box.left + box.width / 2, cy: box.top + box.height / 2, w: box.width, h: box.height, turn: 0 };
 }
 
-/* Work sheets (strip boxes 1–5) and artwork sheets (ART 1–6).
+/* Work sheets (the About tiles).
    - Every sheet comes from SHEETS below: its design height, how it
      fits, the text block (subtitle optional), the title block and the
      images (px from the
      sheet's top-left corner, on a 1240-wide design). The first image
-     is the cover, the one that grows from the strip box. Each strip
-     box names its entry with data-sheet="<key>".
+     is the cover, the one that grows from the tile. Each tile names
+     its entry with data-sheet="<key>".
    - 600px and up: the sheet is one 1240-wide layer, scaled.
      fit: 'screen' fits it below the header (at most 1240 wide, the
      screen width minus 40px, and the space below the header minus
      40px), centred. fit: 'width' scales it to the width only, and it
      scrolls below the header; the × stays in view.
    - Below 600px: not scaled; the same content in one column (CSS).
-   - Open: the cover lifts off the wall (150ms: up 6px, scale 1.03),
+   - Open: the cover lifts off the tile (150ms: up 6px, scale 1.03),
      then glides and grows into its place on the sheet (400ms). Then
      the rest of the sheet fades in around it (200ms). The page behind
      doesn't scroll while a sheet is open.
    - FLIP, transform only: the cover's box moves and scales from the
-     strip box's measured place to its place on the sheet; the image
+     tile's measured place to its place on the sheet; the image
      inside is counter-scaled every step, so it scales evenly (like
      object-fit: cover) and never stretches while the box changes
      shape.
    - Close (Escape, a click outside the sheet, or ×): the sheet fades
-     out, then the cover goes back to its box and settles. Focus goes
-     back to the box.
-   - Reduced motion: it simply appears and disappears.
-   - Artwork sheets (.studio-art): built from the frame itself (its
-     image, data-title, data-note), not from SHEETS. Only the artwork
-     and, to its right, a 300px text column (handwritten title and
-     description), 48px inside the inner frame and 48px apart. 600px
-     and up: laid out in screen px, not scaled: the image is as tall as
-     the space below the header allows (minus the 20px margins, the
-     frames and the padding), at its own proportions, uncropped; the
-     sheet's width follows. If that is wider than the screen, the image
-     gets narrower instead. Below 600px: the work sheets' one column,
-     the image first, then the text. */
+     out, then the cover goes back to its tile and settles. Focus goes
+     back to the tile.
+   - Reduced motion: it simply appears and disappears. */
 
 const SHEETS = {
   elle: {
@@ -146,32 +129,13 @@ const SHEETS = {
       { src: 'work4_d.jpg', left: 437, top: 741, width: 366, height: 275, alt: 'The finished pink set in the studio: painted walls with an arch, steps and the platform under studio lights' },
       { src: 'work4_e.jpg', left: 833, top: 741, width: 367, height: 275, alt: 'Detail of the finished set: small white and copper steps between pink walls' }
     ]
-  },
-  macfit: {
-    height: 1157,
-    fit: 'width',
-    title: 'MacFit',
-    text: 'I designed the set for a MacFit shoot, managing the whole process from concept and technical 3D drawings to the hand-painted set installation.',
-    textBox: { left: 720, top: 48, width: 440 },
-    project: 'MacFit',
-    role: 'Set Designer',
-    titleBox: { left: 720, top: 335, width: 300 },
-    images: [
-      { src: 'work5_cover.jpg', left: 40, top: 48, width: 640, height: 377, alt: 'Render of the blue court-graphic set: a wall curving into the floor, painted with white and yellow court lines' },
-      { src: 'work5_c.jpg', left: 40, top: 455, width: 565, height: 276, alt: 'SketchUp drawing of the set walls with dimensions: a brick-pattern wall, a wall with a doorway and a striped wall' },
-      { src: 'work5_d.jpg', left: 635, top: 455, width: 565, height: 276, alt: 'SketchUp drawing of the wall elements set out in a row, each with its dimensions' },
-      { src: 'work5_a.jpg', left: 40, top: 761, width: 578, height: 348, alt: 'Render of the orange court-graphic set: a wall curving into the floor, painted with white and yellow court lines' },
-      { src: 'work5_b.jpg', left: 648, top: 761, width: 261, height: 348, alt: 'Build photo: the blue court floor laid out in the studio, with white and yellow lines' },
-      { src: 'work5_e.jpg', left: 939, top: 761, width: 261, height: 348, alt: 'Build photo: a painter hand-painting the orange court graphic on the curved wall, with ladders on each side' }
-    ]
   }
 };
 
 (function () {
   const dialog = document.querySelector('.sheet-view');
-  // Anything with data-sheet opens its work sheet: the Studio wall's
-  // strip boxes and the home page's About tiles
-  const openers = document.querySelectorAll('[data-sheet], .studio-art');
+  // Anything with data-sheet opens its work sheet (the About tiles)
+  const openers = document.querySelectorAll('[data-sheet]');
   if (!dialog || !openers.length) return;
 
   const scroller = dialog.querySelector('.sheet-scroll');
@@ -181,7 +145,7 @@ const SHEETS = {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const column = window.matchMedia('(max-width: 599px)');
 
-  const IMAGES = 'assets/img/studio/';
+  const IMAGES = 'assets/img/sheets/';
   const W = 1240;
   const MARGIN = 20;          // the screen edge (or header) to the sheet
   const CLOSE_TOP = 18;       // the × from the top
@@ -190,15 +154,9 @@ const SHEETS = {
   const FADE_IN = 200;
   const FADE_OUT = 150;
   const STEPS = 36;           // keyframes per movement (for the counter-scale)
-  // Artwork sheets (screen px)
-  const ART_INSET = 12;       // outer edge to inside the inner frame (1 + 10 + 1)
-  const ART_PAD = 48;         // inside the inner frame
-  const ART_GAP = 48;         // artwork to text
-  const ART_TEXT = 300;       // text column width
-  const ART_EDGE = ART_INSET + ART_PAD;
 
   let state = 'closed';       // closed | opening | open | closing
-  let opener = null;          // the strip box that opened it
+  let opener = null;          // the tile that opened it
   let data = null;            // its SHEETS entry
   let k = 1;                  // the sheet's scale
   let marginTop = 0;          // the sheet's top in the scroll area
@@ -235,18 +193,6 @@ const SHEETS = {
     }
   }
 
-  // An artwork sheet's entry, from its frame on the wall
-  function artEntry(frame) {
-    const img = frame.querySelector('img');
-    return {
-      art: true,
-      title: frame.dataset.title || '',
-      note: frame.dataset.note || '',
-      src: img ? img.currentSrc || img.src : '',
-      alt: img ? img.alt : ''
-    };
-  }
-
   function closeButtonFor() {
     const button = el('button', 'sheet-close', '×');
     button.type = 'button';
@@ -255,36 +201,9 @@ const SHEETS = {
     return button;
   }
 
-  // Artwork sheet: the × , the artwork's slot and the text column
-  function buildArt(entry) {
-    sheet.replaceChildren();
-    sheet.classList.add('sheet--art');
-    sheet.style.removeProperty('--sheet-h');
-    dialog.setAttribute('aria-label', entry.title);
-
-    rest = el('div', 'sheet-rest');
-    closeButton = closeButtonFor();
-    slot = el('div', 'sheet-slot');
-    const text = el('div', 'sheet-text art-sheet-text');
-    text.append(el('h2', 'art-sheet-title', entry.title), el('p', 'art-sheet-note', entry.note));
-    rest.append(closeButton, slot, text);
-
-    cover = el('div', 'sheet-cover');
-    coverImage = el('img');
-    coverImage.src = entry.src;
-    coverImage.alt = entry.alt;
-    cover.append(coverImage);
-
-    sheet.append(rest, cover);
-  }
-
   // Build the sheet from its SHEETS entry
   function build(entry) {
-    if (entry.art) return buildArt(entry);
     sheet.replaceChildren();
-    sheet.classList.remove('sheet--art');
-    sheet.style.width = '';
-    sheet.style.height = '';
     sheet.style.setProperty('--sheet-h', entry.height + 'px');
     dialog.setAttribute('aria-label', entry.title);
 
@@ -341,40 +260,10 @@ const SHEETS = {
 
     let width, height;
     const ratio = coverImage.naturalWidth / coverImage.naturalHeight || 4 / 5;
-    if (data.art && !column.matches) {
-      // Artwork sheet, in screen px: the image as tall as the space
-      // allows, the sheet's width from it; narrower if too wide
-      k = 1;
-      sheet.style.transform = '';
-      let imageH = available - 2 * MARGIN - 2 * ART_EDGE;
-      let imageW = imageH * ratio;
-      const room = vw - 2 * MARGIN - 2 * ART_EDGE - ART_GAP - ART_TEXT;
-      if (imageW > room) {
-        imageW = room;
-        imageH = imageW / ratio;
-      }
-      width = imageW + 2 * ART_EDGE + ART_GAP + ART_TEXT;
-      height = imageH + 2 * ART_EDGE;
-      sheet.style.width = width + 'px';
-      sheet.style.height = height + 'px';
-      // (positions inside the sheet start inside its 1px border)
-      const inside = ART_EDGE - 1;
-      place(slot, { left: inside, top: inside, width: imageW, height: imageH });
-      place(rest.querySelector('.art-sheet-text'), { left: inside + imageW + ART_GAP, top: inside, width: ART_TEXT });
-      sizer.style.width = width + 'px';
-      sizer.style.height = height + 'px';
-    } else if (column.matches) {
+    if (column.matches) {
       // One column, not scaled: the screen width minus 16px each side
       k = 1;
       sheet.style.transform = '';
-      if (data.art) {
-        sheet.style.width = '';
-        sheet.style.height = '';
-        ['--l', '--t', '--w', '--h'].forEach(name => {
-          slot.style.removeProperty(name);
-          rest.querySelector('.art-sheet-text').style.removeProperty(name);
-        });
-      }
       width = vw - 32;
       sizer.style.width = width + 'px';
       sizer.style.height = '';
@@ -417,7 +306,7 @@ const SHEETS = {
     closeButton.style.transform = shift ? `translateY(${shift / k}px)` : '';
   }
 
-  // The cover's box on the wall, as a move from its slot (translate in
+  // The cover's box on the tile, as a move from its slot (translate in
   // sheet px, turn in deg, scale x and y). tilted: where the box's
   // image is now (tilt and any hover lift included); otherwise
   // straight, lifted by px and grown.
@@ -493,7 +382,7 @@ const SHEETS = {
 
   async function open(box) {
     if (state !== 'closed') return;
-    const entry = box.classList.contains('studio-art') ? artEntry(box) : SHEETS[box.dataset.sheet];
+    const entry = SHEETS[box.dataset.sheet];
     if (!entry) return;
     state = 'opening';
     opener = box;
@@ -558,7 +447,7 @@ const SHEETS = {
     finish();
   }
 
-  // Back on the wall: show the box, close the dialog, focus the box
+  // Back on the tile: show it, close the dialog, focus the tile
   function finish() {
     if (state === 'closed') return;
     state = 'closed';

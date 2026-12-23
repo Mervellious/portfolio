@@ -19,7 +19,7 @@
   background: var(--bg);
 }
 
-/* The blue dot (home), then Work, Studio, About, Contact */
+/* The blue dot (home), then Work, About, Contact */
 .header-nav {
   display: flex;
   flex-wrap: wrap;
