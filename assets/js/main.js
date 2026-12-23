@@ -198,15 +198,22 @@ function initSideMenu() {
   const pinAfter = anchor.dataset.pinAfter ? document.querySelector(anchor.dataset.pinAfter) : null;
   const firstItem = menu.querySelector('.side-name');
 
+  const hideAreas = [...document.querySelectorAll('[data-hide-menu]')];
+
   function updatePin() {
     const pinned = anchor.getBoundingClientRect().top <= 0 || (pinAfter !== null &&
       pinAfter.getBoundingClientRect().bottom <= firstItem.offsetTop - 16);
     menu.classList.toggle('is-pinned', pinned);
     document.body.classList.toggle('side-menu-pinned', pinned); // hides the header nav
 
-    const footerReached = footer !== null &&
-      footer.getBoundingClientRect().top <= menu.getBoundingClientRect().bottom;
-    const hidden = (revealOnPin && !pinned) || footerReached;
+    const box = menu.getBoundingClientRect();
+    const footerReached = footer !== null && footer.getBoundingClientRect().top <= box.bottom;
+    // Over a data-hide-menu area (the About photo strip): hidden too
+    const overHideArea = hideAreas.some((area) => {
+      const r = area.getBoundingClientRect();
+      return r.top < box.bottom && r.bottom > box.top;
+    });
+    const hidden = (revealOnPin && !pinned) || footerReached || overHideArea;
 
     if (hidden !== menu.classList.contains('is-hidden')) {
       menu.classList.toggle('is-hidden', hidden); // CSS fades it out/in

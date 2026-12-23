@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/css/sheet.css?v=1">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/main.js?v=17" defer></script>
+  <script src="assets/js/main.js?v=18" defer></script>
   <script src="assets/js/sheet.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -164,8 +164,9 @@
 
         <!-- Studio photos: one tile per project, each fading through its
              own photos (layout.css; main.js plays them while on screen).
-             A tile opens the project's work sheet (sheet.js). -->
-        <div class="about-strip">
+             A tile opens the project's work sheet (sheet.js).
+             data-hide-menu: the side menu fades out while it's over it. -->
+        <div class="about-strip" data-hide-menu>
           <button class="about-tile about-tile--6" type="button" data-sheet="elle" aria-label="Open ELLE Magazine" style="--off: 0s">
             <img src="assets/img/about/work1_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
             <img src="assets/img/about/work1_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
