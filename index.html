@@ -18,11 +18,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 
-  <link rel="stylesheet" href="assets/css/base.css?v=6">
+  <link rel="stylesheet" href="assets/css/base.css?v=7">
   <link rel="stylesheet" href="assets/css/layout.css?v=31">
   <link rel="stylesheet" href="assets/css/work.css?v=5">
   <link rel="stylesheet" href="assets/css/cv.css?v=6">
   <link rel="stylesheet" href="assets/css/sheet.css?v=2">
+  <link rel="stylesheet" href="assets/css/journey.css?v=1">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/main.js?v=19" defer></script>
@@ -40,7 +41,16 @@
     </nav>
   </header>
 
+  <!-- Blue dot journey (journey.css, 1200px and up): the dot that
+       travels down the line. Hidden on smaller screens. -->
+  <div class="journey-dot" aria-hidden="true"></div>
+
   <main>
+
+    <!-- The hero and Projects, with the journey's grey line behind
+         them (journey.css) -->
+    <div class="journey-work">
+    <div class="journey-line" aria-hidden="true"></div>
 
     <!-- 2. Hero: the heading in the middle of the screen.
          Line 2 holds the four words as hidden "ghosts" (they keep the
@@ -145,6 +155,8 @@
          (the old job, the studio photos and the brands) and the blue
          part (UX/UI now). data-dark turns the side menu white over
          them ("ink": over the black, the current item turns blue). -->
+    </div>
+
     <section class="about" id="my-story" data-nav="about" aria-labelledby="story-title">
       <!-- Big blue heading, the same style as the project titles
            (.project-title, work.css); its lower part overlaps the top

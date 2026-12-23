@@ -1,0 +1,155 @@
+/* =========================================================
+   journey.css: the home page's "blue dot journey"
+   Only from 1200px, with motion allowed, in browsers that
+   support scroll-driven animations. Everywhere else the page
+   stays as it is (the line and the dot are hidden).
+   Sizes come from the 1440 x 900 prototype: px of scroll are
+   turned into vh (900px = 100vh), x positions into vw.
+   ========================================================= */
+
+.journey-line,
+.journey-dot {
+  display: none;
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: view()) {
+
+  :root {
+    --line-x: 53.26vw;           /* the grey line: 767px at 1440 */
+    --hero-left: 5.14vw;         /* the hero text: 74px at 1440 */
+  }
+
+  /* Named timelines the dot can follow from anywhere on the page */
+  body {
+    timeline-scope: --about;
+  }
+
+  .about {
+    view-timeline: --about;
+  }
+
+  /* ---------- 1. Header: the nav just right of the line ---------- */
+  /* No background, so the line shows from its top (y 37px) */
+  .site-header {
+    height: 57px;
+    padding: 0;
+    background: none;
+  }
+
+  .header-nav {
+    position: absolute;
+    left: calc(var(--line-x) + 40px);
+    top: 24px;
+  }
+
+  /* The journey dot takes the header dot's place */
+  .header-nav .dot-link {
+    display: none;
+  }
+
+  /* ---------- 2. The grey line ---------- */
+  /* From the top (y 37px, the header is 57px) to the end of Projects */
+  .journey-work {
+    position: relative;
+  }
+
+  .journey-line {
+    display: block;
+    position: absolute;
+    left: var(--line-x);
+    top: -20px;
+    bottom: 0;
+    width: 1px;
+    background: var(--ww-line);
+    pointer-events: none;
+  }
+
+  /* ---------- 3. Hero: the text on the left of the line ---------- */
+  /* Title 101px and sentence 24px at 1440; its top at 190px */
+  .hero {
+    align-items: flex-start;
+    padding-left: var(--hero-left);
+    padding-top: calc(21.11vh - 57px);
+    padding-top: calc(21.11svh - 57px);
+  }
+
+  .hero > * {
+    max-width: calc(var(--line-x) - var(--hero-left) - 40px);
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 7.01vw, 118px);
+  }
+
+  .hero-sentence {
+    font-size: clamp(20px, 1.667vw, 28px);
+    white-space: normal;
+  }
+
+  /* ---------- 4. Work: text left of the line, images right ---------- */
+  /* The text ends 32px left of the line (at most 480px wide), the
+     images start 32px right of it (at most 600px): the 64px gap is
+     centred on the line. .projects starts at the side menu column. */
+  .project {
+    display: grid;
+    grid-template-columns:
+      calc(var(--line-x) - 32px - var(--side-menu-w))
+      minmax(0, min(600px, calc(100% - var(--line-x) - 32px + var(--side-menu-w))));
+    column-gap: 64px;
+  }
+
+  .project-text {
+    justify-self: end;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .project-media {
+    width: 100%;
+  }
+
+  /* Dreamlab: the phone lines up with WaitWell's left phone (40px into
+     the 600px stack), so it's clear of the line and the dot */
+  .mockup-phone {
+    left: 6.667%;
+  }
+
+  /* ---------- 5. The blue dot ---------- */
+  /* 18px, centred on the line. It starts at the top (y 37px) and
+     over the first 420px of scroll moves down to 60% of the screen,
+     then stays there while the page scrolls under it. It hides as soon
+     as About's top edge reaches it (60vh) and stays hidden below.
+     Each step is its own animation on its own timeline, so more can
+     be added later. */
+  .journey-dot {
+    display: block;
+    position: fixed;
+    z-index: 31;                 /* above the header (30) */
+    left: calc(var(--line-x) - 9px + .5px);
+    top: 28px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--blue);
+    pointer-events: none;
+    animation:
+      journey-dot-down linear both,
+      journey-dot-hide linear both;
+    animation-timeline: scroll(root), --about;
+    animation-range:
+      0 46.67vh,
+      cover calc(40vh - 1px) cover 40vh;
+  }
+
+  @keyframes journey-dot-down {
+    to { translate: 0 calc(60vh - 37px); }
+  }
+
+  @keyframes journey-dot-hide {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+}
+}
