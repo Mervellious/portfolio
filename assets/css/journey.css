@@ -22,7 +22,7 @@
 
   /* Named timelines the dot can follow from anywhere on the page */
   body {
-    timeline-scope: --ww, --dl, --about;
+    timeline-scope: --ww, --dl, --stage;
   }
 
   .project:nth-of-type(1) {
@@ -33,8 +33,8 @@
     view-timeline: --dl;         /* Dreamlab's row */
   }
 
-  .about {
-    view-timeline: --about;
+  .about-stage {
+    view-timeline: --stage;      /* About's pinned stage */
   }
 
   /* ---------- 1. Header: the nav just right of the line ---------- */
@@ -162,11 +162,127 @@
     left: 6.667%;
   }
 
-  /* ---------- 5. The blue dot ---------- */
+  /* ---------- 5. About: My Background, then the blue panel ---------- */
+  /* The stage is pinned for 2800px of scroll (311.11vh): its inner, the
+     film part, sticks to the top for that long. Times below are px of
+     scroll after the stage's top reaches the top of the screen, at 900
+     tall: t px = cover calc(100vh + t/9 vh). */
+  .about-stage {
+    height: 411.11vh;            /* 100vh + 311.11vh pinned */
+  }
+
+  /* The About link lands at 150, when My Background is fully open
+     (the section's top is the stage's top) */
+  #my-story {
+    scroll-margin-top: -16.67vh;
+  }
+
+  /* The line goes on into the stage. It sticks to the top with it, so
+     while the stage is pinned it ends at the dot (60vh). Its ::before
+     fills the gap above the stage, back up to the Projects line. It
+     fades out with the dot at 390 -> 430. */
+  .journey-line--stage {
+    position: sticky;
+    left: auto;
+    top: 0;
+    bottom: auto;
+    height: 60vh;
+    margin: 0 0 -60vh var(--line-x);
+    animation: journey-fade-out linear both;
+    animation-timeline: --stage;
+    animation-range: cover calc(100vh + 43.33vh) cover calc(100vh + 47.78vh);
+  }
+
+  .journey-line--stage::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 1px;
+    height: 200px;
+    background: inherit;
+  }
+
+  /* My Background: the project titles' style (.project-title), next to
+     the dot, its right edge 26px left of the line. Opens from the dot to the left at -70 -> 60, fades out at
+     250 -> 370. The dot (fixed) and the heading stay lined up. */
+  .about > .about-title {
+    position: fixed;
+    z-index: 25;
+    left: calc(var(--line-x) - 26px);
+    top: 60vh;
+    translate: -100% -50%;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    color: var(--ink);
+    pointer-events: none;
+    animation:
+      journey-open-left linear both,
+      journey-fade-out linear both;
+    animation-timeline: --stage, --stage;
+    animation-range:
+      cover calc(100vh - 7.78vh) cover calc(100vh + 6.67vh),
+      cover calc(100vh + 27.78vh) cover calc(100vh + 41.11vh);
+  }
+
+  /* The film part becomes the blue panel: one screen, pinned. It grows
+     out of the dot at 390 -> 1350: a point, an 18px square (4%), a
+     140px full-height strip on the line (45%), the full screen. */
+  .about-film {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 100vh;
+    min-height: 0;
+    background: var(--blue);
+    animation: journey-panel-grow linear both;
+    animation-timeline: --stage;
+    animation-range: cover calc(100vh + 43.33vh) cover calc(100vh + 150vh);
+    /* Tiles: as before, but no 200px floor, so it always fits */
+    --tile-w: min(18.75%,
+      (100vh - var(--para-bottom) - 2 * var(--tile-gap) - var(--band-h)) * .75,
+      var(--text-left) - var(--side-menu-w) - 32px);
+  }
+
+  @keyframes journey-panel-grow {
+    0% { clip-path: inset(60vh calc(100% - var(--line-x)) 40vh var(--line-x)); }
+    4% { clip-path: inset(calc(60vh - 9px) calc(100% - var(--line-x) - 9px) calc(40vh - 9px) calc(var(--line-x) - 9px)); }
+    45% { clip-path: inset(0 calc(100% - var(--line-x) - 70px) 0 calc(var(--line-x) - 70px)); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+
+  /* The brands: on the panel's blue (their band was black like the
+     film part) */
+  .about-film .ticker--brands {
+    background: none;
+  }
+
+  /* Its content fades in, rising 24px, at 1300 -> 1600 */
+  .about-film .about-block,
+  .about-film .about-tile,
+  .about-film .ticker {
+    animation: journey-rise linear both;
+    animation-timeline: --stage;
+    animation-range: cover calc(100vh + 144.44vh) cover calc(100vh + 177.78vh);
+  }
+
+  @keyframes journey-rise {
+    from { opacity: 0; translate: 0 24px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes journey-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  /* ---------- 6. The blue dot ---------- */
   /* 18px, centred on the line. It starts at the top (y 37px) and
      over the first 420px of scroll moves down to 60% of the screen,
-     then stays there while the page scrolls under it. It hides as soon
-     as About's top edge reaches it (60vh) and stays hidden below.
+     then stays there while the page scrolls under it. It reacts to
+     each project and to My Background, and fades out at 390 -> 430 on
+     the stage, as the blue panel grows out of it. Hidden after that.
      Each step is its own animation on its own timeline, so more can
      be added later. */
   .journey-dot {
@@ -182,15 +298,17 @@
     pointer-events: none;
     animation:
       journey-dot-down linear both,
-      journey-dot-hide linear both,
+      journey-fade-out linear both,
+      journey-dot-pop linear none,
       journey-dot-pop linear none,
       journey-dot-pop linear none;
-    animation-timeline: scroll(root), --about, --ww, --dl;
+    animation-timeline: scroll(root), --stage, --ww, --dl, --stage;
     animation-range:
       0 46.67vh,
-      cover calc(40vh - 1px) cover 40vh,
+      cover calc(100vh + 43.33vh) cover calc(100vh + 47.78vh),
       cover 53.33vh cover 82.22vh,
-      cover 42.22vh cover 71.11vh;
+      cover 42.22vh cover 71.11vh,
+      cover calc(100vh - 7.78vh) cover calc(100vh + 6.67vh);
   }
 
   @keyframes journey-dot-down {
@@ -204,10 +322,6 @@
     100% { scale: 1; }
   }
 
-  @keyframes journey-dot-hide {
-    from { opacity: 1; }
-    to { opacity: 0; }
-  }
 
 }
 }

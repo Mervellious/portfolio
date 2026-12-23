@@ -23,10 +23,10 @@
   <link rel="stylesheet" href="assets/css/work.css?v=5">
   <link rel="stylesheet" href="assets/css/cv.css?v=6">
   <link rel="stylesheet" href="assets/css/sheet.css?v=2">
-  <link rel="stylesheet" href="assets/css/journey.css?v=3">
+  <link rel="stylesheet" href="assets/css/journey.css?v=5">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/main.js?v=20" defer></script>
+  <script src="assets/js/main.js?v=22" defer></script>
   <script src="assets/js/sheet.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -161,8 +161,12 @@
       <!-- Big blue heading, the same style as the project titles
            (.project-title, work.css); its lower part overlaps the top
            of the black film part (layout.css) -->
-      <h2 id="story-title" class="project-title about-title">Background.</h2>
+      <h2 id="story-title" class="project-title about-title">My Background</h2>
 
+      <!-- Stage (journey.css): in the blue dot journey the film part is
+           pinned here and becomes a blue panel that grows out of the dot -->
+      <div class="about-stage">
+        <div class="journey-line journey-line--stage" aria-hidden="true"></div>
       <div class="about-film" data-dark="ink">
         <div class="about-block">
           <!-- Big statement: screen readers read the hidden sentence;
@@ -246,6 +250,7 @@
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <div class="about-block about-now" data-dark>

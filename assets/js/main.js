@@ -245,8 +245,25 @@ function initSideMenu() {
     ...menu.querySelectorAll('.side-subnav a, .side-subgroup')];
   let darkObservers = [];
 
+  // An item's colour: white over a dark section, or (blue dot journey)
+  // over the part of the blue panel that's showing
+  function paint(item) {
+    const dark = item.darkInView || new Set();
+    const box = item.getBoundingClientRect();
+    const onPanel = journeyOn() && journeyPanelHas(box.left + box.width / 2, box.top + box.height / 2);
+    item.classList.toggle('is-on-dark', dark.size > 0 || onPanel);
+    // data-dark="ink" (the black AI tools band): the current item turns blue there
+    item.classList.toggle('is-on-ink', [...dark].some((s) => s.dataset.dark === 'ink'));
+  }
+  window.addEventListener('scroll', () => {
+    if (journeyOn()) items.forEach(paint);
+  }, { passive: true });
+
   function watchDarkSections() {
     darkObservers.forEach((observer) => observer.disconnect());
+    // In the journey the film part is the blue panel, mostly clipped
+    // away, so its box says nothing: paint() checks the panel instead
+    const watched = [...darkSections].filter((s) => !(journeyOn() && s.classList.contains('about-film')));
     const menuTop = menu.getBoundingClientRect().top;
     // Hidden items have no position: skip them (this runs again when they show)
     darkObservers = items.filter((item) => item.offsetParent).map((item) => {
@@ -255,18 +272,18 @@ function initSideMenu() {
       const line = Math.round(box.top - menuTop + box.height / 2);
       const bottom = Math.max(0, window.innerHeight - line - 1);
       const darkInView = new Set();
+      item.darkInView = darkInView;
 
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) darkInView.add(entry.target);
           else darkInView.delete(entry.target);
         });
-        item.classList.toggle('is-on-dark', darkInView.size > 0);
-        // data-dark="ink" (the black AI tools band): the current item turns blue there
-        item.classList.toggle('is-on-ink', [...darkInView].some((s) => s.dataset.dark === 'ink'));
+        paint(item);
       }, { rootMargin: `-${line}px 0px -${bottom}px 0px` });
 
-      darkSections.forEach((section) => observer.observe(section));
+      watched.forEach((section) => observer.observe(section));
+      if (!watched.length) paint(item);
       return observer;
     });
   }
@@ -321,18 +338,21 @@ function initSideMenu() {
   }
 
   const inView = new Set();
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) inView.add(entry.target);
-      else inView.delete(entry.target);
-    });
+  let shown = null;   // the item that's current now
 
+  function updateCurrent() {
     // If two sections touch the middle, use the lower one
     let current = null;
     navSections.forEach((section) => {
       if (inView.has(section)) current = section.dataset.nav;
     });
     if (!current) return;
+
+    // Blue dot journey: Work stays current while My Background shows and
+    // the blue panel grows; About only once the panel fills the screen (1350)
+    if (journeyOn() && current === 'about' && journeyStageTime() < 1350) current = 'work';
+    if (current === shown) return;
+    shown = current;
 
     links.forEach((link) => {
       if (link.dataset.navLink === current) {
@@ -348,8 +368,20 @@ function initSideMenu() {
       const hide = subnav.dataset.subnavFor !== current;
       if (subnav.hidden !== hide) toggleList(subnav, hide);
     });
+  }
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    });
+    updateCurrent();
   }, { rootMargin: '-49% 0px -50% 0px' });
   navSections.forEach((section) => sectionObserver.observe(section));
+  // In the journey the switch to About depends on the scroll, not a section edge
+  window.addEventListener('scroll', () => {
+    if (journeyOn()) updateCurrent();
+  }, { passive: true });
 
   /* --- d. Sub-list links follow the section in view ---
      Only when the sub-nav has data-spy (the About sub-list on the
@@ -1163,15 +1195,66 @@ function initAboutStrip() {
 
 
 /* =========================================================
-   12. Blue dot journey (homepage, journey.css): a project row opens
-   out from the line as you scroll. Tabbing to one of its links
-   before it has opened would focus something you can't see, so the
-   page scrolls on to where the row is fully open: its top at 17.78%
-   (WaitWell) or 28.89% (Dreamlab) of the screen, the end of its
-   animation-range in journey.css.
+   12. Blue dot journey (homepage, journey.css)
+   a. Keyboard: a project row opens out from the line as you scroll.
+      Tabbing to one of its links before it has opened would focus
+      something you can't see, so the page scrolls on to where the row
+      is fully open: its top at 17.78% (WaitWell) or 28.89% (Dreamlab)
+      of the screen, the end of its animation-range in journey.css.
+      The same for the About tiles: they show from 1600px into the
+      stage, so focusing one earlier scrolls to 1700.
+   b. journeyPanelHas(x, y): is that point on the part of the blue
+      panel that's showing? The side menu uses it for its colour. It
+      follows the panel's keyframes in journey.css.
    ========================================================= */
+
+// How far into the About stage, in px of a 900px-tall screen (the
+// timings in journey.css are written for 900)
+function journeyStageTime() {
+  const stage = document.querySelector('.about-stage');
+  if (!stage) return 0;
+  return -stage.getBoundingClientRect().top * 900 / window.innerHeight;
+}
+
+function journeyPanelHas(x, y) {
+  const panel = document.querySelector('.about-film');
+  if (!panel) return false;
+  const W = window.innerWidth;
+  const H = window.innerHeight;
+  const line = W * 0.5326;
+  const dot = H * 0.6;
+  // The panel's edges at each keyframe: [left, right, top, bottom]
+  const frames = [
+    [0, [line, line, dot, dot]],
+    [0.04, [line - 9, line + 9, dot - 9, dot + 9]],
+    [0.45, [line - 70, line + 70, 0, H]],
+    [1, [0, W, 0, H]]
+  ];
+  const p = Math.min(Math.max((journeyStageTime() - 390) / 960, 0), 1);
+  let edges = frames[0][1];
+  for (let i = 1; i < frames.length; i++) {
+    const [p0, a] = frames[i - 1];
+    const [p1, b] = frames[i];
+    if (p <= p1) {
+      const k = (p - p0) / (p1 - p0);
+      edges = a.map((v, j) => v + (b[j] - v) * k);
+      break;
+    }
+  }
+  const top = panel.getBoundingClientRect().top;  // 0 while it's pinned
+  return x >= edges[0] && x <= edges[1] && y >= top + edges[2] && y <= top + edges[3];
+}
+
 function initJourneyFocus() {
   const OPEN_TOP = [0.1778, 0.2889];
+  const stage = document.querySelector('.about-stage');
+  if (stage) {
+    stage.addEventListener('focusin', () => {
+      if (!journeyOn() || journeyStageTime() >= 1600) return;
+      const stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: stageTop + 1700 * window.innerHeight / 900, behavior: 'instant' });
+    });
+  }
   document.querySelectorAll('.project').forEach((row, i) => {
     row.addEventListener('focusin', () => {
       if (!journeyOn() || OPEN_TOP[i] === undefined) return;
