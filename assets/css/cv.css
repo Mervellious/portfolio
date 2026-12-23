@@ -228,9 +228,9 @@
   transform-origin: 0 0;
 }
 
-/* The CV is one tall image (cv.png, 1630 x 4996), not A4 pages */
+/* The CV is one tall image (cv.png, 1630 x 4466), not A4 pages */
 .cv-pages > .cv-page {
-  aspect-ratio: 1630 / 4996;
+  aspect-ratio: 1630 / 4466;
 }
 
 /* Phone: the sheet fills the screen width, pages full width */

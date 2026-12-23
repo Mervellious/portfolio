@@ -26,7 +26,7 @@ assets/css/studio.css    the Studio stage, wall frames, work sheets and artwork 
 assets/js/main.js        hero typed word, side menu, project video and scroll movement (homepage), hero video, screen strips, CV sheet
 assets/js/reveal.js      scroll reveal on the case study pages
 assets/js/studio.js      Studio: wall items open in a sheet (<dialog>)
-assets/cv/               the CV: cv.png (shown in the sheet), cv.pdf (download), cv-peek.png (hover peek)
+assets/cv/               the CV: cv.png (shown in the sheet), CV_Merve_Uzuner.pdf (download), cv-peek.png (hover peek)
 assets/img/covers/       the WaitWell cover (the case page's og:image)
 assets/img/research-note.png  the handwritten note under the last About paragraph (it slides up each time it comes into view, main.js)
 assets/img/dreamlab/     Dreamlab case study images, and the homepage laptop (dreamlab_desktop.png)
@@ -70,9 +70,9 @@ On desktop the drawing fills the screen below the header at full height. It is s
 
 The homepage's "View my CV" button (after What I bring; `id="cv"` is on the box around it) opens the CV sheet. The footer CV links open it too: `#cv` on the homepage, `index.html#cv` (or `../index.html#cv`) on the other pages, which scrolls to the button and opens the sheet straight away.
 
-The sheet shows `assets/cv/cv.png` (the whole CV as one tall image, 1630 × 4996 px), and the "Download PDF" link downloads `assets/cv/cv.pdf`. The hover peek is `assets/cv/cv-peek.png`: the top of cv.png at 312 × 441 (the 156 × 220 peek at 2×). To update the CV:
+The sheet shows `assets/cv/cv.png` (the whole CV as one tall image, 1630 × 4466 px: the PDF's pages joined, without the page break), and the "Download PDF" link downloads `assets/cv/CV_Merve_Uzuner.pdf` (saved under that name). The hover peek is `assets/cv/cv-peek.png`: the top of cv.png at 312 × 441 (the 156 × 220 peek at 2×). To update the CV:
 
-1. Replace `cv.png` and `cv.pdf` (keep the names).
+1. Replace `cv.png` and `CV_Merve_Uzuner.pdf` (keep the names).
 2. Make a new `cv-peek.png`: crop the top of cv.png to the 312 : 441 shape (full width) and resize it to 312 × 441.
 3. If cv.png's size changed, update `aspect-ratio` in `.cv-pages > .cv-page` (assets/css/cv.css) to its width / height.
 4. Raise the `?v=` number on the three paths (`CV_PAGES` and `CV_PEEK` in assets/js/main.js, the Download link in index.html) so browsers don't show the old CV from cache.

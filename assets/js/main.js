@@ -611,13 +611,13 @@ function initStripControls() {
    opens it straight away, scrolled to the button.
    ========================================================= */
 
-/* The CV: one tall image (1630 x 4996), and the peek: its top at
+/* The CV: one tall image (1630 x 4466), and the peek: its top at
    312 x 441 (156 x 220 at 2x). ?v= stops browsers showing an old CV
    from cache. A new CV: see "CV" in the README. */
 const CV_PAGES = [
-  'assets/cv/cv.png?v=4'
+  'assets/cv/cv.png?v=5'
 ];
-const CV_PEEK = 'assets/cv/cv-peek.png?v=4';
+const CV_PEEK = 'assets/cv/cv-peek.png?v=5';
 
 // One CV page, alt "CV, page 1 of N". The full-size images get their
 // src later (see initCvSheet), so they don't slow the homepage's load.
