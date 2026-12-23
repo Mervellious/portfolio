@@ -1,5 +1,7 @@
-/* Studio page: the work sheets and the artwork sheets, with no
-   backdrop (the studio stays exactly as it is behind them).
+/* Work sheets (home page About tiles, Studio page) and the Studio
+   artwork sheets, with no backdrop (the page stays exactly as it is
+   behind them). The sheet content is in SHEETS below; the images are
+   in assets/img/studio/. Styles: assets/css/sheet.css.
    Every wall item hangs slightly tilted (--tilt on its button, in deg).
    When it opens, the image straightens while it lifts off the wall;
    when it closes, it tilts back as it settles.
@@ -167,7 +169,9 @@ const SHEETS = {
 
 (function () {
   const dialog = document.querySelector('.sheet-view');
-  const openers = document.querySelectorAll('.studio-work[data-sheet], .studio-art');
+  // Anything with data-sheet opens its work sheet: the Studio wall's
+  // strip boxes and the home page's About tiles
+  const openers = document.querySelectorAll('[data-sheet], .studio-art');
   if (!dialog || !openers.length) return;
 
   const scroller = dialog.querySelector('.sheet-scroll');

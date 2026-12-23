@@ -19,12 +19,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 
   <link rel="stylesheet" href="assets/css/base.css?v=5">
-  <link rel="stylesheet" href="assets/css/layout.css?v=26">
+  <link rel="stylesheet" href="assets/css/layout.css?v=27">
   <link rel="stylesheet" href="assets/css/work.css?v=4">
   <link rel="stylesheet" href="assets/css/cv.css?v=5">
+  <link rel="stylesheet" href="assets/css/sheet.css?v=1">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/main.js?v=16" defer></script>
+  <script src="assets/js/main.js?v=17" defer></script>
+  <script src="assets/js/sheet.js?v=1" defer></script>
 </head>
 <body id="top">
 
@@ -141,39 +143,116 @@
 
     </section>
 
-    <!-- 5. My story: blue box, edge to edge (data-dark turns the side
-         menu white while it's over it) -->
-    <section class="about" id="my-story" data-nav="about" data-dark aria-labelledby="story-title">
+    <!-- 5. My story, in two parts, edge to edge: the black film part
+         (the old job, the studio photos and the brands) and the blue
+         part (UX/UI now). data-dark turns the side menu white over
+         them ("ink": over the black, the current item turns blue). -->
+    <section class="about" id="my-story" data-nav="about" aria-labelledby="story-title">
       <h2 id="story-title" class="visually-hidden">Background</h2>
 
-      <!-- Heading, four fixed lines: the first two ink, the last two white.
-           Screen readers read the hidden sentence; the lines slide up
-           (main.js, section 9) -->
-      <p class="statement" data-slide>
-        <span class="visually-hidden">I used to design sets for films. Now I design screens for people.</span>
-        <span class="statement-line" aria-hidden="true" style="--delay: 0ms">I used to design</span>
-        <span class="statement-line" aria-hidden="true" style="--delay: 120ms">sets for films.</span>
-        <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 540ms">Now I design</span>
-        <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 660ms">screens for people.</span>
-      </p>
+      <div class="about-film" data-dark="ink">
+        <div class="about-block">
+          <!-- Big statement: screen readers read the hidden sentence;
+               the lines slide up (main.js, section 9) -->
+          <p class="statement" data-slide>
+            <span class="visually-hidden">I used to design sets for films.</span>
+            <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 0ms">I used to design</span>
+            <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 120ms">sets for films.</span>
+          </p>
+          <p class="about-near">Before moving into UX/UI, I worked as an art director across film, fashion and advertising, turning creative briefs and brand visions into visual concepts, sets and physical environments.</p>
+        </div>
 
-      <!-- Intro: two paragraphs in one column -->
-      <div class="about-intro">
-        <p class="about-near">Before moving into UX/UI, I worked as an art director across film, fashion and advertising, turning creative briefs and brand visions into visual concepts, sets and physical environments.</p>
-        <p class="about-near">But I became increasingly interested in designing products that people could interact with and use in their everyday lives. That curiosity led me to UX/UI design.</p>
+        <!-- Studio photos: one tile per project, each fading through its
+             own photos (layout.css; main.js plays them while on screen).
+             A tile opens the project's work sheet (sheet.js). -->
+        <div class="about-strip">
+          <button class="about-tile about-tile--6" type="button" data-sheet="elle" aria-label="Open ELLE Magazine" style="--off: 0s">
+            <img src="assets/img/about/work1_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
+            <img src="assets/img/about/work1_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
+            <img src="assets/img/about/work1_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
+            <img src="assets/img/about/work1_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
+            <img src="assets/img/about/work1_d.webp" alt="" loading="lazy" decoding="async" style="--i: 4">
+            <img src="assets/img/about/work1_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
+          </button>
+          <button class="about-tile about-tile--7" type="button" data-sheet="nesine" aria-label="Open Nesine.com" style="--off: 1.9s">
+            <img src="assets/img/about/work2_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
+            <img src="assets/img/about/work2_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
+            <img src="assets/img/about/work2_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
+            <img src="assets/img/about/work2_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
+            <img src="assets/img/about/work2_d.webp" alt="" loading="lazy" decoding="async" style="--i: 4">
+            <img src="assets/img/about/work2_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
+            <img src="assets/img/about/work2_f.webp" alt="" loading="lazy" decoding="async" style="--i: 6">
+          </button>
+          <button class="about-tile about-tile--4" type="button" data-sheet="lfw" aria-label="Open London Fashion Week" style="--off: 0.6s">
+            <img src="assets/img/about/work3_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
+            <img src="assets/img/about/work3_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
+            <img src="assets/img/about/work3_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
+            <img src="assets/img/about/work3_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
+          </button>
+          <button class="about-tile about-tile--6" type="button" data-sheet="nike" aria-label="Open Nike" style="--off: 2.4s">
+            <img src="assets/img/about/work4_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
+            <img src="assets/img/about/work4_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
+            <img src="assets/img/about/work4_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
+            <img src="assets/img/about/work4_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
+            <img src="assets/img/about/work4_d.webp" alt="" loading="lazy" decoding="async" style="--i: 4">
+            <img src="assets/img/about/work4_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
+          </button>
+        </div>
+
+        <!-- Brands: the AI tools ticker in its brand version (no label).
+             The second list is a copy for the loop, hidden from screen
+             readers. -->
+        <div class="ticker ticker--brands">
+          <div class="ticker-window">
+            <div class="ticker-track">
+              <ul class="ticker-list" aria-label="Brands I've worked with">
+                <li>Google</li>
+                <li>Apple</li>
+                <li>Nike</li>
+                <li>Omega × Secret Cinema</li>
+                <li>Stella McCartney</li>
+                <li>Maison Margiela</li>
+                <li>London Fashion Week</li>
+                <li>Expedia</li>
+                <li>Deliveroo</li>
+              </ul>
+              <ul class="ticker-list" aria-hidden="true">
+                <li>Google</li>
+                <li>Apple</li>
+                <li>Nike</li>
+                <li>Omega × Secret Cinema</li>
+                <li>Stella McCartney</li>
+                <li>Maison Margiela</li>
+                <li>London Fashion Week</li>
+                <li>Expedia</li>
+                <li>Deliveroo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <p class="statement" data-slide>
-        <span class="visually-hidden">Curious first. Designer second.</span>
-        <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 0ms">Curious first.</span>
-        <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 120ms">Designer second.</span>
-      </p>
+      <div class="about-block about-now" data-dark>
+        <p class="statement" data-slide>
+          <span class="visually-hidden">Now I design screens for people.</span>
+          <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 0ms">Now I design</span>
+          <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 120ms">screens for people.</span>
+        </p>
 
-      <!-- Last paragraph + the research note under it, same left edge as
-           the intro paragraphs. The note slides up (main.js, section 9). -->
-      <div class="about-more">
-        <p class="about-far">I've always been fascinated by what drives people's decisions, why we choose one thing over another, what influences our behaviour and what's going on in our minds when we make those choices.</p>
-        <img class="about-far research-note" data-slide style="--delay: 150ms" src="assets/img/research-note.png?v=1" width="640" height="466" loading="lazy" alt="As a kid, I used to make random little surveys for family and friends, just for fun. Looking back, it was the researcher in me.">
+        <p class="about-near">I became increasingly curious about how my set design skills could be applied to designing products and services that make a meaningful difference in people's everyday lives.</p>
+
+        <p class="statement" data-slide>
+          <span class="visually-hidden">Curious first. Designer second.</span>
+          <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 0ms">Curious first.</span>
+          <span class="statement-line statement-line--white" aria-hidden="true" style="--delay: 120ms">Designer second.</span>
+        </p>
+
+        <!-- Last paragraph + the research note under it, same left edge as
+             the paragraphs above. The note slides up (main.js, section 9). -->
+        <div class="about-more">
+          <p class="about-far">I've always been fascinated by what drives people's decisions, why we choose one thing over another, what influences our behaviour and what's going on in our minds when we make those choices.</p>
+          <img class="about-far research-note" data-slide style="--delay: 150ms" src="assets/img/research-note.png?v=1" width="640" height="466" loading="lazy" alt="As a kid, I used to make random little surveys for family and friends, just for fun. Looking back, it was the researcher in me.">
+        </div>
       </div>
     </section>
 
@@ -336,6 +415,16 @@
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <!-- Work sheet: filled from SHEETS in sheet.js when an About tile
+       opens it (the same pop-up as on the Studio page) -->
+  <dialog class="sheet-view">
+    <div class="sheet-scroll">
+      <div class="sheet-sizer">
+        <div class="sheet"></div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- CV sheet: filled from CV_PAGES in main.js (section 6). Like the
        Studio sheets, it draws no backdrop: the page stays as it is

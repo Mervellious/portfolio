@@ -11,6 +11,7 @@
    8. Projects: text and mockups scroll at their own pace (homepage, desktop)
    9. About: headings and note slide up into view (homepage)
    10. Image viewer: screens open large over the page (case studies)
+   11. About photo strip: fades only while on screen (homepage)
    ========================================================= */
 
 'use strict';
@@ -850,6 +851,7 @@ initProjectVideos();
 initProjectScroll();
 initSlideUps();
 initImageViewer();
+initAboutStrip();
 
 
 /* =========================================================
@@ -1119,4 +1121,20 @@ function initImageViewer() {
   dialog.addEventListener('click', (event) => {
     if (event.target !== big) close();
   });
+}
+
+
+/* =========================================================
+   11. About photo strip (homepage): the tiles' fades (layout.css)
+   run only while the strip is on screen. Reduced motion: there is
+   no animation, so nothing to do.
+   ========================================================= */
+function initAboutStrip() {
+  const strip = document.querySelector('.about-strip');
+  if (!strip || reducedMotion.matches) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => strip.classList.toggle('is-playing', entry.isIntersecting));
+  });
+  observer.observe(strip);
 }

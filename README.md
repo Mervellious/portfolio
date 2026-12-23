@@ -22,10 +22,11 @@ assets/css/layout.css    shared parts (header, side menu, footer) + homepage sec
 assets/css/work.css      the homepage's Projects section (WaitWell, Dreamlab) + the CV row's hover peek
 assets/css/cv.css        the homepage's "View my CV" row and CV sheet
 assets/css/case.css      patterns shared by the case study pages
-assets/css/studio.css    the Studio stage, wall frames, work sheets and artwork sheets
+assets/css/studio.css    the Studio stage and wall frames
+assets/css/sheet.css     the work sheets and artwork sheets (home page About tiles, Studio)
 assets/js/main.js        hero typed word, side menu, project video and scroll movement (homepage), hero video, screen strips, CV sheet
 assets/js/reveal.js      scroll reveal on the case study pages
-assets/js/studio.js      Studio: wall items open in a sheet (<dialog>)
+assets/js/sheet.js       the work sheet (<dialog>): the home page's About tiles and the Studio wall items open it
 assets/cv/               the CV: cv.png (shown in the sheet), CV_Merve_Uzuner.pdf (download), cv-peek.png (hover peek)
 assets/img/covers/       the WaitWell cover (the case page's og:image)
 assets/img/research-note.png  the handwritten note under the last About paragraph (it slides up each time it comes into view, main.js)
@@ -62,7 +63,7 @@ The Projects section (`id="work"`) has one row per case study: title, descriptio
 The wall items in `studio.html` are buttons with an image inside. Each one's position and size come from the drawing's pixels (`--x`, `--y`, `--w`, `--h` on the button, on the original 1600 × 900 area, the middle of the 2400 × 900 drawing), and `--tilt` turns it slightly.
 
 - **Artworks (ART 1–6):** `class="studio-frame studio-art"`. The sheet shows the button's image uncropped, with `data-title` and `data-note` as the handwritten text beside it. Keep the button's `aria-label` and the image's `alt` in line with them.
-- **Work boxes (the strip, 1–5):** `class="studio-frame studio-work"` with `data-sheet="elle"` and so on. Each sheet's title, captions and images come from the `SHEETS` object in `assets/js/studio.js`. The images are in `assets/img/studio/` (`work1_cover.jpg`, `work1_a.jpg`…).
+- **Work boxes (the strip, 1–5):** `class="studio-frame studio-work"` with `data-sheet="elle"` and so on. Each sheet's title, captions and images come from the `SHEETS` object in `assets/js/sheet.js` (styles: `assets/css/sheet.css`). The images are in `assets/img/studio/` (`work1_cover.jpg`, `work1_a.jpg`…).
 
 On desktop the drawing fills the screen below the header at full height. It is sized so the safe zone, x −170 to 1580 of the drawing, always fits the width; the blank paper and lines beyond it are cropped. Below 960 px wide the stage is 960 px wide and scrolls sideways.
 

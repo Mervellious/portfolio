@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Architects+Daughter&display=swap">
 
   <link rel="stylesheet" href="assets/css/base.css?v=5">
-  <link rel="stylesheet" href="assets/css/layout.css?v=26">
-  <link rel="stylesheet" href="assets/css/studio.css?v=2">
-  <script src="assets/js/main.js?v=16" defer></script>
-  <script src="assets/js/studio.js" defer></script>
+  <link rel="stylesheet" href="assets/css/layout.css?v=27">
+  <link rel="stylesheet" href="assets/css/studio.css?v=3">
+  <link rel="stylesheet" href="assets/css/sheet.css?v=1">
+  <script src="assets/js/main.js?v=17" defer></script>
+  <script src="assets/js/sheet.js?v=1" defer></script>
 </head>
 <body>
 
@@ -55,7 +56,7 @@
             <p class="studio-hint" aria-hidden="true">Swipe to see more<svg viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.2c6-.9 12.5-.4 19-.9 4.2-.3 8.3-.5 13.6-.6"/><path d="M28.4 3.6c2.2 1.9 4.2 3.6 6.1 5.2-2 1.6-4 3.4-6.4 5.6"/></svg></p>
 
             <!-- Artworks: each opens in its own artwork sheet, lifted off
-                 the wall (assets/js/studio.js). Every wall item is taped up:
+                 the wall (assets/js/sheet.js). Every wall item is taped up:
                  --tilt is its fixed slight tilt, the .tape spans are the
                  tape strips (assets/css/studio.css). x can be negative: ART 2 and ART 6
                  sit on the extended paper on the left. data-title and
@@ -69,7 +70,7 @@
 
             <!-- Strip: 5 boxes from y 316.8 to 712.8, 73.44 high, 7.2 apart.
                  Each box opens a work sheet; data-sheet names its entry
-                 in SHEETS (assets/js/studio.js). -->
+                 in SHEETS (assets/js/sheet.js). -->
             <button class="studio-frame studio-work" type="button" style="--x: 320; --y: 316.8; --w: 134; --h: 73.44; --tilt: 0.5deg; --tape: 2deg" aria-label="Open ELLE Magazine" data-sheet="elle"><img src="assets/img/studio/work1_cover.jpg" alt=""><span class="tape tape-top" aria-hidden="true"></span></button>
             <button class="studio-frame studio-work" type="button" style="--x: 320; --y: 397.44; --w: 134; --h: 73.44; --tilt: -0.9deg; --tape: -1.5deg" aria-label="Open Nesine.com" data-sheet="nesine"><img src="assets/img/studio/work2_cover.jpg" alt=""><span class="tape tape-top" aria-hidden="true"></span></button>
             <button class="studio-frame studio-work" type="button" style="--x: 320; --y: 478.08; --w: 134; --h: 73.44; --tilt: 1.1deg; --tape: 2.6deg" aria-label="Open London Fashion Week" data-sheet="lfw"><img src="assets/img/studio/work3_cover.jpg" alt=""><span class="tape tape-top" aria-hidden="true"></span></button>
@@ -81,7 +82,7 @@
       </section>
     </div>
 
-    <!-- Sheet: one dialog for every work and every artwork. studio.js
+    <!-- Sheet: one dialog for every work and every artwork. sheet.js
          fills it when a wall item opens it: a work from SHEETS (images,
          text, title block), an artwork from its frame (image, data-title,
          data-note). The cover (or the artwork) grows from the wall into

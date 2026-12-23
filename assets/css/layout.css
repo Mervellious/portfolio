@@ -505,19 +505,137 @@
 }
 
 
-/* ---------- 4. My story: blue box ---------- */
+/* ---------- 4. My story: black film part, then blue box ---------- */
 .about {
   /* How far the text blocks are pushed right (all 0 on mobile) */
   --about-spacer: 0px;   /* empty column before the text, wide screens only */
   --about-near: 0px;     /* the paragraphs */
 
+  margin-top: 96px;      /* + the Projects section's 24px = 120px */
+}
+
+/* The text in each part: one column, 96px between blocks */
+.about-block {
   display: flex;
   flex-direction: column;
   gap: 96px;
-  margin-top: 96px;      /* + the Projects section's 24px = 120px */
   padding: 96px var(--gutter);
-  background: var(--blue);
   color: var(--white);
+}
+
+/* Black part: the text, then the photo strip and the brands, edge
+   to edge (no padding under the text: the strip is 96px below) */
+.about-film {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.about-film .about-block {
+  padding-bottom: 0;
+}
+
+/* Blue part */
+.about-now {
+  background: var(--blue);
+}
+
+/* Studio photos: 2 x 2 tiles, 4 in a row from 900px, no gaps. Each
+   tile is 3:4 and fades through its project's photos: 3s each, with
+   a 0.8s crossfade, then it loops (4 photos: 12s, 6: 18s, 7: 21s).
+   --i: the photo's place, --off: the tile's head start, so the tiles
+   don't change in order. Paused until main.js adds .is-playing (the
+   strip is on screen); a hovered tile pauses. Reduced motion: no
+   animation (base.css), so each tile shows its cover. */
+.about-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 96px;
+}
+
+.about-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.about-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: about-tile-6 18s linear infinite backwards paused;
+  animation-delay: calc(var(--i) * 3s - .8s - var(--off, 0s));
+}
+
+.about-tile img:first-child {
+  opacity: 1;            /* the cover, when nothing is animating */
+}
+
+.about-tile--4 img {
+  animation-name: about-tile-4;
+  animation-duration: 12s;
+}
+
+.about-tile--7 img {
+  animation-name: about-tile-7;
+  animation-duration: 21s;
+}
+
+.about-strip.is-playing .about-tile img {
+  animation-play-state: running;
+}
+
+.about-strip.is-playing .about-tile:hover img {
+  animation-play-state: paused;
+}
+
+/* Keyboard focus: the site's red ring, inside the tile (the tiles
+   touch, so a ring outside would be cut off) */
+.about-tile:focus-visible {
+  outline-offset: -6px;
+}
+
+/* Its work sheet is open: the photo is in the sheet (sheet.js) */
+.about-tile.is-lifted img {
+  visibility: hidden;
+}
+
+/* 0.8s in, shown until 3s, 0.8s out (as % of 12s, 18s and 21s) */
+@keyframes about-tile-4 {
+  0% { opacity: 0; }
+  6.667% { opacity: 1; }
+  25% { opacity: 1; }
+  31.667% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes about-tile-6 {
+  0% { opacity: 0; }
+  4.444% { opacity: 1; }
+  16.667% { opacity: 1; }
+  21.111% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes about-tile-7 {
+  0% { opacity: 0; }
+  3.81% { opacity: 1; }
+  14.286% { opacity: 1; }
+  18.095% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (min-width: 900px) {
+  .about-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .about p {
@@ -576,7 +694,7 @@ img.research-note.slide.is-in {
   color: var(--white);
 }
 
-/* The heading at the top: one line per span. Lines 1-2 ink, 3-4 white. */
+/* The statements: one line per span (ink, or white with --white) */
 .statement-line {
   display: block;
   color: var(--ink);
@@ -590,6 +708,9 @@ img.research-note.slide.is-in {
   /* Left padding = the side menu column */
   .about {
     --about-near: clamp(0px, 8vw, 120px);
+  }
+
+  .about-block {
     padding-left: var(--side-menu-w);
   }
 
@@ -1037,6 +1158,40 @@ img.research-note.slide.is-in {
 .ticker-list li::after {
   content: "·";
   opacity: .5;
+}
+
+/* Brand band (About, black part): the ticker without its label,
+   edge to edge, 48px between names and no dots, 22px text (18px on
+   phones), 28s loop. Hover pauses it, like the AI tools band. */
+.ticker.ticker--brands {
+  margin: 0;
+  padding-left: 0;
+}
+
+.ticker--brands .ticker-window {
+  padding: 20px 0;
+}
+
+.ticker--brands .ticker-track {
+  animation-duration: 28s;
+}
+
+.ticker--brands .ticker-list {
+  gap: 48px;
+  padding-left: 48px;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.ticker--brands .ticker-list li::after {
+  content: none;
+}
+
+@media (max-width: 599px) {
+  .ticker--brands .ticker-list {
+    font-size: 18px;
+  }
 }
 
 @media (min-width: 900px) {
