@@ -56,6 +56,12 @@
     display: none;
   }
 
+  /* Side menu: no blue dot on the home page (the journey dot is the
+     dot here). Hidden, not removed, so the items don't move. */
+  .side-name {
+    visibility: hidden;
+  }
+
   /* ---------- 2. The grey line ---------- */
   /* From the top (y 37px, the header is 57px) to the end of Projects */
   .journey-work {
