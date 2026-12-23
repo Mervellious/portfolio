@@ -12,11 +12,18 @@
    9. About: headings and note slide up into view (homepage)
    10. Image viewer: screens open large over the page (case studies)
    11. About photo strip: fades only while a tile is on screen (homepage)
+   12. Blue dot journey: keyboard focus on a row that hasn't opened yet (homepage)
    ========================================================= */
 
 'use strict';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// The home page's blue dot journey (journey.css) runs: 1200px and up,
+// motion allowed, and a browser with scroll-driven animations
+const journeyWide = window.matchMedia('(min-width: 1200px)');
+const journeyOn = () => document.querySelector('.journey-dot') !== null && journeyWide.matches &&
+  !reducedMotion.matches && CSS.supports('animation-timeline: view()');
 
 // Debug messages in the console: off by default.
 // Add ?debug to the address to turn them on (e.g. index.html?debug).
@@ -859,6 +866,7 @@ initProjectScroll();
 initSlideUps();
 initImageViewer();
 initAboutStrip();
+initJourneyFocus();
 
 
 /* =========================================================
@@ -915,9 +923,9 @@ function initProjectVideos() {
    the values start at their targets (no glide, no jump).
    The row itself is measured (it never moves), so the movement
    can't feed back into the measurement.
-   Off (no transforms at all) below 900px, with reduced motion, and
-   for a row whose mockups have wrapped under its text (about
-   900-1090px). With ?debug the console says whether it's on or off, and why.
+   Off (no transforms at all) below 900px, with reduced motion, in
+   the blue dot journey, and for a row whose mockups have wrapped
+   under its text (about 900-1090px). With ?debug the console says whether it's on or off, and why.
    ========================================================= */
 function initProjectScroll() {
   const rows = Array.from(document.querySelectorAll('.project')).map((row) => ({
@@ -976,6 +984,7 @@ function initProjectScroll() {
     let reason = '';
     if (reducedMotion.matches) reason = 'reduced motion is on (macOS: System Settings > Accessibility > Display > Reduce motion)';
     else if (!desktop.matches) reason = 'window narrower than 900px';
+    else if (journeyOn()) reason = 'the blue dot journey opens the rows instead (journey.css)';
 
     let moving = false;
     const states = [];
@@ -1023,6 +1032,7 @@ function initProjectScroll() {
   window.addEventListener('scroll', start, { passive: true });
   window.addEventListener('resize', start);
   desktop.addEventListener('change', start);
+  journeyWide.addEventListener('change', start);
   reducedMotion.addEventListener('change', start);
   step(true);
 }
@@ -1149,4 +1159,25 @@ function initAboutStrip() {
     strip.classList.toggle('is-playing', seen.size > 0);
   });
   strip.querySelectorAll('.about-tile').forEach((tile) => observer.observe(tile));
+}
+
+
+/* =========================================================
+   12. Blue dot journey (homepage, journey.css): a project row opens
+   out from the line as you scroll. Tabbing to one of its links
+   before it has opened would focus something you can't see, so the
+   page scrolls on to where the row is fully open: its top at 17.78%
+   (WaitWell) or 28.89% (Dreamlab) of the screen, the end of its
+   animation-range in journey.css.
+   ========================================================= */
+function initJourneyFocus() {
+  const OPEN_TOP = [0.1778, 0.2889];
+  document.querySelectorAll('.project').forEach((row, i) => {
+    row.addEventListener('focusin', () => {
+      if (!journeyOn() || OPEN_TOP[i] === undefined) return;
+      const top = row.getBoundingClientRect().top;
+      const openTop = window.innerHeight * OPEN_TOP[i];
+      if (top > openTop) window.scrollTo({ top: window.scrollY + top - openTop, behavior: 'instant' });
+    });
+  });
 }

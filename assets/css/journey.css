@@ -22,7 +22,15 @@
 
   /* Named timelines the dot can follow from anywhere on the page */
   body {
-    timeline-scope: --about;
+    timeline-scope: --ww, --dl, --about;
+  }
+
+  .project:nth-of-type(1) {
+    view-timeline: --ww;         /* WaitWell's row */
+  }
+
+  .project:nth-of-type(2) {
+    view-timeline: --dl;         /* Dreamlab's row */
   }
 
   .about {
@@ -109,6 +117,39 @@
     width: 100%;
   }
 
+  /* Each project opens out from the line when the dot reaches it:
+     the text from the line to the left, the images from the line to
+     the right, together, over 260px of scroll (28.89vh). WaitWell
+     starts when its row's top is 120px above the dot (60vh), Dreamlab
+     at 20px: cover 0 is the row's top at the bottom of the screen. */
+  .project-text {
+    animation: journey-open-left linear both;
+  }
+
+  .project-media {
+    animation: journey-open-right linear both;
+  }
+
+  .project:nth-of-type(1) > * {
+    animation-timeline: --ww;
+    animation-range: cover 53.33vh cover 82.22vh;
+  }
+
+  .project:nth-of-type(2) > * {
+    animation-timeline: --dl;
+    animation-range: cover 42.22vh cover 71.11vh;
+  }
+
+  @keyframes journey-open-left {
+    from { clip-path: inset(-20% 0 -20% 100%); }
+    to { clip-path: inset(-20% -20% -20% 0); }
+  }
+
+  @keyframes journey-open-right {
+    from { clip-path: inset(-20% 100% -20% 0); }
+    to { clip-path: inset(-20% 0 -20% -20%); }
+  }
+
   /* Dreamlab: the phone lines up with WaitWell's left phone (40px into
      the 600px stack), so it's clear of the line and the dot */
   .mockup-phone {
@@ -135,15 +176,26 @@
     pointer-events: none;
     animation:
       journey-dot-down linear both,
-      journey-dot-hide linear both;
-    animation-timeline: scroll(root), --about;
+      journey-dot-hide linear both,
+      journey-dot-pop linear none,
+      journey-dot-pop linear none;
+    animation-timeline: scroll(root), --about, --ww, --dl;
     animation-range:
       0 46.67vh,
-      cover calc(40vh - 1px) cover 40vh;
+      cover calc(40vh - 1px) cover 40vh,
+      cover 53.33vh cover 82.22vh,
+      cover 42.22vh cover 71.11vh;
   }
 
   @keyframes journey-dot-down {
     to { translate: 0 calc(60vh - 37px); }
+  }
+
+  /* The dot reacts while a project opens: it grows to 2.2x and back */
+  @keyframes journey-dot-pop {
+    0% { scale: 1; }
+    35% { scale: 2.2; }
+    100% { scale: 1; }
   }
 
   @keyframes journey-dot-hide {
