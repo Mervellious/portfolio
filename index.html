@@ -19,13 +19,13 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 
   <link rel="stylesheet" href="assets/css/base.css?v=6">
-  <link rel="stylesheet" href="assets/css/layout.css?v=30">
+  <link rel="stylesheet" href="assets/css/layout.css?v=31">
   <link rel="stylesheet" href="assets/css/work.css?v=5">
   <link rel="stylesheet" href="assets/css/cv.css?v=6">
   <link rel="stylesheet" href="assets/css/sheet.css?v=2">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/main.js?v=18" defer></script>
+  <script src="assets/js/main.js?v=19" defer></script>
   <script src="assets/js/sheet.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -165,18 +165,12 @@
 
         <!-- Studio photos: one tile per project, each fading through its
              own photos (layout.css; main.js plays them while on screen).
-             A tile opens the project's work sheet (sheet.js).
-             data-hide-menu: the side menu fades out while it's over it. -->
-        <div class="about-strip" data-hide-menu>
-          <button class="about-tile about-tile--6" type="button" data-sheet="elle" aria-label="Open ELLE Magazine" style="--off: 0s">
-            <img src="assets/img/about/work1_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
-            <img src="assets/img/about/work1_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
-            <img src="assets/img/about/work1_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
-            <img src="assets/img/about/work1_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
-            <img src="assets/img/about/work1_d.webp" alt="" loading="lazy" decoding="async" style="--i: 4">
-            <img src="assets/img/about/work1_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
-          </button>
-          <button class="about-tile about-tile--7" type="button" data-sheet="nesine" aria-label="Open Nesine.com" style="--off: 1.9s">
+             A tile opens the project's work sheet (sheet.js). In the
+             order they sit in on wide screens: Nesine, LFW, Nike, ELLE.
+             data-hide-menu: the side menu fades out while a tile is
+             behind it. -->
+        <div class="about-strip">
+          <button class="about-tile about-tile--7" type="button" data-hide-menu data-sheet="nesine" aria-label="Open Nesine.com" style="--off: 1.9s">
             <img src="assets/img/about/work2_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
             <img src="assets/img/about/work2_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
             <img src="assets/img/about/work2_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
@@ -185,19 +179,27 @@
             <img src="assets/img/about/work2_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
             <img src="assets/img/about/work2_f.webp" alt="" loading="lazy" decoding="async" style="--i: 6">
           </button>
-          <button class="about-tile about-tile--4" type="button" data-sheet="lfw" aria-label="Open London Fashion Week" style="--off: 0.6s">
+          <button class="about-tile about-tile--4" type="button" data-hide-menu data-sheet="lfw" aria-label="Open London Fashion Week" style="--off: 0.6s">
             <img src="assets/img/about/work3_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
             <img src="assets/img/about/work3_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
             <img src="assets/img/about/work3_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
             <img src="assets/img/about/work3_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
           </button>
-          <button class="about-tile about-tile--6" type="button" data-sheet="nike" aria-label="Open Nike" style="--off: 2.4s">
+          <button class="about-tile about-tile--6" type="button" data-hide-menu data-sheet="nike" aria-label="Open Nike" style="--off: 2.4s">
             <img src="assets/img/about/work4_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
             <img src="assets/img/about/work4_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
             <img src="assets/img/about/work4_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
             <img src="assets/img/about/work4_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
             <img src="assets/img/about/work4_d.webp" alt="" loading="lazy" decoding="async" style="--i: 4">
             <img src="assets/img/about/work4_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
+          </button>
+          <button class="about-tile about-tile--6" type="button" data-hide-menu data-sheet="elle" aria-label="Open ELLE Magazine" style="--off: 0s">
+            <img src="assets/img/about/work1_cover.webp" alt="" loading="lazy" decoding="async" style="--i: 0">
+            <img src="assets/img/about/work1_a.webp" alt="" loading="lazy" decoding="async" style="--i: 1">
+            <img src="assets/img/about/work1_b.webp" alt="" loading="lazy" decoding="async" style="--i: 2">
+            <img src="assets/img/about/work1_c.webp" alt="" loading="lazy" decoding="async" style="--i: 3">
+            <img src="assets/img/about/work1_d.webp" alt="" loading="lazy" decoding="async" style="--i: 4">
+            <img src="assets/img/about/work1_e.webp" alt="" loading="lazy" decoding="async" style="--i: 5">
           </button>
         </div>
 

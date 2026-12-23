@@ -11,7 +11,7 @@
    8. Projects: text and mockups scroll at their own pace (homepage, desktop)
    9. About: headings and note slide up into view (homepage)
    10. Image viewer: screens open large over the page (case studies)
-   11. About photo strip: fades only while on screen (homepage)
+   11. About photo strip: fades only while a tile is on screen (homepage)
    ========================================================= */
 
 'use strict';
@@ -208,10 +208,10 @@ function initSideMenu() {
 
     const box = menu.getBoundingClientRect();
     const footerReached = footer !== null && footer.getBoundingClientRect().top <= box.bottom;
-    // Over a data-hide-menu area (the About photo strip): hidden too
+    // A data-hide-menu area (an About photo tile) behind it: hidden too
     const overHideArea = hideAreas.some((area) => {
       const r = area.getBoundingClientRect();
-      return r.top < box.bottom && r.bottom > box.top;
+      return r.top < box.bottom && r.bottom > box.top && r.left < box.right && r.right > box.left;
     });
     const hidden = (revealOnPin && !pinned) || footerReached || overHideArea;
 
@@ -1133,15 +1133,20 @@ function initImageViewer() {
 
 /* =========================================================
    11. About photo strip (homepage): the tiles' fades (layout.css)
-   run only while the strip is on screen. Reduced motion: there is
+   run only while a tile is on screen. Reduced motion: there is
    no animation, so nothing to do.
    ========================================================= */
 function initAboutStrip() {
   const strip = document.querySelector('.about-strip');
   if (!strip || reducedMotion.matches) return;
 
+  // The tiles on screen (on wide screens they're spread out)
+  const seen = new Set();
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => strip.classList.toggle('is-playing', entry.isIntersecting));
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) seen.add(entry.target); else seen.delete(entry.target);
+    });
+    strip.classList.toggle('is-playing', seen.size > 0);
   });
-  observer.observe(strip);
+  strip.querySelectorAll('.about-tile').forEach((tile) => observer.observe(tile));
 }

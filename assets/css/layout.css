@@ -661,6 +661,90 @@
   }
 }
 
+/* 1200px and up: the tiles are spread around the text and the black
+   part is one screen tall, the brands at the bottom. All four tiles
+   are the same size (--tile-w, 3:4): 18.75% of the width (270px at
+   1440), but smaller if the screen is short (ELLE has to fit between
+   the paragraph and the brands) or if Nesine wouldn't fit left of
+   the text. Never below 200px: on very short screens the black part
+   grows a little taller than the screen instead.
+   Nesine: left of the text, centred in the space. LFW: right of the
+   statement, ending 16px above the paragraph, so it runs a little off
+   the top. Nike: right, off the screen edge, at least 24px below the
+   paragraph.
+   ELLE: in the flow under the paragraph, so it can't overlap it.
+   Worked out from the type: the statement is 2 lines of .98 x its
+   size, its "I used to design" line 6.98 x its size wide; the
+   paragraph is 4 lines of 19px x 1.45. */
+@media (min-width: 1200px) {
+  .about-film {
+    --st-gap: 96px;                  /* statement to paragraph */
+    --tile-gap: 20px;                /* paragraph to ELLE, ELLE to the brands */
+    --band-h: 71px;                  /* the brands */
+    --text-mid: calc((var(--side-menu-w) + 100% - var(--gutter)) / 2);
+    --st-left: calc(var(--text-mid) - 3.49 * var(--statement-size));
+    --st-right: calc(var(--text-mid) + 3.49 * var(--statement-size));
+    --text-left: min(var(--st-left), var(--side-menu-w) + var(--about-spacer) + var(--about-near));
+    --para-top: calc(96px - .14 * var(--title-size) + 1.96 * var(--statement-size) + var(--st-gap));
+    --para-bottom: calc(var(--para-top) + 4 * 19px * 1.45);
+    --tile-w: max(200px, min(18.75%,
+      (100vh - var(--para-bottom) - 2 * var(--tile-gap) - var(--band-h)) * .75,
+      var(--text-left) - var(--side-menu-w) - 32px));
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: clip;                /* Nike runs off the right edge */
+  }
+
+  .about-film .about-block {
+    gap: var(--st-gap);
+  }
+
+  .about-strip {
+    display: contents;               /* the tiles sit in .about-film */
+  }
+
+  .about-tile {
+    position: absolute;
+    z-index: 2;
+    width: var(--tile-w);
+  }
+
+  .about-tile[data-sheet="nesine"] {
+    left: calc(var(--side-menu-w) + (var(--text-left) - var(--side-menu-w) - var(--tile-w)) / 2);
+    top: 21.7%;
+  }
+
+  .about-tile[data-sheet="lfw"] {
+    left: calc(var(--st-right) + (100% - var(--st-right) - var(--tile-w)) / 2);
+    bottom: calc(100% - var(--para-top) + 16px);
+  }
+
+  .about-tile[data-sheet="nike"] {
+    left: 84.7%;
+    top: max(46.3%, var(--para-bottom) + 24px);
+  }
+
+  .about-tile[data-sheet="elle"] {
+    position: relative;
+    align-self: flex-start;
+    margin: var(--tile-gap) 0 var(--tile-gap) 53%;
+  }
+
+  .about-film .ticker.ticker--brands {
+    margin-top: auto;                /* the brands at the bottom */
+  }
+}
+
+/* Short screens: less space between the statement and the paragraph */
+@media (min-width: 1200px) and (max-height: 899px) {
+  .about-film {
+    --st-gap: 64px;
+  }
+}
+
 .about p {
   font-size: 19px;
   line-height: 1.45;
@@ -731,6 +815,7 @@ img.research-note.slide.is-in {
   /* Left padding = the side menu column */
   .about {
     --about-near: clamp(0px, 8vw, 120px);
+    --statement-size: clamp(38px, calc(6.4vw - 20px), 80px);
   }
 
   .about-block {
@@ -754,7 +839,7 @@ img.research-note.slide.is-in {
   .about .statement {
     align-self: center;
     text-align: center;
-    font-size: clamp(38px, calc(6.4vw - 20px), 80px);
+    font-size: var(--statement-size);
   }
 }
 
