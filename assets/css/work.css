@@ -68,7 +68,7 @@
 
 .project-title {
   margin-bottom: 24px;
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: var(--title-size);
   line-height: 1;
   letter-spacing: -.04em;
   font-weight: 600;

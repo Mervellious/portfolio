@@ -16,6 +16,7 @@
   --font-label: 'Instrument Sans', system-ui, sans-serif;
   --gutter: clamp(16px, 4vw, 56px);
   --side-menu-w: 260px; /* width of the desktop side menu column */
+  --title-size: clamp(40px, 4.4vw, 64px); /* the home page's big titles (WaitWell, Dreamlab, Background.) */
 }
 
 /* ---------- Reset ---------- */

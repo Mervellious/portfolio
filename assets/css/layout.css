@@ -514,6 +514,25 @@
   margin-top: 96px;      /* + the Projects section's 24px = 120px */
 }
 
+/* "Background.": the project titles' style (.project-title,
+   work.css) in blue, lined up with them. Its last 0.24em overlaps the
+   black part: the band's top is just above the baseline (about 13% of
+   the capital height), so only the bottom of the letters and the g's
+   tail are on black. It sits in front of the band. */
+.about > .about-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 -.24em;
+  padding: 0 var(--gutter);
+  color: var(--blue);
+}
+
+@media (min-width: 900px) {
+  .about > .about-title {
+    padding-left: var(--side-menu-w);
+  }
+}
+
 /* The text in each part: one column, 96px between blocks */
 .about-block {
   display: flex;
@@ -530,7 +549,11 @@
   color: var(--white);
 }
 
+/* Top: 96px minus the 0.14em of the title (--title-size) that the
+   band moved down when the overlap got smaller, so "I used to design
+   sets for films." stays where it was */
 .about-film .about-block {
+  padding-top: calc(96px - .14 * var(--title-size));
   padding-bottom: 0;
 }
 
