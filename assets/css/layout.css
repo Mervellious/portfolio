@@ -764,7 +764,7 @@ img.research-note.slide.is-in {
   margin-bottom: 24px;
 }
 
-/* Pills: one column, each with its own tilt; on hover it straightens */
+/* Pills: one column; on hover it grows a little */
 .ai-pills {
   display: flex;
   flex-direction: column;
@@ -786,29 +786,25 @@ img.research-note.slide.is-in {
   background: var(--white);
   color: var(--blue);
   box-shadow: inset 0 0 0 2px var(--blue);
-  transform: rotate(-2deg);
 }
 
 .ai-pill--ink {
   background: var(--ink);
   color: var(--white);
-  transform: rotate(1.5deg);
 }
 
 .ai-pill--blue {
   background: var(--blue);
   color: var(--white);
-  transform: rotate(-1.5deg);
 }
 
 .ai-pill--outline-ink {
   color: var(--ink);
   box-shadow: inset 0 0 0 2px var(--ink);
-  transform: rotate(2deg);
 }
 
 .ai-pill:hover {
-  transform: rotate(0) scale(1.06);
+  transform: scale(1.06);
 }
 
 /* Checklist: a tick badge (32px column, 12px gap) and the text
@@ -839,21 +835,15 @@ img.research-note.slide.is-in {
   height: 14px;
 }
 
-.ai-checks li:nth-child(1) .ai-tick { transform: rotate(-8deg); }
-.ai-checks li:nth-child(2) .ai-tick { transform: rotate(6deg); }
-.ai-checks li:nth-child(3) .ai-tick { transform: rotate(-4deg); }
-.ai-checks li:nth-child(4) .ai-tick { transform: rotate(9deg); }
-.ai-checks li:nth-child(5) .ai-tick { transform: rotate(-6deg); }
-
 .ai-checks li:hover {
   transform: translateX(6px);
 }
 
 .ai-checks li:hover .ai-tick {
-  transform: rotate(0) scale(1.12);
+  transform: scale(1.12);
 }
 
-/* 3. Principles: stacked, no tilt; 3 tilted cards from 1200px
+/* 3. Principles: stacked; 3 cards side by side from 1200px
    (compact sizes from 1200 to 1439px, see below) */
 .ai-principles {
   display: grid;
@@ -924,12 +914,8 @@ img.research-note.slide.is-in {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .ai-card--ink { transform: rotate(-1.5deg); }
-  .ai-card--white { transform: rotate(1deg) translateY(16px); }
-  .ai-card--blue { transform: rotate(-.8deg); }
-
   .ai-card:hover {
-    transform: rotate(0) translateY(-6px);
+    transform: translateY(-6px);
   }
 }
 
