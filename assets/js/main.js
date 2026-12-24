@@ -687,6 +687,8 @@ function initCvSheet() {
 
   const peek = button.querySelector('.cv-peek');
   const arrow = button.querySelector('.row-arrow');
+  // Blue dot journey: page 1 of the CV shown beside the button
+  const image = document.querySelector('.cv-row-image');
   const scroller = dialog.querySelector('.cv-scroll');
   const sheet = dialog.querySelector('.cv-sheet');
   const pagesBox = dialog.querySelector('.cv-pages');
@@ -731,12 +733,15 @@ function initCvSheet() {
     root.scrollbarGutter = on ? 'stable' : '';
   }
 
-  // Where page 1 grows from / shrinks back to: the peek where there is
-  // one (1280px and up, and it fits), otherwise the arrow
+  // Where page 1 grows from / shrinks back to: in the journey the CV
+  // image beside the button; otherwise the peek where there is one
+  // (1280px and up, and it fits), or else the arrow. The image and the
+  // peek both show the top of page 1, so they're used the same way.
   function originBox() {
-    const usePeek = peek.offsetWidth > 0 && !button.classList.contains('peek-off');
-    const box = (usePeek ? peek : arrow).getBoundingClientRect();
-    return { left: box.left, top: box.top, width: box.width, height: box.height, isPeek: usePeek };
+    const useImage = image !== null && image.offsetWidth > 0;
+    const usePeek = !useImage && peek.offsetWidth > 0 && !button.classList.contains('peek-off');
+    const box = (useImage ? image : usePeek ? peek : arrow).getBoundingClientRect();
+    return { left: box.left, top: box.top, width: box.width, height: box.height, isPeek: useImage || usePeek };
   }
 
   // The transform that puts page 1 over `box`. The peek: same width,
@@ -856,6 +861,10 @@ function initCvSheet() {
   }
 
   button.addEventListener('click', () => open(false));
+  if (image) {
+    image.addEventListener('pointerenter', loadPages, { once: true });
+    image.addEventListener('click', () => open(false));
+  }
 
   document.querySelectorAll('[data-cv-open]').forEach((link) => {
     link.addEventListener('click', (event) => {
@@ -1204,8 +1213,9 @@ function initAboutStrip() {
    a. Keyboard: a project row opens out from the line as you scroll.
       Tabbing to one of its links before it has opened would focus
       something you can't see, so the page scrolls on to where the row
-      is fully open: its top at 17.78% (WaitWell) or 28.89% (Dreamlab)
-      of the screen, the end of its animation-range in journey.css.
+      is fully open: its top at 17.78% (WaitWell, View my CV) or 28.89%
+      (Dreamlab) of the screen, the end of its animation-range in
+      journey.css.
       The same for the About tiles: they show from 1600px into the
       stage until the panel slides away at 1850, so focusing one
       outside that scrolls to 1700.
@@ -1256,7 +1266,7 @@ function journeyPanelHas(x, y) {
 }
 
 function initJourneyFocus() {
-  const OPEN_TOP = [0.1778, 0.2889];
+  const OPEN_TOP = [0.1778, 0.2889, 0.1778];
   const stage = document.querySelector('.about-stage');
   if (stage) {
     stage.addEventListener('focusin', (event) => {
@@ -1268,9 +1278,15 @@ function initJourneyFocus() {
       window.scrollTo({ top: stageTop + 1700 * window.innerHeight / 900, behavior: 'instant' });
     });
   }
-  document.querySelectorAll('.project').forEach((row, i) => {
-    row.addEventListener('focusin', () => {
+  // The project rows, then the View my CV row (open with its top at 17.78%)
+  const rows = [...document.querySelectorAll('.project'), document.querySelector('.cv-inner')];
+  rows.forEach((row, i) => {
+    if (!row) return;
+    row.addEventListener('focusin', (event) => {
       if (!journeyOn() || OPEN_TOP[i] === undefined) return;
+      // CV: keyboard focus only. A mouse press focuses the button too
+      // (Chrome, Firefox); a scroll then would move it from under the click.
+      if (row.matches('.cv-inner') && !event.target.matches(':focus-visible')) return;
       const top = row.getBoundingClientRect().top;
       const openTop = window.innerHeight * OPEN_TOP[i];
       if (top > openTop) window.scrollTo({ top: window.scrollY + top - openTop, behavior: 'instant' });

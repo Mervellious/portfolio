@@ -8,7 +8,9 @@
    ========================================================= */
 
 .journey-line,
-.journey-dot {
+.journey-dot,
+.cv-row-image,
+.cv-chevron {
   display: none;
 }
 
@@ -22,7 +24,7 @@
 
   /* Named timelines the dot can follow from anywhere on the page */
   body {
-    timeline-scope: --ww, --dl, --stage, --rows, --r1, --r2, --bring;
+    timeline-scope: --ww, --dl, --stage, --rows, --r1, --r2, --bring, --cv;
   }
 
   .project:nth-of-type(1) {
@@ -555,6 +557,133 @@
     to { opacity: 1; translate: 0 0; }
   }
 
+  /* ---------- 5d. View my CV on the line ---------- */
+  /* Right after What I bring: its top 320px (35.56vh) below the last
+     title's middle, so it comes up as soon as the list's pin ends (the
+     -4.44vh pulls it into the end of that stage). The line goes on to
+     the bottom of the row. The row opens like WaitWell (its top 120px
+     above the dot, over 260px): the button to the left of the line,
+     page 1 of the CV to the right. No peek and no heartbeat here: the
+     CV sheet grows out of the image (main.js, section 6). */
+  .cv-section {
+    position: relative;
+    display: block;
+    margin-top: -4.44vh;
+    padding: 0 0 96px;
+  }
+
+  .cv-section::before {
+    display: none;
+  }
+
+  .cv-section > .journey-line {
+    top: 0;
+    bottom: 96px;                /* ends at the bottom of the row */
+  }
+
+  .cv-inner {
+    display: grid;
+    grid-template-columns:
+      calc(var(--line-x) - 56px)
+      calc(40vh / 1.414);        /* A4, 40% of the screen tall */
+    column-gap: 112px;
+    align-items: center;
+    view-timeline: --cv;
+  }
+
+  /* The What I bring titles' style. The chevron sits 16px under the
+     text; the -72px (16 + 56) keeps the text centred on the image. */
+  .row--cv {
+    justify-self: end;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    width: auto;
+    margin-bottom: -72px;
+    padding: 0;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    color: var(--ink);
+  }
+
+  .row--cv .row-title {
+    font-weight: 600;
+  }
+
+  /* No hover slide (the red stays) */
+  .row--cv:hover .row-title,
+  .row--cv:focus-visible .row-title {
+    transform: none;
+  }
+
+  .row--cv .cv-beat {
+    animation: none;
+  }
+
+  /* No ↗ arrow and no peek */
+  .row--cv .row-arrow-wrap {
+    display: none;
+  }
+
+  /* The Projects double chevron (work.css), blue, red with the text */
+  .cv-chevron {
+    display: block;
+    color: var(--blue);
+    transition: color .35s;
+  }
+
+  .cv-chevron svg {
+    display: block;
+    stroke: currentColor;
+    stroke-width: 9;
+    stroke-linejoin: miter;
+  }
+
+  .row--cv:hover .cv-chevron,
+  .row--cv:focus-visible .cv-chevron {
+    color: var(--red);
+  }
+
+  .cv-row-image {
+    display: block;
+    aspect-ratio: 1 / 1.414;     /* page 1, cut from the top of the CV */
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .cv-row-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* While the sheet is open, its page 1 is the image (like the peek) */
+  .cv-section:has(.row--cv.is-lifted) .cv-row-image {
+    visibility: hidden;
+  }
+
+  .row--cv {
+    animation: journey-open-left-cv linear both;
+  }
+
+  /* journey-open-left, with room at the end for the focus ring's left side */
+  @keyframes journey-open-left-cv {
+    from { clip-path: inset(-20% 0 -20% 100%); }
+    to { clip-path: inset(-20% -20% -20% -20%); }
+  }
+
+  .cv-row-image {
+    animation: journey-open-right linear both;
+  }
+
+  .cv-inner > * {
+    animation-timeline: --cv;
+    animation-range: cover 53.33vh cover 82.22vh;
+  }
+
   /* The brands: on the panel's blue (their band was black like the
      film part) */
   .about-film .ticker--brands {
@@ -588,8 +717,8 @@
      the stage, as the blue panel grows out of it. It fades back in
      (over 40px) when the line's top comes up to it after the stage,
      reacts to the two rows, the What I bring heading and each step of
-     its list, and fades out when the line's end (the end of the What I
-     bring stage) reaches it. Each step is its own animation on its own timeline; the later
+     its list and the CV row, and fades out when the line's end (the
+     bottom of the CV row) reaches it. Each step is its own animation on its own timeline; the later
      fades only apply from their start (forwards). */
   .journey-dot {
     display: block;
@@ -613,8 +742,9 @@
       journey-dot-pop linear none,
       journey-dot-pop linear none,
       journey-dot-steps linear none,
+      journey-dot-pop linear none,
       journey-fade-out linear forwards;
-    animation-timeline: scroll(root), --stage, --ww, --dl, --stage, --rows, --r1, --r2, --bring, --bring, --bring;
+    animation-timeline: scroll(root), --stage, --ww, --dl, --stage, --rows, --r1, --r2, --bring, --bring, --cv, --cv;
     animation-range:
       0 46.67vh,
       cover calc(100vh + 43.33vh) cover calc(100vh + 47.78vh),
@@ -626,6 +756,7 @@
       cover 46.67vh cover 75.56vh,
       cover calc(100vh - 30vh) cover calc(100vh - 15.56vh),
       cover calc(100vh - 6.22vh) cover calc(100vh + 130.67vh),
+      cover 53.33vh cover 82.22vh,
       cover calc(100% - 60vh) cover calc(100% - 55.56vh);
   }
 
