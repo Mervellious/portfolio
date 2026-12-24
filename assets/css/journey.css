@@ -22,7 +22,7 @@
 
   /* Named timelines the dot can follow from anywhere on the page */
   body {
-    timeline-scope: --ww, --dl, --stage, --rows, --r1, --r2;
+    timeline-scope: --ww, --dl, --stage, --rows, --r1, --r2, --bring;
   }
 
   .project:nth-of-type(1) {
@@ -298,14 +298,15 @@
   /* They start where the stage ends, so they come up from below after
      the hold. The grey line starts again at their top; the dot fades
      back in when it gets there. Row 1 is 300px below that top, row 2
-     320px below row 1 (33.33vh and 35.56vh). Each opens out from the
+     320px below row 1 (33.33vh and 35.56vh). What I bring follows
+     straight after row 2. Each opens out from the
      line like WaitWell and Dreamlab: the label to the left, the
      paragraph to the right, from the row's top 60px above the dot
      (cover 46.67vh), over 260px (28.89vh). */
   .about-rows {
     position: relative;
     display: block;
-    padding: 33.33vh 0;
+    padding: 33.33vh 0 0;
     background: none;
     color: var(--ink);
     view-timeline: --rows;
@@ -367,6 +368,193 @@
     animation-range: cover 46.67vh cover 75.56vh;
   }
 
+  /* ---------- 5c. What I bring: the dot steps through the list ---------- */
+  /* The section is a stage: one screen plus 1400px (155.56vh), the
+     ::after spacer. The list sticks to the top for those 1400px; the
+     heading and the line scroll normally. t = px of scroll after the
+     section's top reaches the top of the screen (900 tall):
+     cover calc(100vh + t/9 vh).
+     Heading: right edge 26px left of the line. Its middle is 200px
+     above title 1, which is on the dot (60vh) when the list pins, so
+     it opens from the dot at -270 -> -140 and then scrolls on up.
+     List: 5 steps of 280px. Each holds for 168px, then in the last
+     112px the titles move up 88px to the next one, the texts crossfade
+     and the dot grows to 2x and back. The last step only holds. */
+  .bring-band {
+    position: relative;
+    display: block;
+    padding: 0;
+    color: var(--ink);
+    view-timeline: --bring;
+  }
+
+  .bring-band::after {
+    content: "";
+    display: block;
+    height: 155.56vh;
+  }
+
+  .bring-band > .journey-line {
+    top: 0;
+  }
+
+  .bring-band .bring-title {
+    position: absolute;
+    top: calc(37.78vh - var(--title-size) / 2);
+    left: calc(var(--line-x) - 26px);
+    translate: -100% 0;
+    margin: 0;
+    white-space: nowrap;
+    font-size: var(--title-size);  /* the project titles' style */
+    line-height: 1;
+    letter-spacing: -.04em;
+    font-weight: 600;
+    animation: journey-open-left linear both;
+    animation-timeline: --bring;
+    animation-range: cover calc(100vh - 30vh) cover calc(100vh - 15.56vh);
+  }
+
+  .bring-band .bring-grid {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Titles: a column left of the line, one every 88px, title 1 on the
+     dot. They all move up together (journey-bring-column), and each
+     is ink while it's the current one. */
+  .bring-band .bring-item-title {
+    position: absolute;
+    top: 60vh;
+    right: calc(100% - var(--line-x) + 56px);
+    margin: 0;
+    white-space: nowrap;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    font-weight: 600;
+    color: #C9C7C1;
+    translate: 0 -50%;
+    animation:
+      journey-bring-column linear both,
+      journey-bring-title linear both;
+    animation-timeline: --bring, --bring;
+  }
+
+  .bring-band li:nth-child(2) .bring-item-title { top: calc(60vh + 88px); }
+  .bring-band li:nth-child(3) .bring-item-title { top: calc(60vh + 176px); }
+  .bring-band li:nth-child(4) .bring-item-title { top: calc(60vh + 264px); }
+  .bring-band li:nth-child(5) .bring-item-title { top: calc(60vh + 352px); }
+
+  /* Texts: right of the line, their top 16px above the dot. Hidden ones
+     are only see-through, so screen readers still read all five. */
+  .bring-band .bring-text {
+    position: absolute;
+    top: calc(60vh - 16px);
+    left: calc(var(--line-x) + 56px);
+    width: 480px;
+    max-width: calc(100% - var(--line-x) - 56px - var(--gutter));
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.45;
+    opacity: 0;
+    animation: journey-bring-text linear both;
+    animation-timeline: --bring;
+  }
+
+  /* When each title is current and its text shows: coming in during
+     the move before its step (for title 1, the last 112px before it
+     reaches the dot), going out during the move at its end. The last
+     one stays. */
+  .bring-band .bring-item-title {
+    animation-range:
+      cover 100vh cover calc(100vh + 155.56vh),
+      cover calc(100vh + 18.67vh) cover calc(100vh + 62.22vh);
+  }
+
+  .bring-band li:nth-child(1) .bring-item-title {
+    animation-range:
+      cover 100vh cover calc(100vh + 155.56vh),
+      cover calc(100vh - 12.44vh) cover calc(100vh + 31.11vh);
+  }
+
+  .bring-band li:nth-child(3) .bring-item-title {
+    animation-range:
+      cover 100vh cover calc(100vh + 155.56vh),
+      cover calc(100vh + 49.78vh) cover calc(100vh + 93.33vh);
+  }
+
+  .bring-band li:nth-child(4) .bring-item-title {
+    animation-range:
+      cover 100vh cover calc(100vh + 155.56vh),
+      cover calc(100vh + 80.89vh) cover calc(100vh + 124.44vh);
+  }
+
+  .bring-band li:nth-child(5) .bring-item-title {
+    animation-name: journey-bring-column, journey-bring-last;
+    animation-range:
+      cover 100vh cover calc(100vh + 155.56vh),
+      cover calc(100vh + 112vh) cover calc(100vh + 124.44vh);
+  }
+
+  .bring-band li:nth-child(1) .bring-text {
+    animation-range: cover calc(100vh - 12.44vh) cover calc(100vh + 31.11vh);
+  }
+
+  .bring-band li:nth-child(2) .bring-text {
+    animation-range: cover calc(100vh + 18.67vh) cover calc(100vh + 62.22vh);
+  }
+
+  .bring-band li:nth-child(3) .bring-text {
+    animation-range: cover calc(100vh + 49.78vh) cover calc(100vh + 93.33vh);
+  }
+
+  .bring-band li:nth-child(4) .bring-text {
+    animation-range: cover calc(100vh + 80.89vh) cover calc(100vh + 124.44vh);
+  }
+
+  .bring-band li:nth-child(5) .bring-text {
+    animation-name: journey-bring-text-last;
+    animation-range: cover calc(100vh + 112vh) cover calc(100vh + 124.44vh);
+  }
+
+  /* The column: hold 60% of each 280px step, move 88px in the last 40% */
+  @keyframes journey-bring-column {
+    0%, 12% { transform: translateY(0); }
+    20%, 32% { transform: translateY(-88px); }
+    40%, 52% { transform: translateY(-176px); }
+    60%, 72% { transform: translateY(-264px); }
+    80%, 100% { transform: translateY(-352px); }
+  }
+
+  /* A middle title: in over 112px, current for 168px, out over 112px */
+  @keyframes journey-bring-title {
+    0% { color: #C9C7C1; }
+    28.57%, 71.43% { color: var(--ink); }
+    100% { color: #C9C7C1; }
+  }
+
+  @keyframes journey-bring-last {
+    from { color: #C9C7C1; }
+    to { color: var(--ink); }
+  }
+
+  /* The texts: fade in rising 12px, fade out */
+  @keyframes journey-bring-text {
+    0% { opacity: 0; translate: 0 12px; }
+    28.57%, 71.43% { opacity: 1; translate: 0 0; }
+    100% { opacity: 0; translate: 0 0; }
+  }
+
+  @keyframes journey-bring-text-last {
+    from { opacity: 0; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
   /* The brands: on the panel's blue (their band was black like the
      film part) */
   .about-film .ticker--brands {
@@ -399,8 +587,9 @@
      each project and to My Background, and fades out at 390 -> 430 on
      the stage, as the blue panel grows out of it. It fades back in
      (over 40px) when the line's top comes up to it after the stage,
-     reacts to the two rows, and fades out when the line's end reaches
-     it. Each step is its own animation on its own timeline; the later
+     reacts to the two rows, the What I bring heading and each step of
+     its list, and fades out when the line's end (the end of the What I
+     bring stage) reaches it. Each step is its own animation on its own timeline; the later
      fades only apply from their start (forwards). */
   .journey-dot {
     display: block;
@@ -422,8 +611,10 @@
       journey-show linear forwards,
       journey-dot-pop linear none,
       journey-dot-pop linear none,
+      journey-dot-pop linear none,
+      journey-dot-steps linear none,
       journey-fade-out linear forwards;
-    animation-timeline: scroll(root), --stage, --ww, --dl, --stage, --rows, --r1, --r2, --rows;
+    animation-timeline: scroll(root), --stage, --ww, --dl, --stage, --rows, --r1, --r2, --bring, --bring, --bring;
     animation-range:
       0 46.67vh,
       cover calc(100vh + 43.33vh) cover calc(100vh + 47.78vh),
@@ -433,11 +624,20 @@
       cover 40vh cover 44.44vh,
       cover 46.67vh cover 75.56vh,
       cover 46.67vh cover 75.56vh,
+      cover calc(100vh - 30vh) cover calc(100vh - 15.56vh),
+      cover calc(100vh - 6.22vh) cover calc(100vh + 130.67vh),
       cover calc(100% - 60vh) cover calc(100% - 55.56vh);
   }
 
   @keyframes journey-dot-down {
     to { translate: 0 calc(60vh - 37px); }
+  }
+
+  /* What I bring: 2x and back as each title arrives on the dot (at 0,
+     280, 560, 840 and 1120, over 112px each; the range is -56 -> 1176) */
+  @keyframes journey-dot-steps {
+    0%, 9.09%, 22.73%, 31.82%, 45.45%, 54.55%, 68.18%, 77.27%, 90.91%, 100% { scale: 1; }
+    4.55%, 27.27%, 50%, 72.73%, 95.45% { scale: 2; }
   }
 
   /* The dot reacts while a project opens: it grows to 2.2x and back */

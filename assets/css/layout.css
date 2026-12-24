@@ -894,13 +894,6 @@
   gap: 48px 40px;
 }
 
-.bring-num {
-  display: block;
-  margin-bottom: 14px;
-  font-family: var(--font-label);
-  font-size: 12px;
-}
-
 .bring-item-title {
   margin-bottom: 12px;
   font-size: 22px;

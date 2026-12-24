@@ -19,11 +19,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 
   <link rel="stylesheet" href="assets/css/base.css?v=7">
-  <link rel="stylesheet" href="assets/css/layout.css?v=32">
+  <link rel="stylesheet" href="assets/css/layout.css?v=33">
   <link rel="stylesheet" href="assets/css/work.css?v=5">
   <link rel="stylesheet" href="assets/css/cv.css?v=6">
   <link rel="stylesheet" href="assets/css/sheet.css?v=2">
-  <link rel="stylesheet" href="assets/css/journey.css?v=8">
+  <link rel="stylesheet" href="assets/css/journey.css?v=9">
   <!-- Lenis (MIT, assets/js/vendor/LICENSE-lenis): smooth scrolling in the blue dot journey -->
   <link rel="stylesheet" href="assets/js/vendor/lenis.css?v=1">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
@@ -283,36 +283,35 @@
       </div>
     </section>
 
-    <!-- 5b. What I bring: on the page background, ink text -->
+    <!-- 5b. What I bring: on the page background, ink text. In the blue
+         dot journey (journey.css) the dot steps through the list: the
+         titles move up past it one by one, each with its text. All five
+         stay in the page as a list for screen readers. -->
     <section class="bring-band" id="what-i-bring" data-nav="about" aria-labelledby="bring-title">
       <h2 id="bring-title" class="bring-title">What I bring</h2>
       <ol class="bring-grid">
         <li>
-          <span class="bring-num" aria-hidden="true">01</span>
           <h3 class="bring-item-title">Professional experience</h3>
           <p class="bring-text">Ten years in production taught me how the professional world works. I've worked with clients, managed deadlines, collaborated with teams and stakeholders, and taken projects from the first brief to final delivery.</p>
         </li>
         <li>
-          <span class="bring-num" aria-hidden="true">02</span>
           <h3 class="bring-item-title">Visual thinking</h3>
           <p class="bring-text">Years in Art Direction and Set Design have given me a strong eye for composition, colour, typography and visual communication.</p>
         </li>
         <li>
-          <span class="bring-num" aria-hidden="true">03</span>
           <h3 class="bring-item-title">Build</h3>
           <p class="bring-text">I'm a designer who codes. Currently studying Web Development, I'm building my understanding of both front-end and back-end development, learning how things work behind the interfaces.</p>
         </li>
         <li>
-          <span class="bring-num" aria-hidden="true">04</span>
           <h3 class="bring-item-title">Storytelling</h3>
           <p class="bring-text">Coming from a film background, I've developed an instinct for how people connect with stories and how to communicate ideas visually.</p>
         </li>
         <li>
-          <span class="bring-num" aria-hidden="true">05</span>
           <h3 class="bring-item-title">Problem solving</h3>
           <p class="bring-text">Working across different mediums, I've had to adapt to all kinds of briefs, unexpected challenges and changing priorities.</p>
         </li>
       </ol>
+      <div class="journey-line" aria-hidden="true"></div>
     </section>
 
     <!-- 6. CV: the "View my CV" button, lined up with the What I bring
