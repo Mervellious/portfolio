@@ -162,13 +162,18 @@
     left: 6.667%;
   }
 
-  /* ---------- 5. About: My Background, then the blue panel ---------- */
-  /* The stage is pinned for 2800px of scroll (311.11vh): its inner, the
-     film part, sticks to the top for that long. Times below are px of
-     scroll after the stage's top reaches the top of the screen, at 900
-     tall: t px = cover calc(100vh + t/9 vh). */
-  .about-stage {
-    height: 411.11vh;            /* 100vh + 311.11vh pinned */
+  /* ---------- 5. About: My Background, the blue panel, Now I design ---------- */
+  /* The stage is pinned for 2800px of scroll (311.11vh). Inside it the
+     film part (the blue panel) and Now I design both stick to the top,
+     the panel in front. The ::after spacer is the 2800px: Now I design
+     stays at the top until the stage's end pushes it on (at 2800), then
+     the page scrolls on normally. Times below are px of scroll after the
+     stage's top reaches the top of the screen, at 900 tall:
+     t px = cover calc(100vh + t/9 vh). */
+  .about-stage::after {
+    content: "";
+    display: block;
+    height: 311.11vh;
   }
 
   /* The About link lands at 150, when My Background is fully open
@@ -228,7 +233,9 @@
 
   /* The film part becomes the blue panel: one screen, pinned. It grows
      out of the dot at 390 -> 1350: a point, an 18px square (4%), a
-     140px full-height strip on the line (45%), the full screen. */
+     140px full-height strip on the line (45%), the full screen. Then at
+     1850 -> 2550 it slides down and away, uncovering Now I design from
+     the top (forwards only, so it doesn't cover the growing). */
   .about-film {
     position: sticky;
     top: 0;
@@ -236,9 +243,13 @@
     height: 100vh;
     min-height: 0;
     background: var(--blue);
-    animation: journey-panel-grow linear both;
-    animation-timeline: --stage;
-    animation-range: cover calc(100vh + 43.33vh) cover calc(100vh + 150vh);
+    animation:
+      journey-panel-grow linear both,
+      journey-panel-slide linear forwards;
+    animation-timeline: --stage, --stage;
+    animation-range:
+      cover calc(100vh + 43.33vh) cover calc(100vh + 150vh),
+      cover calc(100vh + 205.56vh) cover calc(100vh + 283.33vh);
     /* Tiles: as before, but no 200px floor, so it always fits */
     --tile-w: min(18.75%,
       (100vh - var(--para-bottom) - 2 * var(--tile-gap) - var(--band-h)) * .75,
@@ -250,6 +261,36 @@
     4% { clip-path: inset(calc(60vh - 9px) calc(100% - var(--line-x) - 9px) calc(40vh - 9px) calc(var(--line-x) - 9px)); }
     45% { clip-path: inset(0 calc(100% - var(--line-x) - 70px) 0 calc(var(--line-x) - 70px)); }
     100% { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes journey-panel-slide {
+    from { clip-path: inset(0 0 0 0); }
+    to { clip-path: inset(100% 0 0 0); }
+  }
+
+  /* Now I design: the light part, page background and ink text. It
+     waits at the top under the panel, and only shows from 1350, when
+     the panel fills the screen (before that the panel is see-through
+     around the dot). */
+  .about-now {
+    position: sticky;
+    top: 0;
+    margin-top: -100vh;          /* starts at the panel's top, under it */
+    background: var(--bg);
+    color: var(--ink);
+    animation: journey-show linear both;
+    animation-timeline: --stage;
+    animation-range: cover calc(100vh + 150vh) cover calc(100vh + 151.11vh);
+  }
+
+  .about-now .statement,
+  .about-now .statement-line--white {
+    color: var(--ink);
+  }
+
+  @keyframes journey-show {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   /* The brands: on the panel's blue (their band was black like the

@@ -262,8 +262,10 @@ function initSideMenu() {
   function watchDarkSections() {
     darkObservers.forEach((observer) => observer.disconnect());
     // In the journey the film part is the blue panel, mostly clipped
-    // away, so its box says nothing: paint() checks the panel instead
-    const watched = [...darkSections].filter((s) => !(journeyOn() && s.classList.contains('about-film')));
+    // away, so its box says nothing: paint() checks the panel instead.
+    // Now I design is light there, so it isn't dark either.
+    const watched = [...darkSections].filter((s) => !(journeyOn() &&
+      (s.classList.contains('about-film') || s.classList.contains('about-now'))));
     const menuTop = menu.getBoundingClientRect().top;
     // Hidden items have no position: skip them (this runs again when they show)
     darkObservers = items.filter((item) => item.offsetParent).map((item) => {
@@ -1202,7 +1204,8 @@ function initAboutStrip() {
       is fully open: its top at 17.78% (WaitWell) or 28.89% (Dreamlab)
       of the screen, the end of its animation-range in journey.css.
       The same for the About tiles: they show from 1600px into the
-      stage, so focusing one earlier scrolls to 1700.
+      stage until the panel slides away at 1850, so focusing one
+      outside that scrolls to 1700.
    b. journeyPanelHas(x, y): is that point on the part of the blue
       panel that's showing? The side menu uses it for its colour. It
       follows the panel's keyframes in journey.css.
@@ -1230,7 +1233,8 @@ function journeyPanelHas(x, y) {
     [0.45, [line - 70, line + 70, 0, H]],
     [1, [0, W, 0, H]]
   ];
-  const p = Math.min(Math.max((journeyStageTime() - 390) / 960, 0), 1);
+  const t = journeyStageTime();
+  const p = Math.min(Math.max((t - 390) / 960, 0), 1);
   let edges = frames[0][1];
   for (let i = 1; i < frames.length; i++) {
     const [p0, a] = frames[i - 1];
@@ -1241,16 +1245,22 @@ function journeyPanelHas(x, y) {
       break;
     }
   }
+  // 1850 -> 2550: it slides down and away (its top edge moves down)
+  const slide = Math.min(Math.max((t - 1850) / 700, 0), 1);
+  edges[2] = Math.max(edges[2], H * slide);
   const top = panel.getBoundingClientRect().top;  // 0 while it's pinned
-  return x >= edges[0] && x <= edges[1] && y >= top + edges[2] && y <= top + edges[3];
+  return slide < 1 && x >= edges[0] && x <= edges[1] && y >= top + edges[2] && y <= top + edges[3];
 }
 
 function initJourneyFocus() {
   const OPEN_TOP = [0.1778, 0.2889];
   const stage = document.querySelector('.about-stage');
   if (stage) {
-    stage.addEventListener('focusin', () => {
-      if (!journeyOn() || journeyStageTime() >= 1600) return;
+    stage.addEventListener('focusin', (event) => {
+      // Only for the panel's content (the photos), shown at 1600 -> 1850
+      if (!journeyOn() || !event.target.closest('.about-film')) return;
+      const t = journeyStageTime();
+      if (t >= 1600 && t <= 1850) return;
       const stageTop = stage.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: stageTop + 1700 * window.innerHeight / 900, behavior: 'instant' });
     });
