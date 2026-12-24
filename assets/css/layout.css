@@ -754,42 +754,41 @@
   margin-top: 18px;
 }
 
-/* Research note under the last paragraph: 32px below it, keeps its
-   shape, resting at -2deg. */
-img.research-note {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  margin-top: 32px;
-  transform: rotate(-2deg);
-}
-
-/* About: the big headings' lines and the note slide up and fade in each
-   time they come into view (main.js, section 9). Only when JS adds
-   .slide, which it doesn't do with reduced motion. */
-.slide .statement-line,
-img.research-note.slide {
+/* About: the big headings' lines slide up and fade in each time they
+   come into view (main.js, section 9). Only when JS adds .slide, which
+   it doesn't do with reduced motion. */
+.slide .statement-line {
   opacity: 0;
   transform: translateY(24px);
 }
 
-img.research-note.slide {
-  transform: translateY(24px) rotate(-2deg);
-}
-
-.slide.is-in .statement-line,
-img.research-note.slide.is-in {
+.slide.is-in .statement-line {
   opacity: 1;
   transform: none;
   transition: opacity .6s ease-out var(--delay), transform .6s ease-out var(--delay);
 }
 
-img.research-note.slide.is-in {
-  transform: rotate(-2deg);
+/* The two rows after "Now I design": a short label (26px, like "What
+   I bring") and its paragraph, in blue like the part above, 96px under
+   its paragraph. Up to 1199px the label sits above the paragraph. */
+.about-rows {
+  padding-top: 0;
+  background: var(--blue);
 }
 
-/* Big statements (the heading and "Curious first."), same type.
+.about-row-label {
+  margin-bottom: 16px;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+
+.about-row-label span {
+  display: block;
+}
+
+/* Big statements ("I used to design" and "Now I design"), same type.
    Mobile: aligned left and a little smaller; the 33px minimum keeps
    the heading's longest line, "screens for people.", on one line
    at 320px. */
@@ -822,14 +821,8 @@ img.research-note.slide.is-in {
     padding-left: var(--side-menu-w);
   }
 
-  .about-near {
-    max-width: 520px;
-    margin-left: calc(var(--about-spacer) + var(--about-near));
-  }
-
-  /* The paragraph after the statement: same left edge and width
-     as the intro paragraphs */
-  .about-far {
+  .about-near,
+  .about-row-label {
     max-width: 520px;
     margin-left: calc(var(--about-spacer) + var(--about-near));
   }
@@ -847,6 +840,22 @@ img.research-note.slide.is-in {
 @media (min-width: 1200px) {
   .about {
     --about-spacer: 188px;
+  }
+
+  /* The rows: the label in that empty column, beside its paragraph
+     (48px gap), the paragraph where the paragraphs above are */
+  .about-row {
+    display: grid;
+    grid-template-columns: calc(var(--about-spacer) + var(--about-near)) minmax(0, 520px);
+  }
+
+  .about-row-label {
+    margin: 0;
+    padding-right: 48px;
+  }
+
+  .about-row .about-near {
+    margin-left: 0;
   }
 }
 

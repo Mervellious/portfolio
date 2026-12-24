@@ -9,7 +9,7 @@
    6. CV: "View my CV" row + CV sheet (homepage)
    7. Project video (homepage): plays on screen, not with reduced motion
    8. Projects: text and mockups scroll at their own pace (homepage, desktop)
-   9. About: headings and note slide up into view (homepage)
+   9. About: the big headings slide up into view (homepage)
    10. Image viewer: screens open large over the page (case studies)
    11. About photo strip: fades only while a tile is on screen (homepage)
    12. Blue dot journey: keyboard focus on a row that hasn't opened yet (homepage)
@@ -266,9 +266,8 @@ function initSideMenu() {
     darkObservers.forEach((observer) => observer.disconnect());
     // In the journey the film part is the blue panel, mostly clipped
     // away, so its box says nothing: paint() checks the panel instead.
-    // Now I design is light there, so it isn't dark either.
-    const watched = [...darkSections].filter((s) => !(journeyOn() &&
-      (s.classList.contains('about-film') || s.classList.contains('about-now'))));
+    // The rest of About (Now I design, the rows) is light there.
+    const watched = [...darkSections].filter((s) => !(journeyOn() && s.closest('#my-story')));
     const menuTop = menu.getBoundingClientRect().top;
     // Hidden items have no position: skip them (this runs again when they show)
     darkObservers = items.filter((item) => item.offsetParent).map((item) => {
@@ -1077,7 +1076,7 @@ function initProjectScroll() {
 
 
 /* =========================================================
-   9. About: the two big headings and the research note slide up,
+   9. About: the two big headings slide up,
    line by line, every time they come into view. Without JS, or
    with reduced motion, they're simply shown.
    ========================================================= */

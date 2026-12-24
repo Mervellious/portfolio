@@ -22,7 +22,7 @@
 
   /* Named timelines the dot can follow from anywhere on the page */
   body {
-    timeline-scope: --ww, --dl, --stage;
+    timeline-scope: --ww, --dl, --stage, --rows, --r1, --r2;
   }
 
   .project:nth-of-type(1) {
@@ -275,6 +275,7 @@
   .about-now {
     position: sticky;
     top: 0;
+    height: 100vh;               /* one screen: only this shows in the hold */
     margin-top: -100vh;          /* starts at the panel's top, under it */
     background: var(--bg);
     color: var(--ink);
@@ -291,6 +292,79 @@
   @keyframes journey-show {
     from { opacity: 0; }
     to { opacity: 1; }
+  }
+
+  /* ---------- 5b. About: the two rows on the line ---------- */
+  /* They start where the stage ends, so they come up from below after
+     the hold. The grey line starts again at their top; the dot fades
+     back in when it gets there. Row 1 is 300px below that top, row 2
+     320px below row 1 (33.33vh and 35.56vh). Each opens out from the
+     line like WaitWell and Dreamlab: the label to the left, the
+     paragraph to the right, from the row's top 60px above the dot
+     (cover 46.67vh), over 260px (28.89vh). */
+  .about-rows {
+    position: relative;
+    display: block;
+    padding: 33.33vh 0;
+    background: none;
+    color: var(--ink);
+    view-timeline: --rows;
+  }
+
+  .about-rows > .journey-line {
+    top: 0;
+  }
+
+  .about-row {
+    display: grid;
+    grid-template-columns: calc(var(--line-x) - 56px) minmax(0, 480px);
+    column-gap: 112px;           /* 56px each side of the line */
+    align-items: start;
+    min-height: 35.56vh;         /* row 2 starts 320px below row 1 */
+  }
+
+  .about-row:nth-of-type(2) {
+    min-height: 0;
+  }
+
+  .about-row-label {
+    justify-self: end;
+    max-width: 420px;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.05;
+    color: var(--ink);
+    animation: journey-open-left linear both;
+  }
+
+  .about-row .about-row-text {
+    max-width: 480px;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.45;
+    animation: journey-open-right linear both;
+  }
+
+  .about-row:nth-of-type(1) {
+    view-timeline: --r1;
+  }
+
+  .about-row:nth-of-type(2) {
+    view-timeline: --r2;
+  }
+
+  .about-row:nth-of-type(1) > * {
+    animation-timeline: --r1;
+    animation-range: cover 46.67vh cover 75.56vh;
+  }
+
+  .about-row:nth-of-type(2) > * {
+    animation-timeline: --r2;
+    animation-range: cover 46.67vh cover 75.56vh;
   }
 
   /* The brands: on the panel's blue (their band was black like the
@@ -323,9 +397,11 @@
      over the first 420px of scroll moves down to 60% of the screen,
      then stays there while the page scrolls under it. It reacts to
      each project and to My Background, and fades out at 390 -> 430 on
-     the stage, as the blue panel grows out of it. Hidden after that.
-     Each step is its own animation on its own timeline, so more can
-     be added later. */
+     the stage, as the blue panel grows out of it. It fades back in
+     (over 40px) when the line's top comes up to it after the stage,
+     reacts to the two rows, and fades out when the line's end reaches
+     it. Each step is its own animation on its own timeline; the later
+     fades only apply from their start (forwards). */
   .journey-dot {
     display: block;
     position: fixed;
@@ -342,14 +418,22 @@
       journey-fade-out linear both,
       journey-dot-pop linear none,
       journey-dot-pop linear none,
-      journey-dot-pop linear none;
-    animation-timeline: scroll(root), --stage, --ww, --dl, --stage;
+      journey-dot-pop linear none,
+      journey-show linear forwards,
+      journey-dot-pop linear none,
+      journey-dot-pop linear none,
+      journey-fade-out linear forwards;
+    animation-timeline: scroll(root), --stage, --ww, --dl, --stage, --rows, --r1, --r2, --rows;
     animation-range:
       0 46.67vh,
       cover calc(100vh + 43.33vh) cover calc(100vh + 47.78vh),
       cover 53.33vh cover 82.22vh,
       cover 42.22vh cover 71.11vh,
-      cover calc(100vh - 7.78vh) cover calc(100vh + 6.67vh);
+      cover calc(100vh - 7.78vh) cover calc(100vh + 6.67vh),
+      cover 40vh cover 44.44vh,
+      cover 46.67vh cover 75.56vh,
+      cover 46.67vh cover 75.56vh,
+      cover calc(100% - 60vh) cover calc(100% - 55.56vh);
   }
 
   @keyframes journey-dot-down {
