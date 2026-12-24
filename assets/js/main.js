@@ -305,8 +305,9 @@ function initSideMenu() {
      Sections say which item they belong to with data-nav="work|about";
      links say which item they are with data-nav-link="...".
      Homepage: the hero and Projects → Work; My story, What I bring,
-     CV and AI → About. The footer has no item, so About stays current
-     until the menu hides.
+     CV and AI → About. As soon as any part of the footer is on screen,
+     Contact is current (only when the menu has a data-nav-link="contact"
+     link: the homepage).
      Case study pages: page content → Work. */
   /* Opening and closing a sub-list (or a group of sub-headings):
      its height grows from 0 to full while it fades in, so the items
@@ -340,6 +341,7 @@ function initSideMenu() {
 
   const inView = new Set();
   let shown = null;   // the item that's current now
+  let footerInView = false;
 
   function updateCurrent() {
     // If two sections touch the middle, use the lower one
@@ -347,6 +349,7 @@ function initSideMenu() {
     navSections.forEach((section) => {
       if (inView.has(section)) current = section.dataset.nav;
     });
+    if (footerInView) current = 'contact';
     if (!current) return;
 
     // Blue dot journey: Work stays current while My Background shows and
@@ -372,6 +375,14 @@ function initSideMenu() {
     updateCurrent();
   }, { rootMargin: '-49% 0px -50% 0px' });
   navSections.forEach((section) => sectionObserver.observe(section));
+
+  // The footer: Contact, as soon as it comes into view
+  if (footer && menu.querySelector('[data-nav-link="contact"]')) {
+    new IntersectionObserver((entries) => {
+      footerInView = entries[0].isIntersecting;
+      updateCurrent();
+    }).observe(footer);
+  }
   // In the journey the switch to About depends on the scroll, not a section edge
   window.addEventListener('scroll', () => {
     if (journeyOn()) updateCurrent();
