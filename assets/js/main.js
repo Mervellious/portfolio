@@ -243,7 +243,6 @@ function initSideMenu() {
      (The footer doesn't need this: the menu hides before reaching it.) */
   // The name, the main links, the sub-items, and the sub-item groups
   // (a group draws the piece of the dot rail line that runs past it)
-  const subnavs = [...menu.querySelectorAll('.side-subnav')];
   const items = [menu.querySelector('.side-name'), ...links,
     ...menu.querySelectorAll('.side-subnav a, .side-subgroup')];
   let darkObservers = [];
@@ -308,8 +307,6 @@ function initSideMenu() {
      Homepage: the hero and Projects → Work; My story, What I bring,
      CV and AI → About. The footer has no item, so About stays current
      until the menu hides.
-     A sub-list with data-subnav-for="about" is shown only while About is
-     the current item (its own links are handled in d. below).
      Case study pages: page content → Work. */
   /* Opening and closing a sub-list (or a group of sub-headings):
      its height grows from 0 to full while it fades in, so the items
@@ -365,13 +362,6 @@ function initSideMenu() {
         link.removeAttribute('aria-current');
       }
     });
-
-    // Show the current item's sub-list, hide the others
-    subnavs.forEach((subnav) => {
-      if (!subnav.dataset.subnavFor) return;
-      const hide = subnav.dataset.subnavFor !== current;
-      if (subnav.hidden !== hide) toggleList(subnav, hide);
-    });
   }
 
   const sectionObserver = new IntersectionObserver((entries) => {
@@ -388,14 +378,13 @@ function initSideMenu() {
   }, { passive: true });
 
   /* --- d. Sub-list links follow the section in view ---
-     Only when the sub-nav has data-spy (the About sub-list on the
-     homepage, "On this page" on case study pages). Each link points to a
+     Only when the sub-nav has data-spy ("On this page" on the case
+     study pages). Each link points to a
      section (href="#id"); the section crossing the middle of the screen
      is current (CSS turns it blue). Between sections, e.g. the TL;DR
      after the hero, the previous link simply stays current.
-     data-spy-line="25" moves that line from the middle to 25% from the
-     top. The homepage needs it: the CV button is a short row, so after
-     jumping to it the middle is already in the next section. */
+     data-spy-line="5" (WaitWell) moves that line from the middle to 5%
+     from the top. */
   const spyNav = menu.querySelector('.side-subnav[data-spy]');
   if (spyNav) {
     // Links inside a .side-subgroup are an item's sub-headings: see e. below

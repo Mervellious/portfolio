@@ -29,7 +29,7 @@
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
   <script src="assets/js/vendor/lenis.min.js?v=1" defer></script>
-  <script src="assets/js/main.js?v=25" defer></script>
+  <script src="assets/js/main.js?v=26" defer></script>
   <script src="assets/js/sheet.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -82,23 +82,14 @@
     <!-- 3. Side menu (desktop only). The anchor sits right after the
          hero. The menu stays hidden (data-reveal-on-pin) until the hero
          heading has scrolled clear of it (data-pin-after=".hero-title");
-         then main.js pins it and fades it in.
-         The About sub-list (a tree under ABOUT) is hidden in the HTML;
-         main.js slides it open while About is the current item (data-subnav-for="about"), and
-         marks the sub-item whose section is in view (data-spy; the first
-         one is marked here so it's current as soon as the list appears). -->
+         then main.js pins it and fades it in. Only the three main items:
+         the current one turns blue. -->
     <div class="side-menu-anchor" data-pin-after=".hero-title">
       <aside class="side-menu is-hidden" aria-label="Side menu" data-reveal-on-pin inert>
         <p class="side-name"><a class="dot-link" href="#top" aria-label="Merve Uzuner, home"><span class="dot"></span></a></p>
         <nav class="side-nav mono-label" aria-label="Sections">
           <a href="#work" data-nav-link="work">Work</a>
           <a href="#my-story" data-nav-link="about">About</a>
-          <nav class="side-subnav" aria-label="About" data-spy data-spy-line="25" data-subnav-for="about" hidden>
-            <a href="#my-story" aria-current="location">Background</a>
-            <a href="#what-i-bring">What I Bring</a>
-            <a href="#cv">CV</a>
-            <a href="#ai">How I Work with AI</a>
-          </nav>
           <a href="#contact">Contact</a>
         </nav>
       </aside>
