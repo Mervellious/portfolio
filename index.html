@@ -23,10 +23,13 @@
   <link rel="stylesheet" href="assets/css/work.css?v=5">
   <link rel="stylesheet" href="assets/css/cv.css?v=6">
   <link rel="stylesheet" href="assets/css/sheet.css?v=2">
-  <link rel="stylesheet" href="assets/css/journey.css?v=6">
+  <link rel="stylesheet" href="assets/css/journey.css?v=7">
+  <!-- Lenis (MIT, assets/js/vendor/LICENSE-lenis): smooth scrolling in the blue dot journey -->
+  <link rel="stylesheet" href="assets/js/vendor/lenis.css?v=1">
   <!-- Marks that JS runs, before the first paint (the hero's typed word starts hidden only then) -->
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/main.js?v=23" defer></script>
+  <script src="assets/js/vendor/lenis.min.js?v=1" defer></script>
+  <script src="assets/js/main.js?v=24" defer></script>
   <script src="assets/js/sheet.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -441,7 +444,7 @@
 
   <!-- Work sheet: filled from SHEETS in sheet.js when an About tile
        opens it -->
-  <dialog class="sheet-view">
+  <dialog class="sheet-view" data-lenis-prevent>
     <div class="sheet-scroll">
       <div class="sheet-sizer">
         <div class="sheet"></div>
@@ -452,7 +455,7 @@
   <!-- CV sheet: filled from CV_PAGES in main.js (section 6). Like the
        work sheet, it draws no backdrop: the page stays as it is
        behind it. Download PDF: assets/cv/CV_Merve_Uzuner.pdf (see README). -->
-  <dialog class="cv-view" aria-label="CV">
+  <dialog class="cv-view" aria-label="CV" data-lenis-prevent>
     <div class="cv-scroll">
       <div class="cv-sheet">
         <div class="cv-paper" aria-hidden="true"></div>

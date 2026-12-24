@@ -364,5 +364,18 @@
   }
 
 
+  /* ---------- 7. Smooth scrolling ---------- */
+  /* Lenis (main.js, section 13) does the smooth scrolling here, so
+     the browser's own smooth jumps would fight it */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  /* A section a link jumped to gets focus (so Tab goes on from
+     there), but no outline round the whole section */
+  html.lenis [tabindex="-1"]:focus {
+    outline: none;
+  }
+
 }
 }

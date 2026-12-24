@@ -13,6 +13,7 @@
    10. Image viewer: screens open large over the page (case studies)
    11. About photo strip: fades only while a tile is on screen (homepage)
    12. Blue dot journey: keyboard focus on a row that hasn't opened yet (homepage)
+   13. Smooth scrolling with Lenis (homepage, blue dot journey only)
    ========================================================= */
 
 'use strict';
@@ -24,6 +25,8 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const journeyWide = window.matchMedia('(min-width: 1200px)');
 const journeyOn = () => document.querySelector('.journey-dot') !== null && journeyWide.matches &&
   !reducedMotion.matches && CSS.supports('animation-timeline: view()');
+// Its smooth scrolling (Lenis, section 13), while it runs
+let journeyLenis = null;
 
 // Debug messages in the console: off by default.
 // Add ?debug to the address to turn them on (e.g. index.html?debug).
@@ -901,6 +904,7 @@ initSlideUps();
 initImageViewer();
 initAboutStrip();
 initJourneyFocus();
+initSmoothScroll();
 
 
 /* =========================================================
@@ -1273,4 +1277,67 @@ function initJourneyFocus() {
       if (top > openTop) window.scrollTo({ top: window.scrollY + top - openTop, behavior: 'instant' });
     });
   });
+}
+
+
+/* =========================================================
+   13. Smooth scrolling with Lenis (homepage, blue dot journey only)
+   Lenis (assets/js/vendor, MIT) smooths the mouse wheel and trackpad
+   so the journey glides. It only runs while the journey does (1200px
+   and up, motion allowed), and stops or starts again if that changes
+   (e.g. the window is resized across 1200px).
+   - Links to a place on the page: Lenis scrolls there, and keeps each
+     target's scroll-margin (the About link lands at 150). The
+     browser's own jump is cancelled, or it would flash the target
+     first. Links that already do something else (the footer's CV
+     opens the sheet) are left alone. The target gets focus (no
+     outline), so the next Tab goes on from there.
+   - Keyboard scrolling stays the browser's own; Lenis follows it.
+   - While a sheet (a dialog) is open Lenis is stopped, so the page
+     behind stays still. data-lenis-prevent on each dialog lets the
+     sheet scroll by itself.
+   ========================================================= */
+function initSmoothScroll() {
+  if (typeof Lenis === 'undefined' || !document.querySelector('.journey-dot')) return;
+  const dialogs = [...document.querySelectorAll('dialog')];
+
+  // A dialog is open: stop. All closed: go again.
+  function pauseForDialogs() {
+    if (!journeyLenis) return;
+    if (dialogs.some((dialog) => dialog.open)) journeyLenis.stop();
+    else journeyLenis.start();
+  }
+
+  function update() {
+    if (journeyOn() && !journeyLenis) {
+      journeyLenis = new Lenis({ autoRaf: true });
+      pauseForDialogs();
+    } else if (!journeyOn() && journeyLenis) {
+      journeyLenis.destroy();
+      journeyLenis = null;
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!journeyLenis || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href*="#"]');
+    if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
+    journeyLenis.scrollTo(target === document.body ? 0 : target);
+    // Like a normal jump: the next Tab goes on from the target
+    if (target !== document.body) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+  });
+
+  const watcher = new MutationObserver(pauseForDialogs);
+  dialogs.forEach((dialog) => watcher.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
+  journeyWide.addEventListener('change', update);
+  reducedMotion.addEventListener('change', update);
+  update();
 }
